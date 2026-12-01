@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const CONSENT_KEY = "shosho_whatsapp_notice_consent";
+  const CONSENT_KEY = "shosho_ntfy_notice_consent_v1";
   let lastSentAt = 0;
 
   async function send(event, details = {}) {
@@ -27,14 +27,14 @@
     const panel = document.createElement("section");
     panel.id = "whatsapp-consent";
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "إعداد إشعارات واتساب");
+    panel.setAttribute("aria-label", "إعداد التنبيهات");
     panel.innerHTML = `
       <div class="wa-consent-card">
-        <strong>إشعارات واتساب · تنبيه مهم</strong>
-        <p>إذا وافقتِ، سيصل لصاحب الموقع إشعار عند دخولك، وعند إجابتك على أسئلة التدريب أو تسليم الاختبار، مع نتيجة صح أو خطأ والنتيجة الإجمالية فقط. لن يتم إرسال نص إجاباتك.</p>
-        <p class="wa-consent-ar" dir="rtl">بموافقتك سيتم إرسال إشعارات عن دخولك وإجاباتك ونتيجة الاختبار إلى صاحب الموقع عبر واتساب. لن يتم إرسال نص إجاباتك.</p>
+        <strong>إشعارات وتنبيهات · تنبيه مهم</strong>
+        <p>إذا وافقتِ، ستصل لصاحب الموقع تنبيهات عند دخولك، وعند إجابتك على أسئلة التدريب أو تسليم الاختبار، مع نتيجة صح أو خطأ والنتيجة الإجمالية فقط. لن يتم إرسال نص إجاباتك.</p>
+        <p class="wa-consent-ar" dir="rtl">بموافقتك ستصل لصاحب الموقع تنبيهات عن دخولك وإجاباتك ونتيجة الاختبار على جهازه. لن يتم إرسال نص إجاباتك.</p>
         <div class="wa-consent-actions">
-          <button type="button" id="wa-allow">موافقة وتفعيل الإشعارات</button>
+          <button type="button" id="wa-allow">موافقة وتفعيل التنبيهات</button>
           <button type="button" id="wa-decline">لا شكرا</button>
         </div>
       </div>`;
