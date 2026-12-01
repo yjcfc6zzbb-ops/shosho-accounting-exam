@@ -1,4 +1,5 @@
 const ALLOWED = new Set(["visit", "quiz_answer", "exam_result"]);
+const NTFY_TOPIC = "shosho-academy-6f2c9a81d4e7b305c8f1a9d2e6b4c703";
 
 function reply(res, status, body) {
   res.statusCode = status;
@@ -10,27 +11,28 @@ function reply(res, status, body) {
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return reply(res, 405, { ok: false, error: "Method not allowed" });
 
-  const sid = process.env.TWILIO_ACCOUNT_SID;
-  const token = process.env.TWILIO_AUTH_TOKEN;
-  const from = process.env.TWILIO_WHATSAPP_FROM;
-  const to = process.env.TWILIO_WHATSAPP_TO;
-  if (!sid || !token || !from || !to) {
-    return reply(res, 500, { ok: false, error: "WhatsApp notification settings are incomplete" });
-  }
-
   let body = req.body;
   if (typeof body === "string") {
     try { body = JSON.parse(body); } catch (_) { return reply(res, 400, { ok: false, error: "Invalid JSON" }); }
   }
   if (!body || !ALLOWED.has(body.event)) return reply(res, 400, { ok: false, error: "Unsupported event" });
 
+  let title = "أكاديمية شوشو";
   let message = "";
+  let tags = "bell";
+
   if (body.event === "visit") {
-    message = "🔔 دخلت شوشو إلى موقع أكاديمية المحاسبة.";
+    title = "دخول شوشو للموقع";
+    message = "فتحت شوشو موقع أكاديمية المحاسبة.";
+    tags = "door";
   } else if (body.event === "quiz_answer") {
     const correct = body.correct === true;
     const count = Number.isInteger(body.correctTotal) ? Math.max(0, Math.min(500, body.correctTotal)) : 0;
-    message = "📝 أجابت شوشو عن سؤال تدريب: " + (correct ? "إجابة صحيحة ✅" : "إجابة غير صحيحة ❌") + "\nإجمالي الإجابات الصحيحة في التدريب: " + count;
+    title = correct ? "إجابة صحيحة" : "إجابة غير صحيحة";
+    message = "أجابت شوشو عن سؤال تدريب.\n" +
+      (correct ? "الإجابة صحيحة ✅" : "الإجابة غير صحيحة ❌") +
+      "\nمجموع الإجابات الصحيحة حتى الآن: " + count;
+    tags = correct ? "white_check_mark" : "x";
   } else {
     const score = Number(body.score);
     const max = Number(body.max);
@@ -40,25 +42,32 @@ module.exports = async function handler(req, res) {
     const safeMax = Math.max(0, Math.min(1000, max));
     const safeTotal = Math.max(0, Math.min(500, total));
     const safeCorrect = Math.max(0, Math.min(safeTotal, correct));
-    message = "🏁 سلّمت شوشو اختبار المحاسبة.\nالنتيجة: " + Math.max(0, Math.min(safeMax, score)).toFixed(2) + "/" + safeMax + "\nإجابات صحيحة: " + safeCorrect + " من " + safeTotal + "\nإجابات غير صحيحة أو فارغة: " + (safeTotal - safeCorrect);
+    title = "شوشو أنهت امتحان المحاسبة";
+    message = "النتيجة: " + Math.max(0, Math.min(safeMax, score)).toFixed(2) + "/" + safeMax +
+      "\nالإجابات الصحيحة: " + safeCorrect + " من " + safeTotal +
+      "\nالخاطئة أو الفارغة: " + (safeTotal - safeCorrect);
+    tags = "trophy";
   }
 
   try {
-    const params = new URLSearchParams({ From: from, To: to, Body: message });
-    const auth = Buffer.from(sid + ":" + token).toString("base64");
-    const response = await fetch("https://api.twilio.com/2010-04-01/Accounts/" + encodeURIComponent(sid) + "/Messages.json", {
+    const response = await fetch("https://ntfy.sh/" + NTFY_TOPIC, {
       method: "POST",
-      headers: { "Authorization": "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded" },
-      body: params.toString()
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Title": title,
+        "Priority": body.event === "exam_result" ? "high" : "default",
+        "Tags": tags
+      },
+      body: message
     });
-    const result = await response.json().catch(() => ({}));
     if (!response.ok) {
-      console.error("Twilio message failed:", response.status, result.code || "unknown");
-      return reply(res, 502, { ok: false, error: "WhatsApp provider rejected the message", code: result.code || null });
+      const detail = await response.text().catch(() => "");
+      console.error("ntfy delivery failed:", response.status, detail.slice(0, 300));
+      return reply(res, 502, { ok: false, error: "Notification provider rejected the message" });
     }
     return reply(res, 200, { ok: true });
   } catch (error) {
-    console.error("WhatsApp notification error:", error && error.message ? error.message : "unknown");
-    return reply(res, 502, { ok: false, error: "Unable to send WhatsApp notification" });
+    console.error("ntfy notification error:", error && error.message ? error.message : "unknown");
+    return reply(res, 502, { ok: false, error: "Unable to send notification" });
   }
 };
