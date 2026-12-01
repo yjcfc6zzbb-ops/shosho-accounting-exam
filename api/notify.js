@@ -8,6 +8,10 @@ function reply(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+function rfc2047(value) {
+  return "=?UTF-8?B?" + Buffer.from(value, "utf8").toString("base64") + "?=";
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return reply(res, 405, { ok: false, error: "Method not allowed" });
 
@@ -54,7 +58,7 @@ module.exports = async function handler(req, res) {
       method: "POST",
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
-        "Title": title,
+        "Title": rfc2047(title),
         "Priority": body.event === "exam_result" ? "high" : "default",
         "Tags": tags
       },
