@@ -21,7 +21,9 @@
   }
 
   function showConsent() {
-    if (localStorage.getItem(CONSENT_KEY)) return;
+    const savedConsent = localStorage.getItem(CONSENT_KEY);
+    if (savedConsent === "yes") { send("visit"); return; }
+    if (savedConsent === "no") return;
     const panel = document.createElement("section");
     panel.id = "whatsapp-consent";
     panel.setAttribute("role", "dialog");
