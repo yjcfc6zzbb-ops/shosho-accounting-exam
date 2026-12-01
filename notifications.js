@@ -4,19 +4,36 @@
   let lastSentAt = 0;
 
   async function send(event, details = {}) {
-    if (localStorage.getItem(CONSENT_KEY) !== "yes") return;
+    if (localStorage.getItem(CONSENT_KEY) !== "yes") {
+      return { ok: false, reason: "consent_not_granted" };
+    }
     const now = Date.now();
-    if (now - lastSentAt < 1800) return;
+    if (now - lastSentAt < 1800) {
+      return { ok: false, reason: "throttled" };
+    }
     lastSentAt = now;
+
     try {
-      await fetch("/api/notify", {
+      const response = await fetch("/api/notify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ event, ...details }),
-        keepalive: true
+        body: JSON.stringify({ event, ...details })
       });
-    } catch (_) {
-      // Notifications are optional and must never interrupt studying.
+      const raw = await response.text();
+      let data = {};
+      try { data = raw ? JSON.parse(raw) : {}; } catch (_) {
+        data = { responseText: raw.slice(0, 300) };
+      }
+      const result = { ok: response.ok && data.ok === true, status: response.status, data };
+      window.ShoshoNotify.lastResult = result;
+      if (!result.ok) console.error("[ShoshoNotify] API rejected notification:", result);
+      else console.info("[ShoshoNotify] Notification accepted by API:", event);
+      return result;
+    } catch (error) {
+      const result = { ok: false, reason: "network_error", message: error && error.message ? error.message : "Network error" };
+      window.ShoshoNotify.lastResult = result;
+      console.error("[ShoshoNotify] Could not reach /api/notify:", result);
+      return result;
     }
   }
 
@@ -62,7 +79,7 @@
     .wa-consent-actions button+button{background:#1a2940;color:#f4f6fb;border-color:#40536d}
   `;
   document.head.appendChild(style);
-  window.ShoshoNotify = { send };
+  window.ShoshoNotify = { send, lastResult: null };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", showConsent, { once: true });
   } else {
