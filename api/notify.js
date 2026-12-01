@@ -50,7 +50,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const response = await fetch("https://ntfy.sh/" + NTFY_TOPIC, {
+    const response = await fetch("https://ntfy-me.com/" + NTFY_TOPIC, {
       method: "POST",
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
