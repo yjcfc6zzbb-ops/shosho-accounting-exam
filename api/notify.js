@@ -23,7 +23,7 @@ module.exports = async function handler(req, res) {
 
   if (body.event === "visit") {
     title = "دخول شوشو للموقع";
-    message = "فتحت شوشو موقع أكاديمية المحاسبة.";
+    message = "اختبار اتصال الإشعارات من موقع أكاديمية المحاسبة.";
     tags = "door";
   } else if (body.event === "quiz_answer") {
     const correct = body.correct === true;
@@ -63,11 +63,14 @@ module.exports = async function handler(req, res) {
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
       console.error("ntfy delivery failed:", response.status, detail.slice(0, 300));
-      return reply(res, 502, { ok: false, error: "Notification provider rejected the message" });
+      return reply(res, 502, { ok: false, error: "Notification provider rejected the message", providerStatus: response.status });
     }
     return reply(res, 200, { ok: true });
   } catch (error) {
-    console.error("ntfy notification error:", error && error.message ? error.message : "unknown");
-    return reply(res, 502, { ok: false, error: "Unable to send notification" });
+    const diagnostic = error && error.cause && error.cause.code
+      ? String(error.cause.code)
+      : (error && error.message ? String(error.message).slice(0, 180) : "unknown");
+    console.error("ntfy notification error:", diagnostic);
+    return reply(res, 502, { ok: false, error: "Unable to send notification", diagnostic });
   }
 };
