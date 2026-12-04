@@ -225,7 +225,18 @@ function lessonCard(key,title,i,isDone){
 }
 function lessonAction(e){
  const lang=e.target.closest('[data-lesson-lang]');if(lang){lessonLanguage=lang.dataset.lessonLang;localStorage.setItem(LANG_KEY,lessonLanguage);const detail=lang.closest('.ch-lesson-detail');if(detail){detail.querySelectorAll('[data-lesson-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lessonLang===lessonLanguage));detail.querySelectorAll('[data-lesson-panel]').forEach(p=>p.hidden=p.dataset.lessonPanel!==lessonLanguage);}else{const view=$('curriculumView');if(view){view.querySelectorAll('[data-lesson-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lessonLang===lessonLanguage));view.querySelectorAll('[data-xl-desc]').forEach(el=>{const i=Number(el.dataset.xlDesc);el.textContent=lessonLanguage==='fr'?excelFrench[i]:excelLessons[i][1]});view.querySelectorAll('[data-xl-title]').forEach(el=>{const i=Number(el.dataset.xlTitle);el.textContent=lessonLanguage==='fr'?excelLessons[i][0]:excelArabicTitles[i]});view.querySelectorAll('[data-xl-copy]').forEach(el=>{el.textContent=el.dataset[lessonLanguage]||el.textContent})}}return}
- const expand=e.target.closest('[data-expand]');if(expand){const d=$('ch-detail-'+expand.dataset.expand),openNow=d.hidden;d.hidden=!openNow;expand.textContent=openNow?'إخفاء الهدف':'عرض الهدف';expand.setAttribute('aria-expanded',String(openNow));}
+ const lessonBack=e.target.closest('[data-lesson-page-back]');
+ if(lessonBack){const view=$('curriculumView'),page=view.querySelector('.ch-lesson-standalone');page?.remove();view.querySelectorAll(':scope > *').forEach(el=>{el.hidden=false});return}
+ const expand=e.target.closest('[data-expand]');
+ if(expand){
+  const article=expand.closest('.ch-lesson'),detail=article?.querySelector('.ch-lesson-detail'),view=$('curriculumView');
+  if(!article||!detail||!view)return;
+  view.querySelectorAll(':scope > *').forEach(el=>{el.hidden=true});
+  const page=document.createElement('section');page.className='ch-lesson-standalone';
+  const title=article.querySelector('h3')?.textContent||'الدرس';
+  page.innerHTML='<button type="button" class="ch-back" data-lesson-page-back>← رجوع إلى قائمة الدروس</button><div class="ch-kicker" style="margin-top:18px">SHOSHO ACADEMY · LESSON</div><h2 class="ch-page-title">'+esc(title)+'</h2><p class="ch-muted">مساحة مستقلة لدراسة هذا الدرس</p>'+detail.innerHTML;
+  view.appendChild(page);page.scrollIntoView({behavior:'smooth',block:'start'});return;
+ }
  const done=e.target.closest('[data-complete]');if(done){const key=done.dataset.key,i=Number(done.dataset.complete),arr=completed(key);progress[key]=arr.includes(i)?arr.filter(x=>x!==i):arr.concat(i);save();if(!arr.includes(i)){window.ShoshoSuite?.recordStudy?.('إكمال درس: '+(subjects.find(s=>s.key===key)?.name||key),10);window.ShoshoNotify?.send('study_activity',{xp:10})}open(key);renderHub();}
 }
 function excelMarkup(){
