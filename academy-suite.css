@@ -55,3 +55,10 @@ body{background:radial-gradient(ellipse at 12% 0%,#30234a 0,transparent 34%),rad
 #shoshoSuite .ss-cert-stats{display:flex;justify-content:space-around;gap:8px;margin:22px 0}
 #shoshoSuite .ss-cert-stats b{font:24px Georgia,serif;color:#f0d99f}
 #shoshoSuite .ss-cert-stats small{display:block;font:9px system-ui;color:#bdc5d7}
+
+/* Independent tool pages and navigation */
+#shoshoSuite .ss-pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+#shoshoSuite .ss-page-back{flex:0 0 auto;border:1px solid #a65bd0;border-radius:12px;padding:10px 14px;background:linear-gradient(120deg,#47205f,#28133e);color:#ffe3a8;font-size:11px;font-weight:800}
+#shoshoSuite .ss-page-back:hover{border-color:#ffd477;box-shadow:0 0 18px #b75cff55}
+#shoshoSuite .ss-page{min-height:360px}
+@media(max-width:600px){#shoshoSuite .ss-pagehead{display:block}#shoshoSuite .ss-page-back{margin-top:12px;width:100%}}
