@@ -420,3 +420,13 @@ footer{
  .hero:has(.hero-castle)::after{left:14px;right:auto;top:auto;bottom:7px;width:auto;height:auto;font-size:34px;background:none;filter:drop-shadow(0 5px 8px #05030b)}
  .hero-castle{right:8px!important;left:auto!important}
 }
+
+/* Illustrated sleeping cat, matching Shosho's chosen reference */
+.hero:has(.hero-castle)::after{
+ content:"";position:absolute;left:17px;right:auto;top:auto;bottom:4px;
+ width:112px;height:78px;background:url('/assets/sleeping-cat.svg') center bottom/contain no-repeat;
+ filter:drop-shadow(0 6px 9px #05030b);z-index:3;pointer-events:none;
+}
+@media(max-width:760px){
+ .hero:has(.hero-castle)::after{left:8px;right:auto;top:auto;bottom:2px;width:88px;height:62px;background:url('/assets/sleeping-cat.svg') center bottom/contain no-repeat}
+}
