@@ -97,7 +97,7 @@ function completed(key){return Array.isArray(progress[key])?progress[key]:[]}
 function allTopics(){return subjects.reduce((n,s)=>n+s.topics.length,0)+excelLessons.length}
 function totalDone(){return subjects.reduce((n,s)=>n+completed(s.key).length,0)+completed('excel').length}
 function install(){
- const home=$('home');if(!home||$('curriculumHub'))return;
+ const home=$('dashboardCurriculum')||$('home');if(!home||$('curriculumHub'))return;
  const hub=document.createElement('section');hub.id='curriculumHub';
  hub.innerHTML='<div class="ch-head"><div><div class="ch-kicker">SHOSHO ACADEMY · YOUR WORLD · YOUR FUTURE</div><h2>مساحتك للتعلم والتطور ✨</h2><p>كل موادك ومهاراتك في مكان واحد. اختاري المادة وكملي من آخر درس وصلتي له.</p></div><button class="ch-guide-open" type="button" data-guide>دليل الاستخدام ؟</button></div><div class="ch-overview"><div><strong id="ch-done">0</strong><span>محاور مكتملة</span></div><div><strong id="ch-total">0</strong><span>إجمالي المحاور</span></div><div class="ch-overview-progress"><div class="ch-progress"><i id="ch-progress-fill"></i></div><span id="ch-progress-label">0% من رحلتك</span></div></div><label class="ch-search-label">ابحثي عن مادة أو درس<input id="ch-search" type="search" placeholder="مثال: amortissement أو الاحتمالات" autocomplete="off"></label><div class="ch-grid" id="ch-subject-grid"></div><div class="ch-hint">💡 تقدري ترجعي لأي مادة بأي وقت، وإنجازاتك محفوظة على هذا الجهاز.</div>';
  const view=document.createElement('section');view.id='curriculumView';view.hidden=true;
