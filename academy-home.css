@@ -24,3 +24,17 @@ main{min-width:0;padding:17px clamp(13px,2vw,30px) 48px}.topbar{height:53px;disp
 #shoshoSuite{margin-top:10px!important}footer{padding-bottom:10px}}
 @media(max-width:370px){.nav{flex-basis:62px;min-width:62px;font-size:8px}.hero h1{font-size:22px}.mascot{height:124px}.mascot img{height:125px}.mascot.robot img{height:115px}.stat{padding:7px}.stat b{font-size:16px}.subject{min-height:88px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Reference composition: illustrations and three desktop columns read left-to-right */
+.hero,.content-grid,.lower,.stats{direction:ltr}
+.hero-copy,.panel,.stat{direction:rtl}
+.stat{direction:ltr}
+.stat>div:last-child{direction:rtl;text-align:right}
+@media(max-width:760px){
+ .hero{direction:ltr}
+ .hero-copy{direction:rtl}
+ .content-grid,.lower{direction:rtl}
+ .stats{direction:rtl}
+ .stat{direction:rtl}
+ .stat>div:last-child{text-align:right}
+}
