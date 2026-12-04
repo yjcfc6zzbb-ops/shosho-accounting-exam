@@ -33,19 +33,19 @@
   </section>
   <div class="stats">
    <div class="stat"><div class="stat-icon">🏆</div><div><b id="statXp">0 XP</b><small>نقاطك الحالية</small></div></div>
-   <div class="stat"><div class="stat-icon">⭐</div><div><b id="statSessions">0</b><small>جلسات الدراسة</small></div></div>
+   <div class="stat level-stat"><div class="stat-icon">⭐</div><div><b id="statSessions">مستوى 1</b><small>مستواك الحالي</small></div></div>
    <div class="stat"><div class="stat-icon">🔥</div><div><b id="statStreak">0 يوم</b><small>على التوالي</small></div></div>
-   <div class="stat"><div class="stat-icon">◉</div><div><b id="statDone">0%</b><small>نسبة إنجاز المهام</small></div></div>
+   <div class="stat progress-stat"><div class="stat-icon"><span></span></div><div><b id="statDone">0%</b><small>نسبة الإنجاز</small></div></div>
   </div>
   <div class="content-grid">
    <section class="panel"><div class="panel-head"><div><h3>موادي الدراسية</h3><small>اختاري المادة وكملي رحلتك</small></div><button class="text-link" data-page="materials">عرض الكل ←</button></div><div class="subjects" id="subjectCards"></div></section>
    <section class="panel"><div class="panel-head"><h3>مهام اليوم</h3><button class="text-link" data-page="planner">جدولي ←</button></div><div class="tasks" id="homeTasks"></div><button class="primary wide-btn" data-page="planner">عرض الجدول الكامل　▦</button></section>
-   <section class="panel tutor-panel"><div class="tutor-top"><div class="tutor-avatar"><img src="/assets/hamoudi-robot.svg" alt=""></div><div class="tutor-title"><h3>حموودي AI ✨</h3><div class="online">● متصل وجاهز</div></div></div><p>شو ندرس اليوم يا شوشو؟ أنا جاهز أساعدك ونفهم كل درس خطوة بخطوة ♡</p><div class="tutor-actions"><button data-page="tutor">📖 شرح درس جديد</button><button data-page="tutor">✏️ حل تمرين</button><button data-page="exam">▤ إنشاء امتحان</button><button data-page="review">⟳ مراجعة أخطائي</button></div></section>
+   <section class="panel tutor-panel"><div class="tutor-top"><div class="tutor-avatar"><img src="/assets/hamoudi-robot.svg" alt=""></div><div class="tutor-title"><h3>حموودي AI ✨</h3><div class="online">● متصل وجاهز</div></div></div><p>شو ندرس اليوم يا شوشو؟ أنا جاهز أساعدك ونفهم كل درس خطوة بخطوة ♡</p><div class="tutor-actions"><button data-page="tutor">📖 شرح درس جديد</button><button data-page="tutor">✏️ حل تمرين</button><button data-page="exam">▤ إنشاء امتحان</button><button data-page="review">⟳ مراجعة أخطائي</button><button data-page="tutor">💬 اسألي حموودي أي سؤال</button></div></section>
   </div>
   <div class="lower">
-   <section class="panel"><div class="bigicon">🏅</div><h3>إنجازاتك الأخيرة</h3><p>كل خطوة صغيرة تقربك من هدفك</p><button data-page="achievements">عرض الإنجازات</button></section>
-   <section class="panel"><div class="bigicon">🧠</div><h3>مركز المراجعة الذكي</h3><p>راجعي المحاور التي تحتاج إلى تثبيت</p><button data-page="review">ابدئي المراجعة　⟳</button></section>
-   <section class="panel"><div class="bigicon">📚</div><h3>مكتبتك الدراسية</h3><p>ملفاتك وملخصاتك في مكان واحد</p><button data-page="library">فتح المكتبة　▣</button></section>
+   <section class="panel reward-panel"><div class="panel-head"><h3>إنجازاتك الأخيرة</h3><span>🏅</span></div><div class="reward-content"><div class="reward-medal">⭐</div><div><b id="recentReward">كل بداية إنجاز!</b><p id="rewardCaption">ابدئي أول جلسة دراسة لتحصلي على نقاطك الأولى</p></div></div><button data-page="achievements">عرض الإنجازات　→</button></section>
+   <section class="panel review-panel"><div class="panel-head"><h3>مركز المراجعة الذكي</h3><span>🧠</span></div><p>راجعي المحاور التي تحتاج إلى تثبيت وارجعي لأخطائك السابقة</p><button data-page="review">ابدئي المراجعة　⟳</button></section>
+   <section class="panel library-panel"><div class="panel-head"><h3>مكتبتك الدراسية</h3><span>📚</span></div><p>كل ملفاتك وملخصاتك في مكان واحد لتصلي إليها بسهولة</p><button data-page="library">فتح المكتبة　▣</button></section>
   </div>
  </div>
  <section id="dashboardCurriculum"></section><section id="dashboardTools"></section>
