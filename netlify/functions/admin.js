@@ -16,6 +16,8 @@ exports.handler = async function (event) {
   const headers = {};
   let responseBody = "";
   const res = {
+    set statusCode(value) { statusCode = value; },
+    get statusCode() { return statusCode; },
     setHeader(name, value) { headers[name] = value; },
     end(value) { responseBody = value == null ? "" : String(value); }
   };
