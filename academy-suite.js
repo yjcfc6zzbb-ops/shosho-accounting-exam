@@ -13,7 +13,7 @@ function mount(){const home=$('dashboardTools')||$('home');if(!home||$('shoshoSu
 }
 function renderStats(){const el=$('ss-stats');if(!el)return;el.innerHTML='<div><b>'+state.xp+'</b><small>نقاط الاجتهاد</small></div><div><b>'+state.streak+'</b><small>أيام الاستمرار</small></div><div><b>'+state.history.length+'</b><small>جلسات وإنجازات</small></div>'}
 function setPage(id){active=id;document.querySelectorAll('[data-ss]').forEach(b=>b.classList.toggle('active',b.dataset.ss===id));render()}
-function panel(title,sub,html){return '<div class="ss-pagehead"><div><span class="ss-eyebrow">SHOSHO ACADEMY</span><h3>'+title+'</h3><p>'+sub+'</p></div></div>'+html}
+function panel(title,sub,html){return '<div class="ss-pagehead"><div><span class="ss-eyebrow">SHOSHO ACADEMY</span><h3>'+title+'</h3><p>'+sub+'</p></div>'+(active==='dashboard'?'':'<button type="button" class="ss-page-back" data-ss-back>← رجوع إلى الأكاديمية</button>')+'</div>'+html}
 function card(title,desc,icon,id){return '<button class="ss-feature" data-ss="'+id+'"><span>'+icon+'</span><b>'+title+'</b><small>'+desc+'</small></button>'}
 function render(){
  const p=$('ss-page');if(!p)return;
@@ -53,6 +53,7 @@ function mapMarkup(map){return '<div class="ss-map-root">'+safe(map.root)+'</div
 function recent(){return state.history.length?state.history.slice(0,4).map(x=>'<p>✦ '+safe(x.label)+' <small>'+new Date(x.at).toLocaleDateString('ar')+'</small></p>').join(''):'<p class="ss-small">إنجازاتك رح تظهر هون بعد أول جلسة</p>'}
 function renderStats(){const el=$('ss-stats');if(el)el.innerHTML='<div><b>'+state.xp+'</b><small>نقاط الاجتهاد</small></div><div><b>'+state.streak+'</b><small>أيام الاستمرار</small></div><div><b>'+state.history.length+'</b><small>جلسات الدراسة</small></div>'}
 function onClick(e){
+ if(e.target.closest('[data-ss-back]')){setPage('dashboard');return}
  if(e.target.closest('[data-help]')){window.ShoshoCurriculum?.showGuide?.();return}
  const nav=e.target.closest('[data-ss]');if(nav){setPage(nav.dataset.ss);return}
  if(e.target.closest('#ss-task-add')){const text=$('ss-task-text').value.trim();if(!text)return;state.tasks.push({text,date:$('ss-task-date').value,done:false});save();log('إضافة مهمة دراسية',2);render();return}
