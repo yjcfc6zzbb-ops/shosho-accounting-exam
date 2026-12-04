@@ -1,5 +1,5 @@
-const CACHE="shosho-academy-shell-v17";
-const ASSETS=["/","/index.html","/academy.css","/academy.js","/curriculum.css","/curriculum.js","/academy-suite.css","/dashboard.css","/dashboard.js","/academy-home.js","/academy-home.css","/reference-dashboard.css","/exam.html","/academy-suite.js","/manifest.webmanifest","/icons/shosho-icon.svg","/assets/shosho-girl.svg","/assets/shosho-princess.b64","/assets/hamoudi-robot.svg","/assets/castle.svg","/assets/sleeping-cat.svg"];
+const CACHE="shosho-academy-shell-v18";
+const ASSETS=["/","/index.html","/academy.css","/academy.js","/curriculum.css","/curriculum.js","/academy-suite.css","/dashboard.css","/dashboard.js","/academy-home.js","/academy-home.css","/reference-dashboard.css","/night-library.css","/exam.html","/academy-suite.js","/manifest.webmanifest","/icons/shosho-icon.svg","/assets/shosho-girl.svg","/assets/shosho-princess.b64","/assets/hamoudi-robot.svg","/assets/castle.svg","/assets/sleeping-cat.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
