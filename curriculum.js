@@ -59,6 +59,7 @@ function install(){
  hub.innerHTML='<div class="ch-head"><div><div class="ch-kicker">SHOSHO ACADEMY · YOUR WORLD · YOUR FUTURE</div><h2>مساحتك للتعلم والتطور ✨</h2><p>كل موادك ومهاراتك في مكان واحد. اختاري المادة وكملي من آخر درس وصلتي له.</p></div><button class="ch-guide-open" type="button" data-guide>دليل الاستخدام ؟</button></div><div class="ch-overview"><div><strong id="ch-done">0</strong><span>محاور مكتملة</span></div><div><strong id="ch-total">0</strong><span>إجمالي المحاور</span></div><div class="ch-overview-progress"><div class="ch-progress"><i id="ch-progress-fill"></i></div><span id="ch-progress-label">0% من رحلتك</span></div></div><label class="ch-search-label">ابحثي عن مادة أو درس<input id="ch-search" type="search" placeholder="مثال: amortissement أو الاحتمالات" autocomplete="off"></label><div class="ch-grid" id="ch-subject-grid"></div><div class="ch-hint">💡 تقدري ترجعي لأي مادة بأي وقت، وإنجازاتك محفوظة على هذا الجهاز.</div>';
  const view=document.createElement('section');view.id='curriculumView';view.hidden=true;
  home.insertBefore(hub,home.children[1]||null);home.parentNode.insertBefore(view,home.nextSibling);
+ if(!view.dataset.actionsBound){view.addEventListener('click',lessonAction);view.dataset.actionsBound='yes'}
  renderHub();
  hub.addEventListener('click',e=>{const b=e.target.closest('[data-subject]');if(b)open(b.dataset.subject);if(e.target.closest('[data-guide]'))showGuide()});
  $('ch-search').addEventListener('input',renderHub);
@@ -78,7 +79,6 @@ function open(key){
  else {const s=subjects.find(x=>x.key===key);if(!s)return;const done=completed(key);view.innerHTML=shell(s.icon+' '+esc(s.name),esc(s.ar)+(s.note?' · '+esc(s.note):''),'<div class="ch-subject-summary"><b>'+done.length+' من '+s.topics.length+' محاور مكتملة</b><span>اختاري المحور لعرض هدفه ثم علّميه كمكتمل بعد دراسته</span></div><div class="ch-lesson-list">'+s.topics.map((t,i)=>lessonCard(key,t,i,done.includes(i))).join('')+'</div>')}
  hub.hidden=true;view.hidden=false;view.scrollIntoView({behavior:'smooth',block:'start'});
  view.querySelector('[data-ch-back]').onclick=()=>{view.hidden=true;hub.hidden=false;renderHub();hub.scrollIntoView({behavior:'smooth',block:'start'})};
- view.addEventListener('click',lessonAction);
  if(key==='excel')bindExcel();
 }
 function lessonCard(key,title,i,isDone){
@@ -112,7 +112,7 @@ function showGuide(){
  guideIndex=0;const modal=document.createElement('div');modal.id='ch-guide-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','دليل استخدام الموقع');
  modal.innerHTML='<div class="ch-guide-card"><div class="ch-guide-top"><span>SHOSHO GUIDE</span><button type="button" data-guide-close aria-label="إغلاق">✕</button></div><div class="ch-guide-mark">✦</div><div class="ch-guide-step" id="ch-guide-step"></div><div class="ch-guide-text" id="ch-guide-text"></div><div class="ch-guide-dots" id="ch-guide-dots"></div><div class="ch-guide-actions"><button type="button" class="ch-guide-next" id="ch-guide-next">التالي ←</button><button type="button" class="ch-guide-skip" data-guide-close>إغلاق الدليل</button></div></div>';
  document.body.appendChild(modal);const paint=()=>{$('ch-guide-step').textContent=guideSteps[guideIndex][0];$('ch-guide-text').textContent=guideSteps[guideIndex][1];$('ch-guide-dots').innerHTML=guideSteps.map((_,i)=>'<i class="'+(i===guideIndex?'active':'')+'"></i>').join('');$('ch-guide-next').textContent=guideIndex===guideSteps.length-1?'فهمت! ✓':'التالي ←'};
- paint();modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-guide-close]'))modal.remove()});$('ch-guide-next').onclick=()=>{if(guideIndex<guideSteps.length-1){guideIndex++;paint()}else{localStorage.setItem(GUIDE,'yes');modal.remove()}};
+ paint();modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-guide-close]')){localStorage.setItem(GUIDE,'yes');modal.remove()}});$('ch-guide-next').onclick=()=>{if(guideIndex<guideSteps.length-1){guideIndex++;paint()}else{localStorage.setItem(GUIDE,'yes');modal.remove()}};
 }
 document.addEventListener('DOMContentLoaded',()=>{install();if(!localStorage.getItem(GUIDE))setTimeout(()=>{if($('curriculumHub'))showGuide()},700)});
 if(document.readyState!=='loading')install();
