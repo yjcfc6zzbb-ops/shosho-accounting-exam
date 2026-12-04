@@ -33,3 +33,12 @@ body{background:radial-gradient(ellipse at 12% 0%,#30234a 0,transparent 34%),rad
 #curriculumView .ch-study-block{margin:12px 0;padding:13px;border:1px solid #64547f;border-radius:13px;background:linear-gradient(145deg,#211f3b,#17243a)}
 #curriculumView .ch-study-block b{display:block;color:#f0d99f;font-size:11px;margin:8px 0 4px}
 #curriculumView .ch-study-block p{font-size:12px;line-height:1.85;color:#d9d6e4;margin:4px 0 9px}
+
+#shoshoSuite .ss-admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#shoshoSuite .ss-admin-tabs span{border:1px solid #5b5278;border-radius:30px;padding:6px 10px;color:#f0d99f;font-size:10px;background:#24213d}
+#shoshoSuite .ss-card h4{color:#f0d99f;margin:2px 0 10px;font-size:13px}
+#shoshoSuite .ss-card p{font-size:11px;line-height:1.8;color:#d1d6e4}
+#shoshoSuite .ss-qoptions{display:grid;gap:7px;margin-top:9px}
+#shoshoSuite .ss-qoptions button{text-align:right;width:100%}
+#shoshoSuite .ss-task>span{flex:1;min-width:0;overflow-wrap:anywhere;color:#d7dbea}
+#shoshoSuite .ss-task button{flex:0 0 auto}
