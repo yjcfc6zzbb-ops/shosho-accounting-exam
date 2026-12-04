@@ -29,3 +29,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#30234a 0,transparent 34%),rad
 .btn{background:linear-gradient(135deg,#f0d99f,#c5a66c);color:#1a2133}.btn.secondary{background:#242440;color:#f4effa;border-color:#5a5074}
 .sectionhead h2{color:#f2e8d5}.note,.empty{color:#b8b2c8}
 .ss-help{border:1px solid #9b8151;border-radius:12px;background:#292441;color:#f0d99f;padding:8px 13px;font-weight:900;font-size:17px}
+
+#curriculumView .ch-study-block{margin:12px 0;padding:13px;border:1px solid #64547f;border-radius:13px;background:linear-gradient(145deg,#211f3b,#17243a)}
+#curriculumView .ch-study-block b{display:block;color:#f0d99f;font-size:11px;margin:8px 0 4px}
+#curriculumView .ch-study-block p{font-size:12px;line-height:1.85;color:#d9d6e4;margin:4px 0 9px}
