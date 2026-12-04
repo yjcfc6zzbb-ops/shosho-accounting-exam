@@ -64,7 +64,7 @@ function onChange(e){
  if(e.target.id==='ss-file'){Array.from(e.target.files||[]).forEach(file=>{if(file.size>4*1024*1024){alert('الملف أكبر من 4MB. اختاري ملفًا أصغر.');return}const reader=new FileReader();reader.onload=()=>{state.files.push({name:file.name,size:file.size,type:file.type,data:reader.result});if(!save()){state.files.pop();alert('مساحة التخزين غير كافية.');return}render()};reader.readAsDataURL(file)});return}
  if(e.target.id==='ss-import'){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);state=Object.assign({},defaults,x);save();renderStats();render();alert('تم استيراد النسخة الاحتياطية')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}};reader.readAsText(f);return}
 }
-function askTutor(){
+async function askTutor(){
  const subject=$('ss-ai-subject').value,mode=$('ss-ai-mode').value,question=$('ss-ai-question').value.trim(),status=$('ss-ai-status');if(!question){status.textContent='اكتبي السؤال أولًا حتى أقدر أساعدك';return}
  const labels={explain:'اشرح المفهوم بالعربية ثم بالفرنسية، مع مثال بسيط',solve:'حل التمرين خطوة بخطوة، ووضح سبب كل خطوة ولا تقفز للنتيجة',quiz:'أنشئ اختبارًا قصيرًا من 3 أسئلة حول الموضوع مع الإجابات والتفسير بعد كل سؤال',summarize:'لخص الدرس في نقاط مرتبة مع المصطلحات الأساسية بالفرنسية وترجمتها',translate:'ترجم المصطلحات والجمل واشرح معناها في سياق المادة'};
  status.textContent='حموودي عم يراجع السؤال وبيجهز الشرح…';
