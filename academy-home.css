@@ -24,3 +24,8 @@ main{min-width:0;padding:14px clamp(12px,1.8vw,28px) 38px;direction:rtl}.topbar{
 #shoshoSuite{margin-top:10px!important}footer{padding-bottom:10px}}
 @media(max-width:370px){.nav{flex-basis:62px;min-width:62px;font-size:8px}.hero h1{font-size:22px}.mascot{height:124px}.mascot img{height:125px}.mascot.robot img{height:115px}.stat{padding:7px}.stat b{font-size:16px}.subject{min-height:88px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.7);transform-origin:50% 42%}
+.hero-castle{position:absolute;z-index:0;right:1%;bottom:0;width:145px;height:145px;background:url('/assets/castle.svg') center bottom/contain no-repeat;opacity:.35;pointer-events:none;filter:drop-shadow(0 0 18px #a54dff)}
+.hero-copy,.mascot{z-index:1}
+@media(max-width:760px){.hero-castle{width:78px;height:85px;right:0;opacity:.2}.avatar img{transform:scale(1.7)}}
