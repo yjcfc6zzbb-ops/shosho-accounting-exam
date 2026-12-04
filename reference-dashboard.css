@@ -1,0 +1,40 @@
+/* SHOSHO ACADEMY — reference dashboard skin */
+:root{--bg:#09051a;--panel:#21103e;--panel2:#35145d;--line:#8c45c8;--gold:#ffd477;--gold2:#fff0b6;--purple:#9e35f5;--pink:#f28ce5;--text:#fff5ff;--muted:#d1b7e8}
+html,body{background:#09051a}
+body{background:radial-gradient(ellipse at 50% 0%,#45106c88,transparent 44%),radial-gradient(ellipse at 95% 85%,#5a1d8b44,transparent 34%),#09051a}
+#academy{grid-template-columns:205px minmax(0,1fr);max-width:1800px}
+.sidebar{background:linear-gradient(180deg,#11071f 0%,#10071e 72%,#170829 100%);border-right:1px solid #6e36a0;box-shadow:8px 0 36px #03000caa;padding:18px 13px}
+.brand{padding-bottom:17px;margin-bottom:12px}.brand-mark{font-size:49px}.brand strong{font-size:24px;color:#ffcf77;text-shadow:0 0 18px #ffbd5c55}.brand small{font-size:9px}
+.nav{min-height:43px;padding:8px 10px;font-size:12px;border-radius:13px;gap:11px}.nav .ni{font-size:21px;color:#e3a4ff}.nav.active,.nav:hover{background:linear-gradient(100deg,#9a2bfa,#5511a0);border-color:#d47cff;box-shadow:0 0 24px #a23cff99,inset 0 1px #ffffff33}
+.profile{border-top-color:#492363;padding-top:13px}.avatar{border-color:#dc9dff;background:#32144f;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+main{padding:12px clamp(12px,1.45vw,24px) 30px}
+.topbar{height:48px;margin-bottom:10px}.search{max-width:520px}.search input{height:42px;border-color:#7135a3;background:#170b2b;text-align:center;direction:rtl}.search:after{left:18px}.top-actions button{border-color:#7b42a8;background:#24113c}.top-actions .crown-btn{background:linear-gradient(110deg,#ffdf92,#d99b4c);color:#35183d;border-color:#f7c76e}
+.hero{min-height:260px;border-radius:22px;border-color:#a34fe1;background:radial-gradient(ellipse at 52% 110%,#bd48ff9c,transparent 45%),radial-gradient(ellipse at 12% 25%,#6e22adbb,transparent 44%),linear-gradient(110deg,#2b104c,#170a2c 56%,#230b43);box-shadow:0 13px 42px #03000caa,inset 0 1px #ffffff20}
+.hero:before{opacity:.48;background-image:radial-gradient(#ffe8bb 1px,transparent 1px),radial-gradient(#c58cff 1px,transparent 1px);background-size:29px 29px,53px 53px}
+.hero:after{bottom:-65px;height:110px;background:linear-gradient(175deg,transparent,#bd55ffbb);filter:blur(22px)}
+.hero h1{font-size:clamp(29px,3.1vw,45px);font-weight:700;color:#ffe4f8;text-shadow:0 0 22px #f68cdd77}.hero h1 em{color:#ffd17c}.hero p{font-size:13px;color:#f0dcfa}
+.hero-kicker{color:#ffdc9a}.primary{background:linear-gradient(110deg,#ffe7a6,#f7b94e);box-shadow:0 7px 24px #f3b74f77,inset 0 1px #fff}
+.mascot{height:245px}.mascot img{height:255px;max-width:300px;object-fit:contain;filter:drop-shadow(0 10px 20px #03000caa)}
+.mascot.robot img{height:210px;max-width:230px}
+.speech{border-color:#c26aff;background:linear-gradient(135deg,#321052ed,#4c1684ed);font-size:11px}
+.hero-castle{position:absolute;right:0;bottom:-8px;width:145px;height:145px;background:url('/assets/castle.svg') center bottom/contain no-repeat;opacity:.35;z-index:-1;filter:drop-shadow(0 0 18px #ad48ff)}
+.stats{gap:10px;margin:12px 0 14px}.stat{min-height:78px;border-color:#713ca0;border-radius:16px;background:linear-gradient(145deg,#351750,#1a0d30);box-shadow:0 7px 22px #03000c88,inset 0 1px #ffffff14}.stat-icon{background:linear-gradient(145deg,#583078,#32144e);font-size:26px}.stat b{color:#fff0c5;font-size:21px}.stat small{color:#d7bde9}
+.content-grid{grid-template-columns:minmax(0,1.55fr) minmax(220px,.82fr) minmax(250px,.88fr);gap:11px}
+.panel{border-color:#773ca5;border-radius:19px;background:linear-gradient(145deg,#2a1247,#180b2c);box-shadow:0 8px 27px #03000c88,inset 0 1px #ffffff13;padding:13px}
+.panel-head h3{color:#fff0ff}.panel-head small{color:#d2b4e9}.text-link{color:#e4aaff}
+.subject{min-height:108px;border-color:#7945a2;border-radius:15px;background:linear-gradient(145deg,#48216c,#26113e);box-shadow:inset 0 1px #ffffff16}.subject:hover{border-color:#e6b2ff;box-shadow:0 0 18px #a849ff55}.subject .si{font-size:29px}.subject b{font-size:11px}.subject small{color:#e2c8f5}
+.task{border-color:#66358d;background:linear-gradient(110deg,#351653,#241039);font-size:11px;min-height:42px}.task input{accent-color:#d875ff}.task-empty{border-color:#7b4c9c;color:#dfc8f0}
+.tutor-panel{background:linear-gradient(145deg,#2b1249,#190b30);border-color:#8a45b5}.tutor-title h3{color:#ffe0a0}.tutor-panel p{background:linear-gradient(110deg,#6420a2,#42126f);border:1px solid #8d48c1;font-size:11px}.tutor-actions button{border-color:#8c49b8;background:linear-gradient(110deg,#32154e,#25103d);font-size:10px}.tutor-actions button:hover{background:#5a2083;border-color:#e3a2ff}
+.lower{gap:10px;margin-top:11px}.lower .panel{min-height:142px;border-color:#7840a5;background:linear-gradient(145deg,#32154e,#1b0d30)}.lower h3{color:#ffe0a1}.lower p{color:#dec8ee}.lower button{border-color:#a15acb;background:#35164f;color:#ffe1a0}
+footer{position:relative;overflow:hidden;margin-top:14px;min-height:115px;padding:25px 18px;border:1px solid #8c48bd;border-radius:20px;background:radial-gradient(ellipse at 50% 120%,#a83affaa,transparent 58%),linear-gradient(100deg,#21103f,#160a2d 52%,#28104b);color:#ffe0a0;font:italic 25px Georgia,serif;letter-spacing:0;text-shadow:0 0 18px #f49ce8aa}
+footer:before{content:'♜';position:absolute;left:25px;bottom:-25px;font-size:100px;color:#c276ff66;text-shadow:0 0 30px #9b3fff}
+footer:after{content:'✧  SHOSHO ACADEMY  ♡  ✧';display:block;margin-top:4px;font:italic 12px Georgia,serif;color:#f3d8ff}
+@media(max-width:1250px){#academy{grid-template-columns:190px minmax(0,1fr)}.content-grid{grid-template-columns:minmax(0,1.3fr) minmax(215px,.8fr)}.tutor-panel{grid-column:1/-1;display:flex}.tutor-actions{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+#academy{display:block;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.sidebar{position:fixed;inset:auto 0 0 0;height:auto;min-height:0;padding:6px 7px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid #8b45bd;display:flex;flex-direction:row;gap:4px;overflow-x:auto;white-space:nowrap;background:#10071ff2;backdrop-filter:blur(18px)}
+main{padding:8px 9px 18px}.topbar{height:43px}.mobile-brand{color:#ffdc9b}.search input{height:37px;font-size:10px}.top-actions button{padding:6px 7px;font-size:9px}
+.hero{min-height:0;padding:9px 7px 7px;grid-template-columns:1fr 1fr;border-radius:18px}.hero-copy{grid-column:1/-1;grid-row:1;padding:4px 3px 2px}.hero h1{font-size:clamp(23px,6vw,30px);margin:4px 0}.hero p{font-size:10px;margin:0 0 8px}.mascot{height:138px}.mascot img{height:145px;max-width:165px}.mascot.robot img{height:128px;max-width:145px}.speech{top:0;padding:5px 7px;font-size:8px}.hero-castle{width:80px;height:80px;opacity:.2}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 10px}.stat{min-height:65px;padding:7px 8px;gap:7px}.stat b{font-size:17px}.stat-icon{width:34px;height:34px;font-size:19px}
+.content-grid{grid-template-columns:minmax(0,1fr);gap:8px}.panel{padding:10px;border-radius:15px}.subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.subject{min-height:95px}.tutor-panel{display:flex}.tutor-actions{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr;gap:8px;margin-top:8px}.lower .panel{min-height:0}footer{min-height:88px;padding:18px 12px;font-size:20px}
+}
