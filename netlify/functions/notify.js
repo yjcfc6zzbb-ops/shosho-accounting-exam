@@ -1,0 +1,28 @@
+const notifyHandler = require("../../api/notify.js");
+
+exports.handler = async function (event) {
+  let body;
+  if (event.body) {
+    const raw = event.isBase64Encoded
+      ? Buffer.from(event.body, "base64").toString("utf8")
+      : event.body;
+    try { body = JSON.parse(raw); }
+    catch (_) {
+      return { statusCode: 400, headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ ok: false, error: "Invalid JSON" }) };
+    }
+  }
+  const req = { method: event.httpMethod, body };
+  const headers = {};
+  let responseBody = "";
+  const res = {
+    setHeader(name, value) { headers[name] = value; },
+    end(value) { responseBody = value == null ? "" : String(value); }
+  };
+  try {
+    await notifyHandler(req, res);
+    return { statusCode: 200, headers, body: responseBody };
+  } catch (error) {
+    console.error("Netlify notification adapter failed:", error && error.message);
+    return { statusCode: 500, headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ ok: false, error: "تعذر إرسال الإشعار." }) };
+  }
+};
