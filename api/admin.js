@@ -31,7 +31,13 @@ module.exports=async function handler(req,res){
   if(Buffer.byteLength(JSON.stringify(data),"utf8")>900000)return reply(res,413,{ok:false,error:"حجم مكتبة المحتوى تجاوز الحد المسموح"});
   const payload={message:"Update SHOSHO ACADEMY managed content",branch:BRANCH,content:Buffer.from(JSON.stringify(data,null,2),"utf8").toString("base64")};if(current.sha)payload.sha=current.sha;
   const saved=await fetch(API,{method:"PUT",headers:{Authorization:"Bearer "+process.env.GITHUB_TOKEN,Accept:"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify(payload)});
-  if(!saved.ok){console.error("Admin content write failed:",saved.status);return reply(res,502,{ok:false,error:"تعذر حفظ التعديل على مستودع الأكاديمية"})}
+  if(!saved.ok){
+   let detail={};try{detail=await saved.json()}catch(_){}
+   const reason=String(detail.message||"").slice(0,220);
+   console.error("Admin content write failed:",saved.status,reason);
+   const hint=saved.status===401||saved.status===403?"تحققي من صلاحية Contents: Read and write للتوكن ومن اختياره للمستودع الصحيح.":saved.status===404?"التوكن لا يرى المستودع أو الفرع المحدد.":saved.status===409||saved.status===422?"قد تكون هناك حماية على الفرع أو تعارض في نسخة الملف.": "راجعي إعدادات GITHUB_TOKEN وصلاحيات المستودع.";
+   return reply(res,502,{ok:false,error:"فشل GitHub في حفظ التعديل (HTTP "+saved.status+"). "+hint});
+  }
   return reply(res,200,{ok:true,lessons:data.lessons,questions:data.questions});
  }catch(e){console.error("Admin API failed:",e.message);return reply(res,502,{ok:false,error:"حدث خطأ أثناء إدارة المحتوى"})}
 };
