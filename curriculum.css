@@ -24,3 +24,5 @@
 #curriculumView .ch-novel article{border-top:1px solid #39445e;margin-top:10px;padding:9px 3px}
 #curriculumView .ch-novel article b{font-size:11px;color:#e8c982}
 #curriculumView .ch-novel article p{font-size:11px;line-height:1.85;color:#d1d6e3;margin:5px 0}
+
+#curriculumView .ch-part-heading{margin:17px 0 8px;padding:10px 12px;border-right:3px solid #e8c982;border-radius:9px;background:#24213e;color:#f0d99f;font-size:12px;font-weight:850}
