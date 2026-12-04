@@ -18,14 +18,14 @@ After adding or changing environment variables, redeploy the Vercel Preview depl
 - Bilingual lesson notes, key terms, examples, and a 30-chapter Arabic study guide for *Candide*.
 - SHOSHO GUIDE walkthrough, searchable FAQ, glossary, and persistent help button.
 - Local progress tracking, study planner, calendar dates, notes, digital file shelf, focus timer, and personal study board.
-- AI study tutor endpoint with server-side key handling.
-- Password-protected content dashboard for publishing lessons and multiple-choice questions.
+- AI study tutor endpoint with server-side key handling and image-based exercise explanations (PNG/JPG/WEBP). PDF files can be stored in the local library; PDF-to-AI extraction is not enabled yet.
+- Password-protected content dashboard for publishing lessons and multiple-choice questions to the development branch.
 - Public student view of published lessons and questions.
 - Consent-based NTF notifications for visits, practice answers, exam results, and study activity.
 
 ## Storage and privacy
 
-Browser-based notes, tasks, uploaded files, progress, and personal study board are stored locally in the current browser/device. They do not automatically synchronize across devices. The managed content dashboard stores published lesson and question content in this repository. AI questions are sent to the configured AI provider only after the student submits them; the site does not save the question text.
+Browser-based notes, tasks, uploaded files (up to 2MB each), progress, mind maps, and personal study board are stored locally in the current browser/device. They do not automatically synchronize across devices. The managed content dashboard stores published lesson and question content in this repository. AI questions are sent to the configured AI provider only after the student submits them; the site does not save the question text.
 
 ## Deployment safety
 
