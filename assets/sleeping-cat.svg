@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" role="img" aria-label="A little cat sleeping curled up">
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e7d1"/><stop offset=".55" stop-color="#d9bfd4"/><stop offset="1" stop-color="#a88caf"/></linearGradient>
+ <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9a9c5"/><stop offset="1" stop-color="#c786ae"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="106" cy="119" rx="74" ry="10" fill="#05030b" opacity=".55" filter="url(#shadow)"/>
+<!-- curled body -->
+<path d="M44 102C26 82 37 45 75 37c31-7 63 6 75 31 12 24-3 49-32 52-19 2-31-7-34-20-3-12 6-22 18-23 10-1 17 5 18 13-13-8-25 2-19 14 7 13 31 8 39-4 12-18-3-43-30-48-32-7-64 11-63 39 1 14 10 23 24 29-16 1-29-5-39-18z" fill="url(#fur)" stroke="#7d6384" stroke-width="3" stroke-linejoin="round"/>
+<!-- head and ears -->
+<path d="M50 70L49 31Q50 20 60 29L82 47Q95 43 108 48L128 28Q138 19 141 33L145 71Q137 99 101 101Q63 99 50 70Z" fill="url(#fur)" stroke="#7d6384" stroke-width="3" stroke-linejoin="round"/>
+<path d="M57 39L59 31L73 48Z M127 46L137 31L138 56Z" fill="url(#ear)"/>
+<!-- sleeping face -->
+<path d="M71 70Q80 78 89 70 M108 70Q117 78 126 70" fill="none" stroke="#6d536f" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M96 80l5 4 5-4" fill="none" stroke="#b87999" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M96 86q5 5 10 0" fill="none" stroke="#8e607d" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M61 82q-10 5-16 0 M134 82q10 5 16 0" fill="none" stroke="#d99bb6" stroke-width="2" stroke-linecap="round"/>
+<!-- paws -->
+<path d="M73 105q-2 12 13 13h20q9-1 6-10" fill="#f3dfd8" stroke="#987b94" stroke-width="2.5"/>
+<!-- sleepy sparkles -->
+<g fill="#f7dba5" stroke="#8b6a94" stroke-width="1"><path d="M169 35l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M190 75l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+<g fill="#f6d8ed" font-family="Georgia,serif" font-weight="bold"><text x="153" y="24" font-size="18">z</text><text x="174" y="14" font-size="12">z</text></g>
+</svg>
