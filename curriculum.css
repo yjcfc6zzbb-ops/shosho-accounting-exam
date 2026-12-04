@@ -36,3 +36,11 @@
 #curriculumView .ch-study-block{padding:12px;margin:10px 0;border:1px solid #46516d;border-radius:13px;background:linear-gradient(145deg,#1b2941,#171d32)}
 #curriculumView .ch-study-block b{display:block;margin:5px 0;color:#f0d99f;font-size:12px}
 #curriculumView .ch-study-block p{margin:4px 0 12px}
+
+#curriculumView [data-lesson-panel="fr"]{direction:ltr;text-align:left}
+#curriculumView [data-lesson-panel="fr"] .ch-study-block{text-align:left}
+#curriculumView [data-lesson-panel="ar"]{direction:rtl;text-align:right}
+#curriculumView .ch-language-switch button{min-width:112px}
+#curriculumView .ch-lesson-detail{background:linear-gradient(145deg,#17102a55,#21133a55);border-radius:0 0 14px 14px;padding:13px 10px 10px}
+#curriculumView .ch-lesson-detail>p{line-height:1.9}
+@media(max-width:430px){#curriculumView .ch-language-switch{width:100%;display:grid;grid-template-columns:1fr 1fr}#curriculumView .ch-language-switch button{min-width:0}}
