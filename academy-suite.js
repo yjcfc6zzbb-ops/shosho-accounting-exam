@@ -78,5 +78,5 @@ function download(name,content,type){const a=document.createElement('a'),url=URL
 document.addEventListener('input',e=>{if(e.target.id==='ss-notes'){state.notes=e.target.value;save();$('ss-notes-status').textContent='تم الحفظ ✓'}if(e.target.id==='ss-board'){state.board=e.target.value;save()}if(e.target.id==='ss-search'){const q=e.target.value.toLowerCase();const entries=[];if(window.ShoshoCurriculum?.subjects)window.ShoshoCurriculum.subjects.forEach(s=>s.topics.forEach(t=>entries.push({title:t,sub:s.name})));state.customLessons.forEach(l=>entries.push({title:l.title,sub:l.subject,body:l.body}));$('ss-search-results').innerHTML=entries.filter(x=>(x.title+' '+x.sub+' '+(x.body||'')).toLowerCase().includes(q)).slice(0,40).map(x=>'<div class="ss-search-result"><b>'+safe(x.title)+'</b><small>'+safe(x.sub)+'</small></div>').join('')||(q?'<p class="ss-small">ما لقينا نتائج</p>':'')}}
 );
 document.addEventListener('DOMContentLoaded',mount);if(document.readyState!=='loading')mount();
-window.ShoshoSuite={open:setPage,version:'1.0.0'};
+window.ShoshoSuite={open:setPage,recordStudy:label=>log(label,10),version:'1.0.0'};
 })();
