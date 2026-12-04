@@ -101,7 +101,7 @@ function install(){
  const hub=document.createElement('section');hub.id='curriculumHub';
  hub.innerHTML='<div class="ch-head"><div><div class="ch-kicker">SHOSHO ACADEMY · YOUR WORLD · YOUR FUTURE</div><h2>مساحتك للتعلم والتطور ✨</h2><p>كل موادك ومهاراتك في مكان واحد. اختاري المادة وكملي من آخر درس وصلتي له.</p></div><button class="ch-guide-open" type="button" data-guide>دليل الاستخدام ؟</button></div><div class="ch-overview"><div><strong id="ch-done">0</strong><span>محاور مكتملة</span></div><div><strong id="ch-total">0</strong><span>إجمالي المحاور</span></div><div class="ch-overview-progress"><div class="ch-progress"><i id="ch-progress-fill"></i></div><span id="ch-progress-label">0% من رحلتك</span></div></div><label class="ch-search-label">ابحثي عن مادة أو درس<input id="ch-search" type="search" placeholder="مثال: amortissement أو الاحتمالات" autocomplete="off"></label><div class="ch-grid" id="ch-subject-grid"></div><div class="ch-hint">💡 تقدري ترجعي لأي مادة بأي وقت، وإنجازاتك محفوظة على هذا الجهاز.</div>';
  const view=document.createElement('section');view.id='curriculumView';view.hidden=true;
- home.insertBefore(hub,home.children[1]||null);home.parentNode.insertBefore(view,home.nextSibling);
+ home.insertBefore(hub,home.children[1]||null);home.appendChild(view);
  if(!$('ch-global-help')){const helpButton=document.createElement('button');helpButton.id='ch-global-help';helpButton.type='button';helpButton.textContent='؟';helpButton.setAttribute('aria-label','دليل استخدام SHOSHO ACADEMY');helpButton.onclick=showGuide;document.body.appendChild(helpButton)}
  if(!view.dataset.actionsBound){view.addEventListener('click',lessonAction);view.dataset.actionsBound='yes'}
  renderHub();
