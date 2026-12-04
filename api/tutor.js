@@ -55,7 +55,9 @@ module.exports = async function handler(req, res) {
   const parts = [{ text: prompt }];
   if (image) parts.push({ inlineData: { mimeType: image.mimeType, data: image.data } });
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  // Gemini 2.5 generation access is restricted for new projects.
+  // Flash-Lite is the lower-cost current model for this tutoring workload.
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 25000);
 
