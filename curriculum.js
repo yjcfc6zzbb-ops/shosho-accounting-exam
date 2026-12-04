@@ -101,7 +101,7 @@ const candideFrench=[
 'Candide retrouve Pangloss malade et misérable. Il apprend la destruction de la famille de Cunégonde et part avec Jacques vers Lisbonne.',
 'Une tempête frappe le navire. Jacques meurt en tentant de sauver un marin. Candide et Pangloss arrivent à Lisbonne avant le tremblement de terre.',
 'Après le séisme, les autorités organisent un autodafé prétendant empêcher de nouvelles catastrophes. Pangloss est condamné et Candide est fouetté.',
-Une vieille femme soigne secrètement Candide et l’accompagne jusqu’à Cunégonde.',
+'Une vieille femme soigne secrètement Candide et l’accompagne jusqu’à Cunégonde.',
 'Cunégonde raconte l’attaque du château et les violences qu’elle a subies. Elle explique comment deux hommes exercent leur pouvoir sur elle.',
 'Candide tue le grand inquisiteur puis Don Issachar pour se défendre et protéger Cunégonde. Il s’enfuit avec Cunégonde et la vieille femme.',
 'Le groupe quitte Lisbonne et arrive à Buenos Aires après plusieurs difficultés. Le gouverneur s’intéresse à Cunégonde.',
