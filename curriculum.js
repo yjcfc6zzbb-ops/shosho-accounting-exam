@@ -63,7 +63,8 @@ const lessonDetails={
 'Past Continuous & Present Perfect':['Past Continuous يصف فعلًا كان مستمرًا في وقت ماضٍ، وPresent Perfect يربط تجربة أو حدثًا ماضيًا بالحاضر.','was/were + verb-ing · have/has + past participle','I was reading when she called. / I have finished my homework.'],
 'Future, Modal Verbs & Passive Voice':['Will للتنبؤ أو القرار السريع، going to للخطة أو الدليل، modal verbs للقدرة والنصيحة والاحتمال، والمبني للمجهول يركز على الفعل أو المتلقي.','will · be going to · can · should · must · be + past participle','The lesson is explained by the teacher.'],
 'Conditionals, Comparatives & Articles':['راجعي أنواع الشرط الأساسية، وصيغ المقارنة والتفضيل، واستعمال a/an/the أو عدم وضع أداة حسب الاسم والسياق.','if · than · the most · a / an / the','If you study, you will improve. / Shosho is more confident now.']
-};
+,
+'Vocabulary, Reading, Writing & Translation':['يركز هذا المحور على فهم النصوص واستخراج الفكرة العامة والتفاصيل، وتوسيع المفردات، وكتابة فقرة مترابطة، وترجمة المعنى حسب السياق لا كلمة بكلمة.','Main idea · Key words · Context · Paragraph · Translation · Synonyms','اقرئي النص مرة لفهم الموضوع، ثم أعيدي قراءته لتحديد الكلمات المفتاحية والإجابة مع الاستشهاد بجملة من النص عند الحاجة.']};
 
 const LANG_KEY='shosho_lesson_language_v1';
 let lessonLanguage=localStorage.getItem(LANG_KEY)==='ar'?'ar':'fr';
