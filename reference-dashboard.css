@@ -233,8 +233,8 @@ footer{background:radial-gradient(ellipse at 50% 120%,#a83aff88,transparent 58%)
 @media(max-width:760px){.reward-content{padding:8px}.reward-medal{width:48px;height:48px;font-size:27px}.reward-content b{font-size:12px}}
 
 /* Actual Shosho princess artwork + closer composition to the supplied reference */
-.hero{display:grid;grid-template-columns:minmax(210px,.82fr) minmax(340px,1.25fr) minmax(205px,.82fr);align-items:center;gap:10px;min-height:286px;padding:12px 16px;overflow:hidden;position:relative}
-.hero-copy{grid-column:auto;grid-row:auto;z-index:2;text-align:center}
+.hero{display:grid;grid-template-columns:minmax(210px,.82fr) minmax(340px,1.25fr) minmax(205px,.82fr);align-items:center;gap:10px;min-height:286px;padding:12px 16px;overflow:hidden;position:relative;direction:ltr}
+.hero-copy{grid-column:auto;grid-row:auto;z-index:2;text-align:center;direction:rtl}
 .hero-copy h1{font-size:clamp(32px,3.3vw,49px);margin:10px 0 12px;color:#ffe4a0;text-shadow:0 0 23px #f6a4e688}
 .hero-copy h1 em{color:#ffc86b;font-style:normal}
 .hero-copy p{font-size:15px;color:#f0d9ff;margin:0 0 17px}
