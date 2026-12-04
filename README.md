@@ -6,7 +6,7 @@ Private learning platform for Shosho. Development work is maintained on branch `
 
 The repository includes `netlify.toml` and Netlify Function adapters in `netlify/functions/`. The existing API implementations remain in `api/` and are reused by the adapters. The redirect configuration maps `/api/tutor`, `/api/notify`, and `/api/admin` to their matching Netlify Functions, so the frontend URLs do not need to change.
 
-Connect the GitHub repository to Netlify and select the branch `shosho-academy-dev-2026-12-04`. The build configuration is already in `netlify.toml`; no build command is required for this static site.
+Connect the GitHub repository to Netlify and select the branch `shosho-academy-dev-2026-12-04`. The build configuration is already in `netlify.toml`. A small build script copies the public site into `dist/` while excluding server source, private managed content, and deployment configuration from the public deploy.
 
 ### Required environment variables
 
