@@ -120,7 +120,7 @@ function shell(title,sub,body){return '<button class="ch-back" data-ch-back>← 
 function open(key){
  const view=$('curriculumView'),hub=$('curriculumHub');if(!view||!hub)return;
  if(key==='excel'){view.innerHTML=shell('EXCEL ACADEMY','تعلمي Excel من الصفر حتى تنجزي جداولك بثقة',excelMarkup());}
- else {const s=subjects.find(x=>x.key===key);if(!s)return;const done=completed(key);view.innerHTML=shell(s.icon+' '+esc(s.name),esc(s.ar)+(s.note?' · '+esc(s.note):''),'<div class="ch-subject-summary"><b>'+done.length+' من '+s.topics.length+' محاور مكتملة</b><span>اختاري المحور لعرض هدفه ثم علّميه كمكتمل بعد دراسته</span></div><div class="ch-lesson-list">'+s.topics.map((t,i)=>lessonCard(key,t,i,done.includes(i))).join('')+'</div>')}
+ else {const s=subjects.find(x=>x.key===key);if(!s)return;const done=completed(key);view.innerHTML=shell(s.icon+' '+esc(s.name),esc(s.ar)+(s.note?' · '+esc(s.note):''),'<div class="ch-subject-summary"><b>'+done.length+' من '+s.topics.length+' محاور مكتملة</b><span>اختاري المحور لعرض هدفه ثم علّميه كمكتمل بعد دراسته</span></div><div class="ch-lesson-list">'+s.topics.map((t,i)=>(key==='organization'&&i===0?'<div class="ch-part-heading">Partie 1 · La stratégie</div>':key==='organization'&&i===5?'<div class="ch-part-heading">Partie 2 · GRH · Gestion des ressources humaines</div>':'')+lessonCard(key,t,i,done.includes(i))).join('')+'</div>')}
  hub.hidden=true;view.hidden=false;view.scrollIntoView({behavior:'smooth',block:'start'});
  view.querySelector('[data-ch-back]').onclick=()=>{view.hidden=true;hub.hidden=false;renderHub();hub.scrollIntoView({behavior:'smooth',block:'start'})};
  if(key==='excel')bindExcel();
