@@ -19,4 +19,8 @@ $('academySearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){openMater
 document.addEventListener('change',e=>{const i=e.target.closest('[data-task]');if(!i)return;const s=getState(),tasks=s.tasks||[];const today=tasks.filter(t=>!t.date||t.date===new Date().toISOString().slice(0,10));const t=today[Number(i.dataset.task)];if(!t)return;t.done=i.checked;localStorage.setItem('shosho_suite_v1',JSON.stringify(s));renderTasks();stats()});
 document.addEventListener('DOMContentLoaded',()=>{renderSubjects();renderTasks();stats()});if(document.readyState!=='loading'){renderSubjects();renderTasks();stats()}
 window.addEventListener('focus',()=>{renderTasks();stats()});
+// Load the original Shosho princess artwork (stored as a compact text asset for static hosting).
+async function loadShoshoPrincess(){try{const response=await fetch('/assets/shosho-princess.b64',{cache:'no-store'});if(!response.ok)throw new Error('Artwork unavailable');const encoded=(await response.text()).trim();if(!encoded.startsWith('UklGR'))throw new Error('Artwork data invalid');const src='data:image/webp;base64,'+encoded;document.querySelectorAll('[data-shosho-princess]').forEach(img=>{img.src=src;img.classList.add('princess-artwork')})}catch(error){console.warn('Shosho artwork could not load',error)}}
+loadShoshoPrincess();
+
 })();
