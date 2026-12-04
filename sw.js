@@ -1,4 +1,4 @@
-const CACHE="shosho-academy-shell-v12";
+const CACHE="shosho-academy-shell-v13";
 const ASSETS=["/","/index.html","/academy.css","/academy.js","/curriculum.css","/curriculum.js","/academy-suite.css","/dashboard.css","/dashboard.js","/academy-home.js","/academy-home.css","/reference-dashboard.css","/exam.html","/academy-suite.js","/manifest.webmanifest","/icons/shosho-icon.svg","/assets/shosho-girl.svg","/assets/hamoudi-robot.svg","/assets/castle.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
