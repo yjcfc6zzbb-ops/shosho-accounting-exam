@@ -18,3 +18,9 @@
 #ch-guide-modal .ch-guide-result b,#ch-guide-modal .ch-guide-result span{display:block;font-size:10px;line-height:1.6}
 #ch-guide-modal .ch-guide-result b{color:#f0d99f}#ch-guide-modal .ch-guide-result span{color:#c9d1df}
 @media(max-width:600px){#ch-global-help{right:12px;bottom:12px;width:42px;height:42px}}
+
+#curriculumView .ch-novel{margin:12px 0;border:1px solid #66577f;border-radius:13px;background:#171e36;padding:11px}
+#curriculumView .ch-novel summary{cursor:pointer;color:#f0d99f;font-size:12px;font-weight:800}
+#curriculumView .ch-novel article{border-top:1px solid #39445e;margin-top:10px;padding:9px 3px}
+#curriculumView .ch-novel article b{font-size:11px;color:#e8c982}
+#curriculumView .ch-novel article p{font-size:11px;line-height:1.85;color:#d1d6e3;margin:5px 0}
