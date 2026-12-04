@@ -218,3 +218,16 @@ footer{background:radial-gradient(ellipse at 50% 120%,#a83aff88,transparent 58%)
  .lower{grid-template-columns:1fr;gap:8px;margin-top:8px}.lower .panel{min-height:0}
  footer{min-height:78px;padding:15px 10px;font-size:19px}
 }
+/* Reference details and live dashboard indicators */
+.progress-stat .stat-icon{position:relative;border-radius:50%;background:conic-gradient(#bd5dff var(--progress,0%),#48d7e9 0,#3d205c 0);box-shadow:0 0 16px #9d42ff55}
+.progress-stat .stat-icon:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#25103d;box-shadow:inset 0 0 8px #0008}
+.progress-stat .stat-icon span{display:none}
+.reward-content{display:flex;align-items:center;gap:12px;text-align:right;padding:9px 10px;margin:6px 0 10px;border:1px solid #77439a;border-radius:15px;background:linear-gradient(120deg,#3b1b5b,#211039)}
+.reward-medal{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:32px;background:radial-gradient(circle,#ffe9a4,#d18b34 70%,#8a4d20);box-shadow:0 0 20px #ffcf6b66}
+.reward-content b{color:#ffe3a0;font-size:13px}.reward-content p{margin:3px 0 0;color:#d6c2e7;font-size:10px;line-height:1.6}
+.lower .panel-head{margin-bottom:6px}.lower .panel-head h3{font-size:13px}.lower .panel-head>span{font-size:24px;filter:drop-shadow(0 0 8px #c65dff)}
+.lower .panel>button{background:linear-gradient(100deg,#52206f,#32124d);border-color:#a25bc7;color:#ffe3a2;box-shadow:0 0 13px #a13cff22}
+.reward-panel{background:linear-gradient(145deg,#3a194f,#1c0c30)!important}
+.review-panel{background:linear-gradient(145deg,#2c1453,#170b30)!important}
+.library-panel{background:linear-gradient(145deg,#34144e,#180a2c)!important}
+@media(max-width:760px){.reward-content{padding:8px}.reward-medal{width:48px;height:48px;font-size:27px}.reward-content b{font-size:12px}}
