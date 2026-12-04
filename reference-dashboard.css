@@ -152,3 +152,69 @@ footer{margin-top:16px}
  .content-grid{grid-template-columns:minmax(0,1fr) minmax(220px,.8fr)}
  .tutor-panel{grid-column:1/-1}
 }
+
+/* FINAL REFERENCE MATCH — SHOSHO ACADEMY */
+:root{--ref-violet:#a33dff;--ref-pink:#f58fe8;--ref-gold:#ffd477}
+#academy{grid-template-columns:226px minmax(0,1fr);max-width:1920px}
+.sidebar{background:linear-gradient(180deg,#10051e 0%,#10071f 58%,#1a082c 100%);border-right:1px solid #7d42a9}
+.brand-mark{font-size:48px;filter:drop-shadow(0 0 15px #ffd47799)}
+.brand strong{font-size:25px;line-height:1.08;text-shadow:0 0 18px #f9c76b55}
+.nav{position:relative;min-height:45px;border:1px solid transparent}
+.nav .ni{filter:drop-shadow(0 0 7px #d779ff99)}
+.nav.active{background:linear-gradient(100deg,#a52bff,#5410a5);border-color:#e19bff;box-shadow:0 0 25px #a13bff99,inset 0 1px #fff7}
+.profile{padding-top:14px}
+.avatar{border:2px solid #f2a6f2;box-shadow:0 0 18px #d75bff66}
+.topbar{margin-bottom:12px}
+.search input{background:linear-gradient(100deg,#160923,#210d35);border-color:#874bb3;box-shadow:0 0 20px #8b35c522,inset 0 0 14px #0008}
+.bell{position:relative}
+.bell i{position:absolute;top:-7px;right:-4px;min-width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#f02b68;color:#fff;font-size:10px;font-style:normal;font-weight:900;border:2px solid #160a28}
+.hero{min-height:292px;border-radius:25px;border-color:#a64de0;background:radial-gradient(ellipse at 50% 115%,#c24cff99,transparent 48%),radial-gradient(ellipse at 9% 25%,#8529c7a8,transparent 42%),radial-gradient(ellipse at 94% 28%,#6122a188,transparent 40%),linear-gradient(105deg,#281047,#160a2c 52%,#230b40);box-shadow:0 15px 48px #02000aaa,inset 0 1px #fff3}
+.hero:before{opacity:.52;background-image:radial-gradient(#ffe8b8 1px,transparent 1px),radial-gradient(#dc9aff 1px,transparent 1px),radial-gradient(#fff 1px,transparent 1px);background-size:29px 29px,47px 47px,83px 83px;background-position:0 0,17px 11px,31px 26px}
+.hero h1{font-size:clamp(34px,3.2vw,50px);text-shadow:0 0 25px #f38cdb88}
+.hero p{font-size:14px}.hero-kicker{color:#ffe0a0}
+.mascot{height:278px}
+.mascot img{height:285px;max-width:310px;object-position:center bottom;filter:drop-shadow(0 12px 23px #080313aa) drop-shadow(0 0 16px #c16cff44)}
+.mascot.robot img{height:235px;max-width:240px}
+.speech{background:linear-gradient(135deg,#321052ed,#571a88ed);border-color:#d178ff;box-shadow:0 0 20px #a13cff55}
+.primary{background:linear-gradient(110deg,#fff0b2,#ffc65d 62%,#e9a33c);color:#2d153d;box-shadow:0 7px 24px #ffc45f77,inset 0 1px #fff}
+.stats{gap:12px;margin:13px 0 15px}
+.stat{background:linear-gradient(145deg,#351750,#190b30);border-color:#8145ad;box-shadow:0 8px 24px #03000c99,inset 0 1px #fff2}
+.stat:nth-child(2){background:linear-gradient(145deg,#4b2b38,#261039);border-color:#b8754c}
+.stat:nth-child(4) .stat-icon{border-radius:50%;background:conic-gradient(#bf5cff 0 28%,#48d5e9 28% 54%,#a4f06c 54% 78%,#55306f 78% 100%);position:relative;color:transparent}
+.stat:nth-child(4) .stat-icon:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#24103d;box-shadow:inset 0 0 8px #0009}
+.stat b{color:#fff0c7}
+.content-grid{gap:13px}
+.panel{background:linear-gradient(145deg,#2b1248,#180a2c);border-color:#8446b2;box-shadow:0 9px 29px #02000c99,inset 0 1px #fff2}
+.subject{background:linear-gradient(145deg,#47216d,#25103f);border-color:#8050a7}
+.subject:after{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9b39ed,#5c10a6);color:#fff;box-shadow:0 0 12px #a33dff77}
+.task{background:linear-gradient(100deg,#351650,#241039);border-color:#754096}
+.tutor-panel{background:linear-gradient(145deg,#2d124b,#190b30);border-color:#9951c3}
+.tutor-panel p{background:linear-gradient(110deg,#6a20aa,#40116f);border-color:#a94de0}
+.tutor-actions button{background:linear-gradient(100deg,#35154e,#24103c);border-color:#9952c4}
+.lower .panel{background:linear-gradient(145deg,#32144f,#1a0b30);border-color:#8044aa}
+footer{background:radial-gradient(ellipse at 50% 120%,#a83aff88,transparent 58%),linear-gradient(100deg,#21103f,#160a2d 52%,#28104b);border:1px solid #8c48bd;border-radius:20px;color:#ffe0a0;min-height:90px;font:italic 24px Georgia,serif;text-shadow:0 0 18px #f49ce8aa}
+@media(max-width:1320px){#academy{grid-template-columns:205px minmax(0,1fr)}.sidebar{width:205px}.content-grid{grid-template-columns:minmax(0,1.35fr) minmax(220px,.82fr)}}
+@media(max-width:760px){
+ #academy{display:block;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .sidebar{width:auto;inset:auto 0 0 0;height:auto;min-height:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:row;gap:3px;overflow-x:auto;justify-content:flex-start}
+ .sidebar .brand,.sidebar .nav-label,.sidebar .profile{display:none}
+ .sidebar .nav{flex:0 0 69px;min-width:69px;min-height:55px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 5px;margin:0;border-radius:12px;font-size:9px;text-align:center}
+ .sidebar .nav .ni{width:auto;font-size:19px}
+ main{padding:8px 9px 20px}
+ .topbar{height:43px;gap:6px;margin-bottom:9px}
+ .search input{height:38px;font-size:10px}
+ .top-actions{gap:5px}.top-actions button{min-height:34px;padding:5px 7px;font-size:9px}
+ .bell i{top:-6px;right:-3px;min-width:16px;height:16px;font-size:8px}
+ .hero{min-height:0;padding:9px 7px 7px;grid-template-columns:1fr 1fr;border-radius:18px}
+ .hero-copy{grid-column:1/-1;grid-row:1;padding:4px 3px 3px}
+ .hero h1{font-size:clamp(23px,6vw,30px);margin:4px 0}.hero p{font-size:10px;margin:0 0 8px}
+ .mascot{height:139px;align-items:end}.mascot img{height:145px;max-width:165px}.mascot.robot img{height:128px;max-width:145px}
+ .speech{top:0;padding:5px 7px;font-size:8px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 10px}
+ .stat{min-height:66px;padding:7px 8px;gap:7px;border-radius:14px}.stat-icon{width:35px;height:35px;font-size:19px}.stat b{font-size:17px}.stat small{font-size:9px}
+ .content-grid{grid-template-columns:1fr;gap:8px}.panel{padding:11px;border-radius:15px}
+ .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.subject{min-height:96px}
+ .tutor-panel{display:flex;grid-column:auto}.tutor-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lower{grid-template-columns:1fr;gap:8px;margin-top:8px}.lower .panel{min-height:0}
+ footer{min-height:78px;padding:15px 10px;font-size:19px}
+}
