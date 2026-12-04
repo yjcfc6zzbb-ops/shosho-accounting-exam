@@ -408,3 +408,15 @@ footer{
  .hero:has(.hero-castle)::after{font-size:34px;left:14px;bottom:7px}
  .hero-castle{width:130px!important;height:130px!important;left:10px!important;opacity:.4!important}
 }
+
+/* Fine positioning for the sleeping academy cat */
+.hero:has(.hero-castle)::after{
+ content:"🐈‍⬛  zᶻ";position:absolute;left:22px;right:auto;top:auto;bottom:9px;
+ width:auto;height:auto;margin:0;padding:0;background:none;filter:drop-shadow(0 5px 9px #05030b);
+ font-size:42px;line-height:1;letter-spacing:2px;z-index:3;pointer-events:none;
+}
+.hero-castle{left:auto!important;right:18px!important;bottom:-9px!important}
+@media(max-width:760px){
+ .hero:has(.hero-castle)::after{left:14px;right:auto;top:auto;bottom:7px;width:auto;height:auto;font-size:34px;background:none;filter:drop-shadow(0 5px 8px #05030b)}
+ .hero-castle{right:8px!important;left:auto!important}
+}
