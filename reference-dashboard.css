@@ -231,3 +231,29 @@ footer{background:radial-gradient(ellipse at 50% 120%,#a83aff88,transparent 58%)
 .review-panel{background:linear-gradient(145deg,#2c1453,#170b30)!important}
 .library-panel{background:linear-gradient(145deg,#34144e,#180a2c)!important}
 @media(max-width:760px){.reward-content{padding:8px}.reward-medal{width:48px;height:48px;font-size:27px}.reward-content b{font-size:12px}}
+
+/* Actual Shosho princess artwork + closer composition to the supplied reference */
+.hero{display:grid;grid-template-columns:minmax(210px,.82fr) minmax(340px,1.25fr) minmax(205px,.82fr);align-items:center;gap:10px;min-height:286px;padding:12px 16px;overflow:hidden;position:relative}
+.hero-copy{grid-column:auto;grid-row:auto;z-index:2;text-align:center}
+.hero-copy h1{font-size:clamp(32px,3.3vw,49px);margin:10px 0 12px;color:#ffe4a0;text-shadow:0 0 23px #f6a4e688}
+.hero-copy h1 em{color:#ffc86b;font-style:normal}
+.hero-copy p{font-size:15px;color:#f0d9ff;margin:0 0 17px}
+.mascot{height:270px;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1}
+.mascot img{height:270px;width:100%;max-width:300px;object-fit:contain;object-position:center bottom}
+.mascot img.princess-artwork{height:285px;max-width:250px;object-fit:contain;filter:drop-shadow(0 0 18px #d56aff77) drop-shadow(0 12px 16px #03000c99)}
+.mascot.robot img{height:220px;max-width:230px}
+.mascot.robot .speech{top:10px;right:-4px;z-index:3}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 13% 20%,#ffe3a455 1px,transparent 2px),radial-gradient(circle at 82% 32%,#e8a2ff77 1px,transparent 2px),radial-gradient(circle at 60% 80%,#fff 1px,transparent 2px);background-size:67px 67px,49px 49px,83px 83px;opacity:.6}
+.hero-castle{opacity:.5;z-index:0}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr 1fr;min-height:0;padding:9px 6px 5px;gap:0}
+ .hero-copy{grid-column:1/-1;grid-row:1;padding:5px 2px 8px}
+ .hero-copy h1{font-size:clamp(24px,6.2vw,31px);margin:4px 0 6px}
+ .hero-copy p{font-size:10px;margin:0 0 8px}
+ .hero-copy .primary{font-size:11px;padding:9px 17px}
+ .mascot{height:155px}
+ .mascot img.princess-artwork{height:166px;max-width:145px}
+ .mascot.robot img{height:135px;max-width:145px}
+ .mascot.robot .speech{right:-2px;top:0;font-size:8px;padding:5px 7px}
+ .hero-castle{width:75px;height:75px}
+}
