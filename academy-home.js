@@ -12,7 +12,7 @@ function openTools(page){$('homePage').style.display='none';$('dashboardCurricul
 function openMaterials(key){$('homePage').style.display='none';$('dashboardTools').classList.remove('active');$('dashboardCurriculum').classList.add('active');if(key)window.ShoshoCurriculum?.open?.(key);window.scrollTo({top:0,behavior:'smooth'})}
 function go(page){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='home'){ $('homePage').style.display='block';$('dashboardCurriculum').classList.remove('active');$('dashboardTools').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'});return}
 if(page==='materials'){openMaterials();return}if(page==='exam'){location.href='/exam.html';return}
-const map={tutor:'tutor',library:'library',review:'achievements',tools:'mindmap',planner:'planner',achievements:'achievements',guide:'dashboard',settings:'studio'};
+const map={tutor:'tutor',library:'library',review:'achievements',tools:'mindmap',planner:'planner',achievements:'achievements',guide:'dashboard',settings:'studio',room:'room'};
 if(page==='guide'){openTools('dashboard');setTimeout(()=>window.ShoshoCurriculum?.showGuide?.(),80);return}openTools(map[page]||'dashboard')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();go(b.dataset.page);return}const s=e.target.closest('[data-subject]');if(s){openMaterials(s.dataset.subject)}});
 $('academySearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'){openMaterials();const q=document.querySelector('#ch-search');if(q){q.value=e.target.value;q.dispatchEvent(new Event('input',{bubbles:true}))}}});
