@@ -53,3 +53,13 @@ body.sa-legacy #dashboardApp{display:none}body.sa-legacy #legacyWorkspace{displa
 .sa-columns{grid-template-columns:1fr;gap:10px}.sa-panel{padding:12px;border-radius:17px}.sa-panelhead h2{font-size:16px}.sa-subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sa-subject{min-height:100px}.sa-subject .ico{font-size:28px}.sa-lower{grid-template-columns:1fr;gap:9px;margin-top:10px}.sa-lower .sa-panel{min-height:0}
 }
 @media(min-width:761px) and (max-width:920px){.sa-subjects{grid-template-columns:repeat(3,minmax(0,1fr))}.sa-hero{grid-template-columns:.8fr 1.5fr .8fr}.sa-girl{font-size:80px}.sa-robot{font-size:72px}}
+
+main.wrap{max-width:none!important;padding:0!important;margin:0!important}
+#legacyWorkspace .sa-back{display:block;margin:0 0 16px;border:1px solid #76509a;border-radius:12px;background:#281543;color:#f7dfff;padding:10px 15px;font-weight:800}
+#dashboardCurriculum .ch-head{display:none!important}
+#dashboardCurriculum .ch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dashboardCurriculum .ch-card{background:linear-gradient(145deg,#2a1947,#17102c);border-color:#604080;color:#fff}
+#dashboardCurriculum .ch-card b{color:#f5dcff}
+#dashboardCurriculum .ch-card small{color:#cbb7dc}
+#dashboardCurriculum .ch-search-label input{background:#100a20;color:#fff;border-color:#62417f}
+@media(max-width:760px){#dashboardCurriculum .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
