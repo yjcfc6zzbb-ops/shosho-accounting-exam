@@ -1,23 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" role="img" aria-label="A little cat sleeping curled up">
-<defs>
- <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e7d1"/><stop offset=".55" stop-color="#d9bfd4"/><stop offset="1" stop-color="#a88caf"/></linearGradient>
- <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9a9c5"/><stop offset="1" stop-color="#c786ae"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
-</defs>
-<ellipse cx="106" cy="119" rx="74" ry="10" fill="#05030b" opacity=".55" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190">
+<defs><linearGradient id="black" x2="0" y2="1"><stop stop-color="#24201f"/><stop offset=".5" stop-color="#080707"/><stop offset="1" stop-color="#020202"/></linearGradient><linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff0c9" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="180" cy="168" rx="142" ry="13" fill="#000" opacity=".6"/>
 <!-- curled body -->
-<path d="M44 102C26 82 37 45 75 37c31-7 63 6 75 31 12 24-3 49-32 52-19 2-31-7-34-20-3-12 6-22 18-23 10-1 17 5 18 13-13-8-25 2-19 14 7 13 31 8 39-4 12-18-3-43-30-48-32-7-64 11-63 39 1 14 10 23 24 29-16 1-29-5-39-18z" fill="url(#fur)" stroke="#7d6384" stroke-width="3" stroke-linejoin="round"/>
-<!-- head and ears -->
-<path d="M50 70L49 31Q50 20 60 29L82 47Q95 43 108 48L128 28Q138 19 141 33L145 71Q137 99 101 101Q63 99 50 70Z" fill="url(#fur)" stroke="#7d6384" stroke-width="3" stroke-linejoin="round"/>
-<path d="M57 39L59 31L73 48Z M127 46L137 31L138 56Z" fill="url(#ear)"/>
-<!-- sleeping face -->
-<path d="M71 70Q80 78 89 70 M108 70Q117 78 126 70" fill="none" stroke="#6d536f" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M96 80l5 4 5-4" fill="none" stroke="#b87999" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M96 86q5 5 10 0" fill="none" stroke="#8e607d" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M61 82q-10 5-16 0 M134 82q10 5 16 0" fill="none" stroke="#d99bb6" stroke-width="2" stroke-linecap="round"/>
+<path d="M58 143C28 116 44 70 96 54c53-16 125 2 151 40 23 34 5 66-38 70-34 3-56-13-53-35 2-17 20-27 38-19-17 1-24 20-11 31 17 14 52 0 54-23 3-31-40-56-83-50-49 7-75 39-67 70 4 15 18 26 39 31-26 8-51 0-68-26z" fill="url(#black)" stroke="#080606" stroke-width="4"/>
+<!-- head, ears and back-facing sleeping profile -->
+<path d="M65 100L57 24Q56 10 69 21L112 58Q141 48 173 59L211 23Q224 10 228 27L232 104Q220 145 154 150Q87 145 65 100Z" fill="url(#black)" stroke="#050404" stroke-width="5"/>
+<path d="M68 38L67 24L97 56Z M203 54L224 25L224 72Z" fill="#151111"/>
+<!-- face in shadow, closed eyes -->
+<path d="M104 104q17 12 34 0M166 104q17 12 34 0" fill="none" stroke="#9b7959" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<path d="M144 118q8 7 16 0" fill="none" stroke="#b58a67" stroke-width="3" opacity=".6"/>
+<path d="M76 85Q53 104 48 124M221 84q24 17 32 39" fill="none" stroke="#171211" stroke-width="12" stroke-linecap="round"/>
+<!-- subtle warm rim light -->
+<path d="M61 68Q75 17 105 58M185 58l31-30M75 128q28 28 71 24" fill="none" stroke="url(#shine)" stroke-width="7" stroke-linecap="round"/>
 <!-- paws -->
-<path d="M73 105q-2 12 13 13h20q9-1 6-10" fill="#f3dfd8" stroke="#987b94" stroke-width="2.5"/>
-<!-- sleepy sparkles -->
-<g fill="#f7dba5" stroke="#8b6a94" stroke-width="1"><path d="M169 35l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M190 75l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
-<g fill="#f6d8ed" font-family="Georgia,serif" font-weight="bold"><text x="153" y="24" font-size="18">z</text><text x="174" y="14" font-size="12">z</text></g>
+<path d="M92 142q-8 16 12 19h42q14-3 8-18M174 143q-3 17 15 18h31q14-4 8-18" fill="#080707" stroke="#17100b" stroke-width="4"/>
 </svg>
