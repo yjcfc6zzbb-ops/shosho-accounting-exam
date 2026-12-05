@@ -1,4 +1,4 @@
-const ALLOWED = new Set(["visit", "quiz_answer", "exam_result"]);
+const ALLOWED = new Set(["visit", "quiz_answer", "exam_result", "study_activity"]);
 const NTFY_TOPIC = "shosho-academy-6f2c9a81d4e7b305c8f1a9d2e6b4c703";
 
 function reply(res, status, body) {
@@ -37,6 +37,11 @@ module.exports = async function handler(req, res) {
       (correct ? "الإجابة صحيحة ✅" : "الإجابة غير صحيحة ❌") +
       "\nمجموع الإجابات الصحيحة حتى الآن: " + count;
     tags = correct ? "white_check_mark" : "x";
+  } else if (body.event === "study_activity") {
+    const xp = Number.isInteger(body.xp) ? Math.max(0, Math.min(100, body.xp)) : 0;
+    title = "إنجاز دراسي جديد لشوشو";
+    message = "أكملت شوشو نشاطًا دراسيًا في الأكاديمية.\nنقاط الإنجاز: " + xp;
+    tags = "books";
   } else {
     const score = Number(body.score);
     const max = Number(body.max);

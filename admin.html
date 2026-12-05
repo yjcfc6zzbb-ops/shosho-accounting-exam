@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09051a"><title>SHOSHO ACADEMY · الإدارة</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<main class="wrap">
+<header class="top"><a class="brand" href="/"><span class="crown">♛</span><span><b>SHOSHO ACADEMY</b><small>PRIVATE ADMINISTRATION</small></span></a><a class="back" href="/">العودة للأكاديمية ↩</a></header>
+<section class="hero"><span class="eyebrow">CONTROL CENTER · PRIVATE ACCESS</span><h1>لوحة الإدارة الخاصة</h1><p>إدارة محتوى الأكاديمية ونشر الدروس والأسئلة مباشرة على مستودع المشروع</p></section>
+<section id="loginPanel" class="panel login">
+<h2>دخول الإدارة 🔐</h2><p>هذه الصفحة مخصصة لصاحب الأكاديمية فقط</p>
+<label>كلمة مرور الإدارة<input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></label>
+<button id="loginBtn" class="primary">دخول آمن</button><div id="loginStatus" class="status" aria-live="polite"></div>
+</section>
+<section id="adminPanel" class="hidden">
+<div class="stats"><div><b id="lessonCount">0</b><span>درس منشور</span></div><div><b id="questionCount">0</b><span>سؤال منشور</span></div><div><b>GitHub</b><span>حفظ مباشر على فرع التطوير</span></div></div>
+<div class="toolbar"><div><h2>إدارة المحتوى</h2><p>كل تعديل ناجح يُحفظ على GitHub</p></div><button id="logoutBtn" class="secondary">تسجيل الخروج</button></div>
+<div class="grid">
+<article class="panel"><h3>✦ إضافة أو تعديل درس</h3><label>المادة<select id="subject"><option>Comptabilité</option><option>Français</option><option>English</option><option>Droit</option><option>L’économie générale</option><option>L’organisation</option><option>Mathématiques</option><option>Excel</option></select></label><label>عنوان الدرس<input id="title" maxlength="140" placeholder="مثال: Les amortissements"></label><label>محتوى الدرس<textarea id="body" rows="9" maxlength="16000" placeholder="اكتب الشرح بالتفصيل، التعريفات، القواعد، الأمثلة..."></textarea></label><div class="actions"><button id="saveLesson" class="primary">نشر الدرس</button><button id="cancelEdit" class="secondary hidden">إلغاء التعديل</button></div></article>
+<article class="panel"><h3>✧ إضافة سؤال اختياري</h3><label>المادة<select id="qSubject"><option>Comptabilité</option><option>Français</option><option>English</option><option>Droit</option><option>L’économie générale</option><option>L’organisation</option><option>Mathématiques</option><option>Excel</option></select></label><label>نص السؤال<textarea id="prompt" rows="3" maxlength="1000" placeholder="اكتب السؤال"></textarea></label><label>الخيارات (كل خيار في سطر)<textarea id="options" rows="5" placeholder="الخيار الأول&#10;الخيار الثاني&#10;الخيار الثالث"></textarea></label><label>رقم الإجابة الصحيحة<input id="answer" type="number" min="1" max="6" value="1"></label><label>تفسير الإجابة<input id="explanation" maxlength="1500" placeholder="شرح مختصر لسبب صحة الإجابة"></label><button id="saveQuestion" class="primary">نشر السؤال</button></article>
+</div>
+<div class="panel lists"><h3>الدروس المنشورة</h3><div id="lessonsList" class="entries"></div></div>
+<div class="panel lists"><h3>الأسئلة المنشورة</h3><div id="questionsList" class="entries"></div></div>
+<div id="globalStatus" class="status" aria-live="polite"></div>
+</section>
+<footer>MADE WITH LOVE · SHOSHO ACADEMY ♡</footer>
+</main><script src="/admin.js"></script>
+</body></html>
