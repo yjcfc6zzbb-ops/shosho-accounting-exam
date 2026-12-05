@@ -3,91 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080817">
+<meta name="theme-color" content="#170d08">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="SHOSHO ACADEMY — مملكة شوشو السحرية للتعلم والنجاح">
+<meta name="description" content="Shosho Academy — Learn, Practice, Excel">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/icons/shosho-icon.svg">
-<title>مملكة شوشو ♡ SHOSHO KINGDOM</title>
+<title>Shosho Academy ♡</title>
 <link rel="stylesheet" href="/curriculum.css">
 <link rel="stylesheet" href="/academy-suite.css">
-<link rel="stylesheet" href="/kingdom-world.css?v=20261205c">
+<link rel="stylesheet" href="/night-library-world.css">
 </head>
 <body>
 <div id="academy">
 <header class="kingdom-header">
- <a class="wordmark" href="/" aria-label="الرئيسية"><span class="wordmark-gem">✦</span><span><b>SHOSHO</b><small>THE MOONLIT KINGDOM</small></span></a>
- <nav class="kingdom-nav" aria-label="بوابات المملكة">
-  <button class="nav active" data-page="home"><span>⌂</span> المملكة</button>
-  <button class="nav" data-page="materials"><span>✧</span> قاعات المعرفة</button>
-  <button class="nav" data-page="tutor"><span>☄</span> حموودي</button>
-  <button class="nav" data-page="library"><span>▤</span> المكتبة</button>
-  <button class="nav" data-page="review"><span>☾</span> المراجعة</button>
-  <button class="nav" data-page="tools"><span>⚗</span> المختبر</button>
-  <button class="nav" data-page="planner"><span>♧</span> الرحلة</button>
-  <button class="nav" data-page="achievements"><span>♕</span> التاج</button>
-  <button class="nav" data-page="exam"><span>✦</span> الاختبارات</button>
+ <a class="wordmark" href="/" aria-label="Shosho Academy"><span class="wordmark-gem">♧</span><span><b>Shosho Academy</b><small>Learn · Practice · Excel ♡</small></span></a>
+ <nav class="kingdom-nav" aria-label="التنقل الرئيسي">
+  <button class="nav" data-page="tools">المزيد</button>
+  <button class="nav" data-page="planner">مهامي</button>
+  <button class="nav" data-page="exam">الامتحانات</button>
+  <button class="nav" data-page="materials">الدروس</button>
  </nav>
  <div class="header-actions">
-  <button class="icon-action bell" data-page="planner" aria-label="التنبيهات">♧<i>3</i></button>
-  <button class="admin-entry" data-admin-entry aria-label="لوحة الإدارة">⚿</button>
+  <button class="bell" data-page="planner" aria-label="المهام">✦</button>
+  <button class="admin-entry" data-admin-entry aria-label="الإدارة">الإدارة</button>
+  <img data-shosho-princess alt="شوشو" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #c59b68">
  </div>
 </header>
 <main>
  <div id="homePage">
-  <section class="kingdom-hero">
-   <div class="sky-stars" aria-hidden="true"></div>
-   <div class="moon-halo" aria-hidden="true"><span></span></div>
-   <div class="castle-backdrop" aria-hidden="true"></div>
-   <div class="mountain mountain-one" aria-hidden="true"></div>
-   <div class="mountain mountain-two" aria-hidden="true"></div>
+  <section class="kingdom-hero" aria-label="مكتبة شوشو السحرية">
+   <div class="library-wall" aria-hidden="true"></div>
+   <div class="shelf-lights" aria-hidden="true"></div>
+   <div class="library-floor" aria-hidden="true"></div>
+   <div class="brass-orbit" aria-hidden="true"></div>
    <div class="hero-copy">
-    <div class="hero-overline"><span>✧</span> A WORLD MADE FOR YOUR DREAMS <span>✧</span></div>
-    <h1>يا أهلاً بأميرة<br><em>مملكة شوشو</em></h1>
-    <p>هنا تتحول خطواتك الصغيرة إلى حكاية نجاح كبيرة</p>
-    <button class="enter-portal" data-page="materials">ابدئي مغامرتك <span>←</span></button>
-    <div class="hero-blessing">كل صفحة تفتحينها تقرّبك من حلمك ♡</div>
+    <div class="hero-overline">✦ SHOSHO ACADEMY ✦</div>
+    <h1>أكاديمية شوشو</h1>
+    <p>مكانك الأفضل للتعلم والتطور</p>
+    <button class="enter-portal" data-page="materials">ابدئي الآن ☆</button>
    </div>
-   <div class="princess-stage"><div class="character-aura"></div><img src="/assets/shosho-girl.svg" alt="أميرة مملكة شوشو"></div>
-   <div class="hamoudi-stage"><div class="bot-orbit">✧</div><img src="/assets/hamoudi-robot.svg" alt="حموودي رفيق الرحلة"><div class="bot-caption">حموودي · حارس المعرفة</div></div>
-   <div class="sleeping-cat"><img src="/assets/sleeping-cat.svg" alt="قط المملكة نائم بسلام"><span>z z z</span></div>
-   <div class="hero-ground"></div>
-   <div class="scroll-hint">اكتشفي مملكتك <span>⌄</span></div>
-  </section>
-  <section class="royal-status">
-   <div class="status-heading"><span class="tiny-crown">♕</span><div><b>سجل الأميرة</b><small>رحلتك وإنجازاتك حتى هذه اللحظة</small></div></div>
-   <div class="status-metrics">
-    <div class="metric"><span class="metric-symbol">✧</span><div><b id="statXp">0 XP</b><small>جواهر الاجتهاد</small></div></div>
-    <div class="metric"><span class="metric-symbol">♕</span><div><b id="statSessions">مستوى 1</b><small>رتبتك في المملكة</small></div></div>
-    <div class="metric"><span class="metric-symbol">☾</span><div><b id="statStreak">0 يوم</b><small>ليالي الاستمرار</small></div></div>
-    <div class="metric"><span class="metric-symbol">◉</span><div><b id="statDone">0%</b><small>اكتمال مهام اليوم</small></div></div>
+   <div class="cat-books" aria-hidden="true"><img src="/assets/sleeping-cat.svg" alt=""></div>
+   <div class="magic-orb" aria-hidden="true"></div>
+   <div class="hero-gates">
+    <button class="gate" data-page="materials"><span>♧</span><b>دروس مميزة</b></button>
+    <button class="gate" data-page="exam"><span>▧</span><b>امتحانات شاملة</b></button>
+    <button class="gate" data-page="planner"><span>♜</span><b>مهام تفاعلية</b></button>
+    <button class="gate" data-page="achievements"><span>♨</span><b>مكافآت ونقاط</b></button>
    </div>
-  </section>
-  <section class="realm-section">
-   <div class="section-title"><div><span class="section-eyebrow">CHOOSE YOUR DESTINATION</span><h2>أبواب المملكة الثمانية</h2><p>كل باب يأخذك إلى مساحة مختلفة من رحلتك</p></div><span class="title-ornament">✧</span></div>
-   <div class="realm-grid">
-    <button class="realm-card realm-study" data-page="materials"><span class="realm-art">📚</span><span class="realm-number">01</span><b>قاعات المعرفة</b><small>المواد والدروس والشروحات</small><i>ادخلي القاعات ←</i></button>
-    <button class="realm-card realm-tutor" data-page="tutor"><span class="realm-art">🤖</span><span class="realm-number">02</span><b>مرصد حموودي</b><small>اسألي وتعلمي واكتشفي الحل</small><i>قابلي حموودي ←</i></button>
-    <button class="realm-card realm-library" data-page="library"><span class="realm-art">📜</span><span class="realm-number">03</span><b>المكتبة العتيقة</b><small>ملفاتك وملخصاتك الخاصة</small><i>افتحي المكتبة ←</i></button>
-    <button class="realm-card realm-review" data-page="review"><span class="realm-art">🔮</span><span class="realm-number">04</span><b>بلورة المراجعة</b><small>راجعي وثبتي ما تعلمتِه</small><i>ابدئي المراجعة ←</i></button>
-    <button class="realm-card realm-lab" data-page="tools"><span class="realm-art">⚗️</span><span class="realm-number">05</span><b>مختبر العجائب</b><small>خرائط وأدوات تفاعلية</small><i>اكتشفي الأدوات ←</i></button>
-    <button class="realm-card realm-planner" data-page="planner"><span class="realm-art">🗓️</span><span class="realm-number">06</span><b>درب النجوم</b><small>المهام والمواعيد وخطتك</small><i>رتبي رحلتك ←</i></button>
-    <button class="realm-card realm-room" data-page="room"><span class="realm-art">🪄</span><span class="realm-number">07</span><b>المرسم السحري</b><small>مساحة الدراسة والأفكار</small><i>افتحي مساحتك ←</i></button>
-    <button class="realm-card realm-achieve" data-page="achievements"><span class="realm-art">🏆</span><span class="realm-number">08</span><b>قاعة التيجان</b><small>شاراتك وسجل انتصاراتك</small><i>شاهدي إنجازاتك ←</i></button>
-    <button class="realm-card realm-exam" data-page="exam"><span class="realm-art">📝</span><span class="realm-number">09</span><b>ساحة الاختبارات</b><small>اختبري فهمك وتابعي نتيجتك</small><i>ابدئي اختبارًا ←</i></button>
-   </div>
+   <div class="hero-footer">♡ معك دائمًا</div>
   </section>
   <div id="subjectCards" hidden></div>
-  <section class="daily-scroll">
-   <div class="scroll-heading"><span>✧ رسالة من المملكة ✧</span><h2>مهماتك لهذا اليوم</h2><p>خطوة صغيرة اليوم تصنع فرقًا كبيرًا غدًا</p></div>
-   <div class="daily-scroll-content"><div id="homeTasks" class="tasks"></div><button class="scroll-button" data-page="planner">افتحي دفتر الرحلة <span>←</span></button></div>
-   <div class="scroll-seal">♡</div>
+  <div id="homeTasks" hidden></div>
+  <section class="royal-status" aria-hidden="true">
+   <span id="statXp">0 XP</span><span id="statSessions">مستوى 1</span><span id="statStreak">0 يوم</span><span id="statDone">0%</span>
   </section>
-  <section class="royal-footer-note"><span>☾</span><p>تذكري يا شوشو أن كل محاولة تقربك من حلمك<br><b>هذه المملكة لكِ، وخطوتك القادمة هي الأجمل</b></p><span>✧</span></section>
+  <section class="realm-section" aria-hidden="true"></section>
+  <section class="daily-scroll" aria-hidden="true"></section>
  </div>
  <section id="dashboardCurriculum"></section>
  <section id="dashboardTools"></section>
- <footer class="kingdom-footer">A LITTLE KINGDOM · A BIG DREAM <span>✦</span> MADE WITH LOVE FOR SHOSHO</footer>
+ <footer class="kingdom-footer">SHOSHO ACADEMY · LEARN · PRACTICE · EXCEL ♡</footer>
 </main>
 </div>
 <script src="/curriculum.js"></script>
