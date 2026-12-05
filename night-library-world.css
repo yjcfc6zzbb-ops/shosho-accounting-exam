@@ -123,3 +123,7 @@ opacity:.85;filter:brightness(.78)}
  .hero-copy h1{font-size:27px}.hero-copy p{font-size:10px}
  .gate b{font-size:7px}
 }
+
+.admin-entry{font-size:0!important;background:#28170f!important;position:relative}
+.admin-entry:before{content:"+";font:700 23px/1 'Cairo',sans-serif;color:#edcb92}
+.admin-entry:hover{border-color:#f4d9a6;box-shadow:0 0 15px #d69b5266}
