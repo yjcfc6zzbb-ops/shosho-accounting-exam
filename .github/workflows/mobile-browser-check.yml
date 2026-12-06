@@ -129,6 +129,8 @@ jobs:
                       await page.waitForTimeout(300);
                       results.push({ target: target.name, interaction: 'start-exam', examVisible: await page.locator('#exam').isVisible().catch(() => false), question: await page.locator('#question').innerText().catch(() => ''), inputCount: await page.locator('#tableMount input').count(), timer: await page.locator('#timer').innerText().catch(() => '') });
                       if (target.name === 'development-preview') {
+                        const answerAudit = await page.evaluate(() => exercises.flatMap((ex, i) => Object.keys(ex.answers).filter(pos => { const [r, col] = pos.split('-').map(Number); return ex.rows[r]?.[col] !== null; }).map(pos => i + '-' + pos)));
+                        results.push({ target: target.name, check: 'exam-answer-map-audit', invalidKeys: answerAudit });
                         const expected = await page.evaluate(() => exercises.map((ex, i) => Object.entries(ex.answers).map(([pos, value]) => ({ key: i + '-' + pos, value }))));
                         for (let i = 0; i < expected.length; i++) {
                           for (const answer of expected[i]) {
@@ -167,6 +169,8 @@ jobs:
             if (!previewExam || !previewExam.examVisible || !previewExam.question || !previewExam.inputCount) failures.push({ check: 'preview-exam-interaction' });
             const completedExam = results.find(r => r.target === 'development-preview' && r.interaction === 'complete-exam');
             if (!completedExam || !completedExam.resultsVisible || !String(completedExam.score).startsWith('20')) failures.push({ check: 'preview-exam-grading' });
+            const answerAudit = results.find(r => r.target === 'development-preview' && r.check === 'exam-answer-map-audit');
+            if (!answerAudit || answerAudit.invalidKeys.length) failures.push({ check: 'preview-exam-answer-map' });
             const lessonTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-accounting-lesson');
             if (!lessonTest || !lessonTest.lessonCount || !lessonTest.standaloneVisible) failures.push({ check: 'preview-curriculum-interaction' });
             const previewAdmin = results.find(r => r.target === 'development-preview' && r.route === '/admin.html');
