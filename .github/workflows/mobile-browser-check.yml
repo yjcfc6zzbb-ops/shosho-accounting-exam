@@ -1,0 +1,64 @@
+name: Mobile browser verification
+
+on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Check deployed site and capture mobile screenshots
+        env:
+          SITE_URL: https://shosho-accounting-exam.netlify.app
+        run: |
+          mkdir -p browser-report
+          cat > browser-check.cjs <<'EOF'
+          const { chromium, devices } = require('playwright');
+          const fs = require('fs');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const context = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } });
+            const page = await context.newPage();
+            const errors = [];
+            page.on('pageerror', e => errors.push('PAGE ERROR: ' + e.message));
+            page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+            const routes = ['/', '/exam.html', '/admin.html'];
+            const report = [];
+            for (const route of routes) {
+              try {
+                const response = await page.goto(process.env.SITE_URL + route, { waitUntil: 'networkidle', timeout: 45000 });
+                await page.screenshot({ path: 'browser-report/' + (route === '/' ? 'home' : route.slice(1).replace('.html','')) + '.png', fullPage: true });
+                report.push({ route, status: response && response.status(), title: await page.title(), url: page.url(), viewport: await page.evaluate(() => ({ width: innerWidth, height: innerHeight, docWidth: document.documentElement.scrollWidth, docHeight: document.documentElement.scrollHeight })), bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 2500) });
+              } catch (e) { report.push({ route, failure: e.message }); }
+            }
+            fs.writeFileSync('browser-report/report.json', JSON.stringify({ checkedAt: new Date().toISOString(), errors, pages: report }, null, 2));
+            await browser.close();
+            if (report.every(x => x.failure)) process.exit(1);
+          })();
+          EOF
+          node browser-check.cjs
+      - name: Upload browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shosho-mobile-browser-report
+          path: browser-report/
+          retention-days: 7
