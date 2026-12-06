@@ -127,7 +127,20 @@ jobs:
                     if (await start.count()) {
                       await start.click();
                       await page.waitForTimeout(300);
-                      results.push({ target: target.name, interaction: 'start-exam', examVisible: await page.locator('#exam').isVisible().catch(() => false), question: await page.locator('#question').innerText().catch(() => ''), inputCount: await page.locator('#tableMount input').count() });
+                      results.push({ target: target.name, interaction: 'start-exam', examVisible: await page.locator('#exam').isVisible().catch(() => false), question: await page.locator('#question').innerText().catch(() => ''), inputCount: await page.locator('#tableMount input').count(), timer: await page.locator('#timer').innerText().catch(() => '') });
+                      if (target.name === 'development-preview') {
+                        const expected = await page.evaluate(() => exercises.map((ex, i) => Object.entries(ex.answers).map(([pos, value]) => ({ key: i + '-' + pos, value }))));
+                        for (let i = 0; i < expected.length; i++) {
+                          for (const answer of expected[i]) {
+                            const field = page.locator('[data-key="' + answer.key + '"]');
+                            if (await field.count()) await field.fill(String(answer.value));
+                          }
+                          if (i < expected.length - 1) await page.locator('#next').click();
+                        }
+                        await page.locator('#submit').click();
+                        await page.waitForTimeout(300);
+                        results.push({ target: target.name, interaction: 'complete-exam', resultsVisible: await page.locator('#results').isVisible().catch(() => false), score: await page.locator('#score').innerText().catch(() => '') });
+                      }
                     }
                   }
                 } catch (e) { results.push({ target: target.name, route, failure: e.message, errors: [...errors] }); }
@@ -136,7 +149,9 @@ jobs:
                 const notifyApi = await page.request.post(target.url + '/api/notify', { data: { event: 'invalid_probe' } });
                 const tutorApi = await page.request.post(target.url + '/api/tutor', { data: { question: '' } });
                 const adminApi = await page.request.post(target.url + '/api/admin', { data: { password: 'qa-invalid-password', action: 'list' } });
-                results.push({ target: target.name, check: 'serverless-api-contracts', notifyStatus: notifyApi.status(), tutorStatus: tutorApi.status(), adminStatus: adminApi.status() });
+                const tutorLive = await page.request.post(target.url + '/api/tutor', { data: { subject: 'Test', mode: 'اختبار اتصال', question: 'أجيبي بكلمة OK فقط' }, timeout: 35000 });
+                const tutorLiveBody = await tutorLive.json().catch(() => ({}));
+                results.push({ target: target.name, check: 'serverless-api-contracts', notifyStatus: notifyApi.status(), tutorStatus: tutorApi.status(), adminStatus: adminApi.status(), tutorLiveStatus: tutorLive.status(), tutorLiveOk: tutorLiveBody.ok === true, tutorLiveAnswer: String(tutorLiveBody.answer || '').slice(0, 120) });
               }
               await context.close();
             }
@@ -150,6 +165,8 @@ jobs:
             if (!previewHome || !String(previewHome.hero?.background).includes('midnight-library.svg') || (previewHome.imageFailures||[]).length) failures.push({ check: 'midnight-library-background-and-mascots' });
             const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
             if (!previewExam || !previewExam.examVisible || !previewExam.question || !previewExam.inputCount) failures.push({ check: 'preview-exam-interaction' });
+            const completedExam = results.find(r => r.target === 'development-preview' && r.interaction === 'complete-exam');
+            if (!completedExam || !completedExam.resultsVisible || !String(completedExam.score).startsWith('20')) failures.push({ check: 'preview-exam-grading' });
             const lessonTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-accounting-lesson');
             if (!lessonTest || !lessonTest.lessonCount || !lessonTest.standaloneVisible) failures.push({ check: 'preview-curriculum-interaction' });
             const previewAdmin = results.find(r => r.target === 'development-preview' && r.route === '/admin.html');
@@ -157,7 +174,7 @@ jobs:
             const tutorTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-tutor');
             if (!tutorTest || !tutorTest.suiteVisible) failures.push({ check: 'preview-tutor-interaction' });
             const apiTest = results.find(r => r.target === 'development-preview' && r.check === 'serverless-api-contracts');
-            if (!apiTest || apiTest.notifyStatus !== 400 || apiTest.tutorStatus !== 400 || apiTest.adminStatus !== 401) failures.push({ check: 'preview-serverless-api-contracts' });
+            if (!apiTest || apiTest.notifyStatus !== 400 || apiTest.tutorStatus !== 400 || apiTest.adminStatus !== 401 || apiTest.tutorLiveStatus !== 200 || !apiTest.tutorLiveOk) failures.push({ check: 'preview-serverless-api-contracts' });
             fs.writeFileSync('browser-report/assertions.json', JSON.stringify({ passed: failures.length === 0, failures }, null, 2));
             await browser.close();
             if (failures.length) process.exit(1);
