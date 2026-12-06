@@ -13,7 +13,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#10
 .header-actions{gap:9px!important}
 .header-actions button{width:42px!important;height:42px!important;border-color:#916638!important;background:#24150d!important;color:#f1d29c!important}
 .header-actions img{width:42px!important;height:42px!important;border:1px solid #bd925e!important}
-.kingdom-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;margin:0 12px!important;aspect-ratio:600/404!important;height:auto!important;min-height:540px!important;max-height:820px!important;border:1px solid #8f6338!important;border-top:0!important;border-radius:0 0 20px 20px!important;background:#160b06 url('/assets/library-reference.jpg') center center/cover no-repeat!important;box-shadow:0 22px 55px #000b!important}
+.kingdom-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;margin:0 12px!important;aspect-ratio:600/404!important;height:auto!important;min-height:540px!important;max-height:820px!important;border:1px solid #8f6338!important;border-top:0!important;border-radius:0 0 20px 20px!important;background:#160b06 url('/assets/midnight-library.svg') center center/cover no-repeat!important;box-shadow:0 22px 55px #000b!important}
 .kingdom-hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,#09050355 0%,#0b060344 38%,#09050310 67%,#09050322 100%),linear-gradient(0deg,#080402aa 0%,transparent 33%,#08040222 100%)!important;pointer-events:none!important}
 .kingdom-hero>*{z-index:1}
 .hero-copy{top:20%!important;left:7%!important;width:43%!important;text-align:center!important}
@@ -85,7 +85,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#10
 #academy>.kingdom-header{display:none!important}
 #academy main{padding:0!important;margin:0 auto!important;max-width:100%!important}
 #homePage{margin:0!important;padding:0!important}
-.kingdom-hero{display:block!important;position:relative!important;width:min(100%,1200px)!important;max-width:1200px!important;aspect-ratio:600/415!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#160b06 url('/assets/library-reference.jpg') center top/100% 100% no-repeat!important;box-shadow:none!important}
+.kingdom-hero{display:block!important;position:relative!important;width:min(100%,1200px)!important;max-width:1200px!important;aspect-ratio:600/415!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#160b06 url('/assets/midnight-library.svg') center top/100% 100% no-repeat!important;box-shadow:none!important}
 .kingdom-hero:before{display:none!important}
 .kingdom-hero>*:not(.reference-hotspots):not(.visually-hidden){display:none!important}
 .reference-hotspots{position:absolute!important;inset:0!important;z-index:20!important;pointer-events:none!important}
@@ -163,13 +163,13 @@ body.academy-interior .interior-home{display:flex}
 
 /* Final reference-image correction: use the selected artwork as the actual hero scene */
 .kingdom-hero{
- background-image:url('/assets/library-reference.jpg')!important;
+ background-image:url('/assets/midnight-library.svg')!important;
  background-position:center center!important;
  background-repeat:no-repeat!important;
  background-size:100% 100%!important;
 }
 @media(max-width:760px){
- .kingdom-hero{background-image:url('/assets/library-reference.jpg')!important;background-position:center center!important;background-size:100% 100%!important}
+ .kingdom-hero{background-image:url('/assets/midnight-library.svg')!important;background-position:center center!important;background-size:100% 100%!important}
 }
 
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
