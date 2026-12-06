@@ -80,3 +80,38 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#10
 .wrap .tab,.wrap .btn.secondary,.wrap .dot{background:#24150d!important;color:#f1d7aa!important;border-color:#805b35!important}
 .wrap .qcard,.wrap .result{box-shadow:0 12px 35px #0008!important}
 .wrap .timer{color:#f0d29a!important}
+
+/* Final homepage composition: use the exact artwork selected by Shosho */
+#academy>.kingdom-header{display:none!important}
+#academy main{padding:0!important;margin:0 auto!important;max-width:100%!important}
+#homePage{margin:0!important;padding:0!important}
+.kingdom-hero{display:block!important;position:relative!important;width:min(100%,1200px)!important;max-width:1200px!important;aspect-ratio:600/415!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#160b06 url('/assets/library-reference.jpg') center top/100% 100% no-repeat!important;box-shadow:none!important}
+.kingdom-hero:before{display:none!important}
+.kingdom-hero>*:not(.reference-hotspots){display:none!important}
+.reference-hotspots{position:absolute!important;inset:0!important;z-index:20!important;pointer-events:none!important}
+.reference-hotspots .hotspot{position:absolute!important;display:block!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;pointer-events:auto!important;cursor:pointer!important}
+.reference-hotspots .hotspot:focus-visible{outline:2px solid #f5d79e!important;outline-offset:2px!important;background:#f5d79e22!important}
+.hotspot-nav-lessons{left:79%;top:5%;width:8%;height:9%}
+.hotspot-nav-exams{left:67%;top:5%;width:10%;height:9%}
+.hotspot-nav-tasks{left:55%;top:5%;width:10%;height:9%}
+.hotspot-nav-more{left:44%;top:5%;width:9%;height:9%}
+.hotspot-profile{left:91%;top:3%;width:8%;height:12%}
+.hotspot-start{left:16%;top:45%;width:24%;height:12%}
+.hotspot-gate-lessons{left:4%;top:63%;width:15%;height:19%}
+.hotspot-gate-exams{left:20%;top:63%;width:16%;height:19%}
+.hotspot-gate-tasks{left:37%;top:63%;width:16%;height:19%}
+.hotspot-gate-rewards{left:54%;top:63%;width:16%;height:19%}
+.royal-status,.realm-section,.daily-scroll,.kingdom-footer{display:none!important}
+#dashboardCurriculum,#dashboardTools{max-width:1200px!important;margin:0 auto!important;padding:16px!important}
+@media(max-width:760px){
+ .kingdom-hero{width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:600/415!important;background-size:100% 100%!important}
+ .hotspot-nav-lessons{left:79%;top:5%;width:8%;height:9%}
+ .hotspot-nav-exams{left:67%;top:5%;width:10%;height:9%}
+ .hotspot-nav-tasks{left:55%;top:5%;width:10%;height:9%}
+ .hotspot-nav-more{left:44%;top:5%;width:9%;height:9%}
+ .hotspot-start{left:16%;top:45%;width:24%;height:12%}
+ .hotspot-gate-lessons{left:4%;top:63%;width:15%;height:19%}
+ .hotspot-gate-exams{left:20%;top:63%;width:16%;height:19%}
+ .hotspot-gate-tasks{left:37%;top:63%;width:16%;height:19%}
+ .hotspot-gate-rewards{left:54%;top:63%;width:16%;height:19%}
+}
