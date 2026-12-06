@@ -110,11 +110,12 @@ jobs:
                         const lessonCount = await page.locator('#curriculumView .ch-lesson').count();
                         const expand = page.locator('#curriculumView .ch-expand').first();
                         if (await expand.count()) await expand.click();
-                        results.push({ target: target.name, interaction: 'open-accounting-lesson', lessonCount, standaloneVisible: await page.locator('#curriculumView .ch-lesson-standalone').isVisible().catch(() => false) });
+                        results.push({ target: target.name, interaction: 'open-accounting-lesson', lessonCount, standaloneVisible: await page.locator('#curriculumView .ch-lesson-standalone').isVisible().catch(() => false), homeHidden: await page.locator('#homePage').isHidden().catch(() => false) });
                         await page.screenshot({ path: 'browser-report/' + target.name + '-lesson-detail.png', fullPage: true });
                       }
                     }
                     await page.locator('#interiorHome').click().catch(() => {});
+                    results.push({ target: target.name, interaction: 'return-home', homeVisible: await page.locator('#homePage').isVisible().catch(() => false) });
                     const tutorCard = page.locator('.afterglow-card[data-page="tutor"]');
                     if (await tutorCard.count()) { await tutorCard.click(); await page.waitForTimeout(350); results.push({ target: target.name, interaction: 'open-tutor', suiteVisible: await page.locator('#shoshoSuite').isVisible().catch(() => false) }); }
                     await page.locator('#interiorHome').click().catch(() => {});
@@ -173,6 +174,8 @@ jobs:
             if (!answerAudit || answerAudit.invalidKeys.length) failures.push({ check: 'preview-exam-answer-map' });
             const lessonTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-accounting-lesson');
             if (!lessonTest || !lessonTest.lessonCount || !lessonTest.standaloneVisible) failures.push({ check: 'preview-curriculum-interaction' });
+            const returnTest = results.find(r => r.target === 'development-preview' && r.interaction === 'return-home');
+            if (!lessonTest || !lessonTest.homeHidden || !returnTest || !returnTest.homeVisible) failures.push({ check: 'preview-interior-navigation' });
             const previewAdmin = results.find(r => r.target === 'development-preview' && r.route === '/admin.html');
             if (!previewAdmin || !previewAdmin.hasAdminPassword || !previewAdmin.hasAdminLogin) failures.push({ check: 'preview-admin-login-ui' });
             const tutorTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-tutor');
