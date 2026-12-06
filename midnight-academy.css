@@ -1,0 +1,82 @@
+/* SHOSHO midnight academy — deep navy, violet glow and warm gold */
+:root{--midnight:#080d27;--midnight-panel:#171438;--midnight-violet:#33205f;--midnight-purple:#8c55d8;--midnight-gold:#f1cf83;--midnight-text:#f8f0ff;--midnight-muted:#c7bddf}
+html,body{background:#080d27!important;color:var(--midnight-text)!important}
+body{background:radial-gradient(ellipse at 50% -8%,#4a2c825c,transparent 48%),radial-gradient(ellipse at 5% 45%,#382a7840,transparent 36%),linear-gradient(180deg,#080d27,#100e2d 55%,#080d27)!important}
+#academy{background:transparent!important;max-width:1500px!important}
+#academy>.kingdom-header{display:flex!important;direction:rtl!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;margin:10px 14px 8px!important;padding:10px 14px!important;min-height:68px!important;border:1px solid #8d70c5!important;border-radius:18px!important;background:linear-gradient(120deg,#111532ed,#211744ed)!important;box-shadow:0 0 28px #6f49b333,inset 0 1px #fff2!important;backdrop-filter:blur(12px)!important}
+.kingdom-header .wordmark{direction:ltr!important;min-width:0!important;border:0!important}
+.kingdom-header .wordmark b{color:#f4d894!important}
+.kingdom-header .wordmark small{color:#bfb2dd!important}
+.kingdom-header .wordmark-gem{background:linear-gradient(145deg,#573b91,#1b1743)!important;border:1px solid #e1bc74!important;color:#ffe5a7!important;box-shadow:0 0 18px #9864dc66!important}
+.kingdom-nav{display:flex!important;gap:6px!important;flex-wrap:wrap!important}
+.kingdom-nav .nav,.header-actions button{border:1px solid #69539c!important;border-radius:999px!important;background:#191638!important;color:#e8dcff!important;padding:9px 13px!important;box-shadow:inset 0 1px #fff1!important}
+.kingdom-nav .nav:active,.kingdom-nav .nav:hover{background:#3b2869!important;border-color:#e5c47e!important;color:#fff0c6!important}
+.header-actions{display:flex!important;align-items:center!important;gap:7px!important}
+.header-actions .admin-entry{background:linear-gradient(120deg,#f1d99b,#c48a4f)!important;color:#241638!important;border:1px solid #ffdf9b!important}
+#academy main{max-width:100%!important;padding:0 0 28px!important}
+#homePage{margin:0!important;padding:0!important}
+.kingdom-hero{background:#080d27 url('/assets/midnight-library.svg') center center/100% 100% no-repeat!important;aspect-ratio:600/415!important;width:min(100% - 24px,1200px)!important;margin:0 auto!important;border:1px solid #8061ba!important;border-radius:22px!important;overflow:hidden!important;box-shadow:0 0 34px #7042b855,0 18px 45px #0008!important}
+.kingdom-hero:before{display:none!important}
+.kingdom-hero>*:not(.reference-hotspots):not(.visually-hidden){display:none!important}
+.reference-hotspots{inset:0!important}
+.hotspot-nav-lessons,.hotspot-nav-exams,.hotspot-nav-tasks,.hotspot-nav-more,.hotspot-profile{display:none!important}
+.hotspot-start{left:43%!important;top:53%!important;width:14%!important;height:16%!important}
+.hotspot-gate-lessons{left:25%!important;top:82%!important;width:15.5%!important;height:14%!important}
+.hotspot-gate-exams{left:41.6%!important;top:82%!important;width:15.5%!important;height:14%!important}
+.hotspot-gate-tasks{left:58.3%!important;top:82%!important;width:15.5%!important;height:14%!important}
+.hotspot-gate-rewards{left:75%!important;top:82%!important;width:15.5%!important;height:14%!important}
+#home-afterglow,.home-afterglow{max-width:1120px!important;margin:18px auto 30px!important;padding:0 16px!important;color:var(--midnight-text)!important}
+#home-afterglow .afterglow-card,.home-afterglow .afterglow-card{border:1px solid #7058a7!important;border-radius:17px!important;background:linear-gradient(145deg,#211b4a,#121431 78%)!important;color:#f6edff!important;box-shadow:0 0 22px #6d48b326,inset 0 1px #fff2!important}
+#home-afterglow .afterglow-card b,.home-afterglow .afterglow-card b{color:#f2d48f!important}
+#home-afterglow .afterglow-card p,.home-afterglow .afterglow-card p{color:#c7bddf!important}
+#home-afterglow .afterglow-note,.home-afterglow .afterglow-note{border:1px solid #72579f!important;background:linear-gradient(120deg,#201a45,#131530)!important;color:#d7c8ec!important}
+#interiorHome{border:1px solid #c9a568!important;background:linear-gradient(120deg,#f2d89a,#b7804b)!important;color:#211633!important;box-shadow:0 0 18px #c99b5b55!important}
+#dashboardCurriculum,#dashboardTools{max-width:1180px!important}
+#curriculumHub,#curriculumView,#shoshoSuite .ss-shell{background:radial-gradient(ellipse at 90% 0%,#8052c52c,transparent 38%),linear-gradient(145deg,#191638,#0e112e 70%,#090d25)!important;border:1px solid #745ba9!important;border-radius:22px!important;box-shadow:0 16px 44px #0008,inset 0 1px #fff2!important;color:#f5edff!important}
+#curriculumHub:before,#curriculumView:before{border-color:#d4b16b44!important}
+#curriculumHub h2,#curriculumView .ch-page-title{color:#f3d28b!important;text-shadow:0 0 18px #b88cf333!important}
+#curriculumHub .ch-kicker,#curriculumView .ch-kicker{color:#c6a6f1!important}
+#curriculumHub .ch-head p,#curriculumView .ch-muted{color:#c9c0df!important}
+#curriculumHub .ch-overview,#curriculumHub #ch-search,#curriculumView .ch-lesson-detail{background:#0c102b!important;border-color:#65519a!important;color:#eee6ff!important}
+#curriculumHub .ch-overview strong{color:#f2d28d!important}
+#curriculumHub .ch-overview span{color:#bdb0db!important}
+#curriculumHub .ch-card,#curriculumView .ch-lesson{background:linear-gradient(145deg,#292052,#151633)!important;border:1px solid #6f58a8!important;color:#f4edff!important;box-shadow:0 0 18px #6e4bb222,inset 0 1px #fff1!important}
+#curriculumHub .ch-card b,#curriculumView .ch-lesson h3{color:#f2d28d!important}
+#curriculumHub .ch-card small{color:#c6b9df!important}
+#curriculumHub .ch-card-count,#curriculumView .ch-number{background:#111431!important;border-color:#8b6bc0!important;color:#f1d38f!important}
+#curriculumHub .ch-card-progress{background:#34285d!important}
+#curriculumHub .ch-card-progress i{background:linear-gradient(90deg,#9362df,#f0d18a)!important}
+#curriculumHub .ch-hint{background:#111431!important;border-color:#d7b36e!important;color:#d5c8e8!important}
+#curriculumHub .ch-guide-open,#curriculumView .ch-back{background:linear-gradient(120deg,#f0d89b,#bb8952)!important;color:#211632!important;border-color:#f4dba3!important}
+#curriculumView .ch-expand,#curriculumView .ch-complete{background:linear-gradient(120deg,#f0d89b,#bb8952)!important;color:#211632!important}
+#curriculumView .ch-lesson-standalone{background:linear-gradient(145deg,#1c1941,#10132e)!important;border:1px solid #7258a9!important;border-radius:16px!important;padding:18px!important;color:#f5edff!important}
+#shoshoSuite .ss-nav{background:#0d112d!important;border-color:#7259a7!important}
+#shoshoSuite .ss-nav button{background:#1c1941!important;color:#e8ddff!important;border-color:#7158a6!important}
+#shoshoSuite .ss-nav button.active{background:linear-gradient(120deg,#f0d89b,#bd8951)!important;color:#241735!important}
+#shoshoSuite .ss-page,#shoshoSuite .ss-card,#shoshoSuite .ss-feature{background:linear-gradient(145deg,#211c49,#111430)!important;border:1px solid #6d57a1!important;color:#f3ebff!important}
+#shoshoSuite h1,#shoshoSuite h2,#shoshoSuite h3{color:#f2d28e!important}
+#shoshoSuite input,#shoshoSuite textarea,#shoshoSuite select{background:#0b102c!important;border-color:#6b56a0!important;color:#f6edff!important}
+body:has(.wrap){background:radial-gradient(ellipse at 50% 0%,#49317a55,transparent 45%),linear-gradient(180deg,#090d27,#141133 65%,#090d27)!important;color:#f6edff!important}
+body:has(.wrap) .wrap{max-width:1050px!important}
+body:has(.wrap) .top,body:has(.wrap) .hero,body:has(.wrap) .qcard,body:has(.wrap) .result{background:linear-gradient(145deg,#211b49,#10132f)!important;border-color:#7259a5!important;color:#f6edff!important;box-shadow:0 12px 32px #0008,inset 0 1px #fff1!important}
+body:has(.wrap) .hero h1,body:has(.wrap) .sectionhead h2,body:has(.wrap) .qcard h2{color:#f3d38e!important}
+body:has(.wrap) .topic,body:has(.wrap) .pdfcard,body:has(.wrap) .stat,body:has(.wrap) .timer,body:has(.wrap) .dot{background:linear-gradient(145deg,#292052,#151633)!important;border-color:#7059a3!important;color:#f5edff!important}
+body:has(.wrap) .topic p,body:has(.wrap) .pdfcard p,body:has(.wrap) .note,body:has(.wrap) .stat span{color:#c7bddf!important}
+body:has(.wrap) .btn{background:linear-gradient(120deg,#f1d99b,#bd8951)!important;color:#241735!important;border:1px solid #f2d89c!important}
+body:has(.wrap) .btn.secondary{background:#201b45!important;color:#f2e9ff!important;border:1px solid #7259a5!important}
+body:has(.wrap) .timer,body:has(.wrap) .score{color:#f1d28c!important}
+body:has(.wrap) .tablewrap{border-color:#8d71bd!important}
+body:has(.wrap) footer{color:#b5a5d6!important}
+body:has(.wrap) .exam-home-link{background:#201b45!important;border-color:#8869b9!important;color:#f2d38f!important}
+body:has(.wrap) .examtable th{background:#2b2555!important;color:#fff1c8!important}
+body:has(.wrap) .examtable td:first-child{background:#e6e0f2!important;color:#241b43!important}
+@media(max-width:760px){
+ #academy>.kingdom-header{margin:6px 7px 8px!important;padding:8px!important;gap:7px!important;flex-wrap:wrap!important}
+ .kingdom-nav{order:3!important;width:100%!important;justify-content:space-between!important;overflow-x:auto!important;flex-wrap:nowrap!important}
+ .kingdom-nav .nav{font-size:10px!important;padding:8px 10px!important;white-space:nowrap!important}
+ .kingdom-hero{width:calc(100% - 12px)!important;aspect-ratio:600/415!important;border-radius:15px!important}
+ .hotspot-start{left:43%!important;top:53%!important;width:14%!important;height:16%!important}
+ #home-afterglow,.home-afterglow{padding:0 9px!important;margin:14px auto 24px!important}
+ #home-afterglow .afterglow-card,.home-afterglow .afterglow-card{min-height:125px!important}
+ #curriculumHub,#curriculumView,#shoshoSuite .ss-shell{padding:14px!important;border-radius:16px!important}
+}
