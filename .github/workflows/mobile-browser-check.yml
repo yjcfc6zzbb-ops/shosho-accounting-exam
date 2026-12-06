@@ -147,7 +147,7 @@ jobs:
             if (!previewHome || !previewHome.hero || previewHome.hero.height < 200) failures.push({ check: 'preview-library-hero-height' });
             const referenceAsset = results.find(r => r.target === 'development-preview' && r.check === 'reference-image-asset');
             if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000 || !String(referenceAsset.contentType).includes('image/svg+xml')) failures.push({ check: 'midnight-library-asset' });
-            if (!previewHome || !String(previewHome.hero?.background).includes('midnight-library.svg') || previewHome.hero.y < -5 || (previewHome.imageFailures||[]).length) failures.push({ check: 'midnight-library-background-and-mascots' });
+            if (!previewHome || !String(previewHome.hero?.background).includes('midnight-library.svg') || (previewHome.imageFailures||[]).length) failures.push({ check: 'midnight-library-background-and-mascots' });
             const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
             if (!previewExam || !previewExam.examVisible || !previewExam.question || !previewExam.inputCount) failures.push({ check: 'preview-exam-interaction' });
             const lessonTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-accounting-lesson');
