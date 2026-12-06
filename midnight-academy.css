@@ -115,3 +115,30 @@ body:has(#adminPanel) .wrap .entries{color:#f4edff!important}
 #interiorHome{display:none}
 body.academy-interior #interiorHome{display:inline-flex!important;align-items:center!important;gap:8px!important;position:relative!important;z-index:10!important;margin:10px 14px!important;padding:10px 16px!important;border-radius:999px!important;font-weight:700!important}
 @media(max-width:760px){.kingdom-hero{min-height:0!important;max-height:none!important;aspect-ratio:600/415!important}.hero-mascot{max-width:100%!important}}
+
+
+/* Internal views replace the landing page instead of stacking below it */
+body.academy-interior #homePage{display:none!important}
+body.academy-interior #dashboardCurriculum.active,body.academy-interior #dashboardTools.active{display:block!important}
+body.academy-interior #dashboardCurriculum:not(.active),body.academy-interior #dashboardTools:not(.active){display:none!important}
+
+/* Bilingual lesson content keeps the same navy-violet language as the library */
+#curriculumView .ch-lesson-standalone .ch-deep-section{background:linear-gradient(145deg,#28204f,#151633)!important;border:1px solid #6956a0!important;border-radius:16px!important;color:#f4edff!important;box-shadow:inset 0 1px #fff1,0 8px 18px #0005!important}
+#curriculumView .ch-lesson-standalone .ch-deep-section h4{color:#f3d28f!important}
+#curriculumView .ch-lesson-standalone .ch-deep-section p{color:#e4dcf4!important}
+#curriculumView .ch-lesson-standalone .ch-study-block{background:linear-gradient(145deg,#29204f,#151633)!important;border:1px solid #6956a0!important;color:#f4edff!important}
+#curriculumView .ch-lesson-standalone .ch-study-block b{color:#f3d28f!important}
+#curriculumView .ch-lesson-standalone .ch-study-block p{color:#e4dcf4!important}
+#curriculumView .ch-lesson-standalone .ch-novel{background:linear-gradient(145deg,#211b46,#12132f)!important;border-color:#6956a0!important;color:#f4edff!important}
+#curriculumView .ch-lesson-standalone .ch-novel summary{color:#f3d28f!important}
+#curriculumView .ch-lesson-standalone .ch-novel article{border-color:#4d4278!important}
+#curriculumView .ch-lesson-standalone .ch-novel article b{color:#f3d28f!important}
+#curriculumView .ch-lesson-standalone .ch-novel article p{color:#e4dcf4!important}
+#curriculumView .ch-lesson-standalone .ch-part-heading{background:linear-gradient(120deg,#30265a,#1b193b)!important;border-color:#e1bd78!important;color:#f3d28f!important}
+#curriculumView .ch-lesson-standalone .ch-language-switch{background:#10122e!important;border-color:#6956a0!important}
+#curriculumView .ch-lesson-standalone .ch-language-switch button{background:#211b46!important;border-color:#6956a0!important;color:#e8ddfa!important}
+#curriculumView .ch-lesson-standalone .ch-language-switch button.active{background:linear-gradient(120deg,#f1d99b,#bd8951)!important;color:#241735!important}
+#curriculumView .ch-lesson-standalone .ch-complete{background:linear-gradient(120deg,#f1d99b,#bd8951)!important;color:#241735!important;border-color:#f2d89c!important}
+#curriculumView .ch-lesson-standalone .ch-result{background:#142b37!important;border-color:#559d8a!important;color:#c8f5e5!important}
+body:has(.wrap) footer{background:linear-gradient(145deg,#171638,#0e112e)!important;border:1px solid #6956a0!important;border-radius:16px!important;color:#c9bce2!important;padding:18px!important}
+body:has(#loginPanel) .wrap footer{background:linear-gradient(145deg,#171638,#0e112e)!important;border:1px solid #6956a0!important;border-radius:16px!important;color:#c9bce2!important}
