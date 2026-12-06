@@ -17,7 +17,7 @@ body{background:radial-gradient(ellipse at 50% -8%,#4a2c825c,transparent 48%),ra
 #homePage{margin:0!important;padding:0!important}
 .kingdom-hero{background:#080d27 url('/assets/midnight-library.svg') center center/100% 100% no-repeat!important;aspect-ratio:600/415!important;width:min(100% - 24px,1200px)!important;margin:0 auto!important;border:1px solid #8061ba!important;border-radius:22px!important;overflow:hidden!important;box-shadow:0 0 34px #7042b855,0 18px 45px #0008!important}
 .kingdom-hero:before{display:none!important}
-.kingdom-hero>*:not(.reference-hotspots):not(.visually-hidden){display:none!important}
+.kingdom-hero>*:not(.reference-hotspots):not(.visually-hidden):not(.hero-mascot){display:none!important}
 .reference-hotspots{inset:0!important}
 .hotspot-nav-lessons,.hotspot-nav-exams,.hotspot-nav-tasks,.hotspot-nav-more,.hotspot-profile{display:none!important}
 .hotspot-start{left:43%!important;top:53%!important;width:14%!important;height:16%!important}
@@ -98,3 +98,13 @@ body:has(#adminPanel) .wrap .stats b{color:#f2d28e!important}
 body:has(#adminPanel) .wrap .stats span,body:has(#adminPanel) .wrap .status{color:#c7bddf!important}
 body:has(#adminPanel) .wrap .toolbar{background:#141432!important;border:1px solid #69539c!important;border-radius:14px!important;padding:14px!important}
 body:has(#adminPanel) .wrap .entries{color:#f4edff!important}
+
+.hero-mascot{position:absolute!important;z-index:5!important;display:block!important;object-fit:contain!important;pointer-events:none!important;filter:drop-shadow(0 0 18px #9864dc66)!important}
+.hero-shosho{left:15%!important;bottom:19%!important;width:20%!important;height:46%!important}
+.hero-hamoudi{right:15%!important;bottom:23%!important;width:17%!important;height:37%!important}
+.hero-cat{left:2%!important;bottom:1%!important;width:22%!important;height:20%!important}
+@media(max-width:760px){
+ .hero-shosho{left:13%!important;bottom:19%!important;width:21%!important;height:45%!important}
+ .hero-hamoudi{right:13%!important;bottom:23%!important;width:18%!important;height:36%!important}
+ .hero-cat{left:1%!important;bottom:1%!important;width:22%!important;height:20%!important}
+}
