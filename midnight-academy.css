@@ -108,3 +108,10 @@ body:has(#adminPanel) .wrap .entries{color:#f4edff!important}
  .hero-hamoudi{right:13%!important;bottom:23%!important;width:18%!important;height:36%!important}
  .hero-cat{left:1%!important;bottom:1%!important;width:22%!important;height:20%!important}
 }
+
+/* Final mobile hero geometry: do not inherit the previous 540px minimum height */
+.kingdom-hero{position:relative!important;isolation:isolate!important;min-height:0!important;max-height:none!important;height:auto!important;aspect-ratio:600/415!important;background-size:100% 100%!important}
+#homePage{min-height:0!important}
+#interiorHome{display:none}
+body.academy-interior #interiorHome{display:inline-flex!important;align-items:center!important;gap:8px!important;position:relative!important;z-index:10!important;margin:10px 14px!important;padding:10px 16px!important;border-radius:999px!important;font-weight:700!important}
+@media(max-width:760px){.kingdom-hero{min-height:0!important;max-height:none!important;aspect-ratio:600/415!important}.hero-mascot{max-width:100%!important}}
