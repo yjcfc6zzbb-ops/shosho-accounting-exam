@@ -13,7 +13,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#10
 .header-actions{gap:9px!important}
 .header-actions button{width:42px!important;height:42px!important;border-color:#916638!important;background:#24150d!important;color:#f1d29c!important}
 .header-actions img{width:42px!important;height:42px!important;border:1px solid #bd925e!important}
-.kingdom-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;margin:0 12px!important;aspect-ratio:600/404!important;height:auto!important;min-height:540px!important;max-height:820px!important;border:1px solid #8f6338!important;border-top:0!important;border-radius:0 0 20px 20px!important;background:#160b06 url('/assets/library-interior.svg') center center/cover no-repeat!important;box-shadow:0 22px 55px #000b!important}
+.kingdom-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;margin:0 12px!important;aspect-ratio:600/404!important;height:auto!important;min-height:540px!important;max-height:820px!important;border:1px solid #8f6338!important;border-top:0!important;border-radius:0 0 20px 20px!important;background:#160b06 url('/assets/library-reference.jpg') center center/cover no-repeat!important;box-shadow:0 22px 55px #000b!important}
 .kingdom-hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,#09050355 0%,#0b060344 38%,#09050310 67%,#09050322 100%),linear-gradient(0deg,#080402aa 0%,transparent 33%,#08040222 100%)!important;pointer-events:none!important}
 .kingdom-hero>*{z-index:1}
 .hero-copy{top:20%!important;left:7%!important;width:43%!important;text-align:center!important}
@@ -159,3 +159,15 @@ body.academy-interior .interior-home{display:flex}
 .exam-home-link{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #8a6339;border-radius:999px;background:linear-gradient(145deg,#382312,#1c1008);color:#f2d39b;text-decoration:none;font-size:12px}
 .exam-home-link:hover{border-color:#e6bd7d}
 @media(max-width:650px){.interior-home{left:10px;bottom:12px;padding:10px 13px;font-size:11px}.exam-top-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.exam-home-link{font-size:10px;padding:8px 10px}}
+
+
+/* Final reference-image correction: use the selected artwork as the actual hero scene */
+.kingdom-hero{
+ background-image:url('/assets/library-reference.jpg')!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%!important;
+}
+@media(max-width:760px){
+ .kingdom-hero{background-image:url('/assets/library-reference.jpg')!important;background-position:center center!important;background-size:100% 100%!important}
+}
