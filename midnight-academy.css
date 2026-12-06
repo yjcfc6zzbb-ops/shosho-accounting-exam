@@ -80,3 +80,21 @@ body:has(.wrap) .examtable td:first-child{background:#e6e0f2!important;color:#24
  #home-afterglow .afterglow-card,.home-afterglow .afterglow-card{min-height:125px!important}
  #curriculumHub,#curriculumView,#shoshoSuite .ss-shell{padding:14px!important;border-radius:16px!important}
 }
+
+
+/* Private admin workspace */
+body:has(#loginPanel) .wrap .panel,body:has(#adminPanel) .wrap .panel{background:linear-gradient(145deg,#211b49,#111431)!important;border:1px solid #7159a5!important;border-radius:18px!important;color:#f5edff!important;box-shadow:0 12px 32px #0008,inset 0 1px #fff1!important}
+body:has(#loginPanel) .wrap .top{background:linear-gradient(120deg,#171638,#272052)!important;border:1px solid #8063b5!important}
+body:has(#loginPanel) .wrap .top .back{background:#211b49!important;border:1px solid #8a6bc1!important;color:#f2d38f!important;border-radius:999px!important;padding:10px 14px!important}
+body:has(#loginPanel) .wrap .hero{background:linear-gradient(145deg,#282052,#121531)!important;border:1px solid #8063b5!important}
+body:has(#loginPanel) .wrap .hero h1,body:has(#adminPanel) .wrap h2,body:has(#adminPanel) .wrap h3{color:#f2d38f!important}
+body:has(#loginPanel) .wrap .hero p,body:has(#adminPanel) .wrap p{color:#c8bfdf!important}
+body:has(#adminPanel) .wrap label{color:#e5d9fa!important}
+body:has(#adminPanel) .wrap input,body:has(#adminPanel) .wrap textarea,body:has(#adminPanel) .wrap select{background:#0b102b!important;border:1px solid #6f59a5!important;border-radius:11px!important;color:#f6edff!important}
+body:has(#adminPanel) .wrap .primary{background:linear-gradient(120deg,#f1d99b,#bd8951)!important;color:#241735!important;border:1px solid #f2d89c!important;border-radius:999px!important}
+body:has(#adminPanel) .wrap .secondary{background:#201b45!important;color:#f2e9ff!important;border:1px solid #7259a5!important;border-radius:999px!important}
+body:has(#adminPanel) .wrap .stats>div{background:linear-gradient(145deg,#292052,#151633)!important;border:1px solid #7059a3!important;border-radius:15px!important;padding:14px!important}
+body:has(#adminPanel) .wrap .stats b{color:#f2d28e!important}
+body:has(#adminPanel) .wrap .stats span,body:has(#adminPanel) .wrap .status{color:#c7bddf!important}
+body:has(#adminPanel) .wrap .toolbar{background:#141432!important;border:1px solid #69539c!important;border-radius:14px!important;padding:14px!important}
+body:has(#adminPanel) .wrap .entries{color:#f4edff!important}
