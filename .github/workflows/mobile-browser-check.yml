@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: mobile-browser-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   browser-check:
     runs-on: ubuntu-latest
@@ -87,7 +91,14 @@ jobs:
               await context.close();
             }
             fs.writeFileSync('browser-report/report.json', JSON.stringify({ checkedAt: new Date().toISOString(), results }, null, 2));
+            const failures = results.filter(r => (r.status && r.status >= 400) || (r.docWidth && r.docWidth > 390) || r.failure);
+            const previewHome = results.find(r => r.target === 'development-preview' && r.route === '/');
+            if (!previewHome || !previewHome.h1 || !previewHome.h1.length) failures.push({ check: 'preview-home-content' });
+            const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
+            if (!previewExam || !previewExam.examVisible || !previewExam.question) failures.push({ check: 'preview-exam-interaction' });
+            fs.writeFileSync('browser-report/assertions.json', JSON.stringify({ passed: failures.length === 0, failures }, null, 2));
             await browser.close();
+            if (failures.length) process.exit(1);
           })();
           EOF
           node browser-check.cjs
