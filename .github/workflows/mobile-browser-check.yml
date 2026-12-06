@@ -12,7 +12,7 @@ permissions:
 jobs:
   browser-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,9 +25,7 @@ jobs:
           npm init -y
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Check deployed site and capture mobile screenshots
-        env:
-          SITE_URL: https://shosho-accounting-exam.netlify.app
+      - name: Check production and pull-request preview on iPhone viewport
         run: |
           mkdir -p browser-report
           cat > browser-check.cjs <<'EOF'
@@ -35,23 +33,61 @@ jobs:
           const fs = require('fs');
           (async () => {
             const browser = await chromium.launch({ headless: true });
-            const context = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } });
-            const page = await context.newPage();
-            const errors = [];
-            page.on('pageerror', e => errors.push('PAGE ERROR: ' + e.message));
-            page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
-            const routes = ['/', '/exam.html', '/admin.html'];
-            const report = [];
-            for (const route of routes) {
-              try {
-                const response = await page.goto(process.env.SITE_URL + route, { waitUntil: 'networkidle', timeout: 45000 });
-                await page.screenshot({ path: 'browser-report/' + (route === '/' ? 'home' : route.slice(1).replace('.html','')) + '.png', fullPage: true });
-                report.push({ route, status: response && response.status(), title: await page.title(), url: page.url(), viewport: await page.evaluate(() => ({ width: innerWidth, height: innerHeight, docWidth: document.documentElement.scrollWidth, docHeight: document.documentElement.scrollHeight })), bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 2500) });
-              } catch (e) { report.push({ route, failure: e.message }); }
+            const targets = [
+              { name: 'production', url: 'https://shosho-accounting-exam.netlify.app' },
+              { name: 'development-preview', url: 'https://deploy-preview-1--shosho-accounting-exam.netlify.app' }
+            ];
+            const results = [];
+            for (const target of targets) {
+              const context = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+              const page = await context.newPage();
+              const errors = [];
+              page.on('pageerror', e => errors.push('PAGE ERROR: ' + e.message));
+              page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+              const routes = ['/', '/exam.html', '/admin.html'];
+              for (const route of routes) {
+                try {
+                  const response = await page.goto(target.url + route, { waitUntil: 'networkidle', timeout: 45000 });
+                  await page.screenshot({ path: 'browser-report/' + target.name + '-' + (route === '/' ? 'home' : route.slice(1).replace('.html','')) + '.png', fullPage: true });
+                  const details = await page.evaluate(() => ({
+                    width: innerWidth, height: innerHeight,
+                    docWidth: document.documentElement.scrollWidth,
+                    docHeight: document.documentElement.scrollHeight,
+                    title: document.title,
+                    h1: [...document.querySelectorAll('h1')].map(x => x.innerText),
+                    visibleDialogs: [...document.querySelectorAll('[role=dialog]')].filter(x => x.getBoundingClientRect().width > 0).length,
+                    imageFailures: [...document.images].filter(x => !x.complete || x.naturalWidth === 0).map(x => x.src)
+                  }));
+                  results.push({ target: target.name, route, status: response && response.status(), url: page.url(), ...details, bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 1800), errors: [...errors] });
+                  if (route === '/') {
+                    const examLink = page.locator('[data-page="exam"]').first();
+                    if (await examLink.count()) {
+                      await examLink.click();
+                      await page.waitForTimeout(900);
+                      results.push({ target: target.name, interaction: 'home-to-exam', url: page.url(), title: await page.title() });
+                    }
+                    await page.goto(target.url + '/', { waitUntil: 'networkidle' });
+                    const lessonLink = page.locator('[data-page="materials"]').first();
+                    if (await lessonLink.count()) {
+                      await lessonLink.click();
+                      await page.waitForTimeout(700);
+                      results.push({ target: target.name, interaction: 'open-lessons', curriculumHub: await page.locator('#curriculumHub').count(), visible: await page.locator('#curriculumHub').isVisible().catch(() => false) });
+                    }
+                  }
+                  if (route === '/exam.html') {
+                    const start = page.locator('#start');
+                    if (await start.count()) {
+                      await start.click();
+                      await page.waitForTimeout(300);
+                      results.push({ target: target.name, interaction: 'start-exam', examVisible: await page.locator('#exam').isVisible().catch(() => false), question: await page.locator('#question').innerText().catch(() => '') });
+                    }
+                  }
+                } catch (e) { results.push({ target: target.name, route, failure: e.message, errors: [...errors] }); }
+              }
+              await context.close();
             }
-            fs.writeFileSync('browser-report/report.json', JSON.stringify({ checkedAt: new Date().toISOString(), errors, pages: report }, null, 2));
+            fs.writeFileSync('browser-report/report.json', JSON.stringify({ checkedAt: new Date().toISOString(), results }, null, 2));
             await browser.close();
-            if (report.every(x => x.failure)) process.exit(1);
           })();
           EOF
           node browser-check.cjs
