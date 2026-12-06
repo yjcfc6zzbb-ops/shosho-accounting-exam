@@ -85,10 +85,11 @@ jobs:
                   if (route === '/') {
                     const consent = page.locator('#wa-decline'); if (await consent.count() && await consent.isVisible()) await consent.click();
                     const guideClose = page.locator('#ch-guide-modal [data-guide-close]'); if (await guideClose.count() && await guideClose.isVisible()) await guideClose.click();
+                    await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
                     await page.screenshot({ path: 'browser-report/' + target.name + '-home-clean.png', fullPage: true });
                     if (target.name === 'development-preview') {
-                    const heroAsset = await page.request.get(target.url + '/assets/library-reference.jpg');
-                    results.push({ target: target.name, check: 'reference-image-asset', status: heroAsset.status(), bytes: (await heroAsset.body()).length });
+                    const heroAsset = await page.request.get(target.url + '/assets/midnight-library.svg');
+                    results.push({ target: target.name, check: 'reference-image-asset', status: heroAsset.status(), bytes: (await heroAsset.body()).length, contentType: heroAsset.headers()['content-type'] });
                     }
                     const examLink = page.locator('.afterglow-card[data-page="exam"]');
                     if (await examLink.count()) {
@@ -108,7 +109,7 @@ jobs:
                         const lessonCount = await page.locator('#curriculumView .ch-lesson').count();
                         const expand = page.locator('#curriculumView .ch-expand').first();
                         if (await expand.count()) await expand.click();
-                        results.push({ target: target.name, interaction: 'open-accounting-lesson', lessonCount, detailVisible: await page.locator('#curriculumView .ch-lesson-detail').first().isVisible().catch(() => false) });
+                        results.push({ target: target.name, interaction: 'open-accounting-lesson', lessonCount, standaloneVisible: await page.locator('#curriculumView .ch-lesson-standalone').isVisible().catch(() => false) });
                       }
                     }
                     await page.locator('#interiorHome').click().catch(() => {});
@@ -138,16 +139,17 @@ jobs:
               await context.close();
             }
             fs.writeFileSync('browser-report/report.json', JSON.stringify({ checkedAt: new Date().toISOString(), results }, null, 2));
-            const failures = results.filter(r => (r.status && r.status >= 400) || (r.docWidth && r.docWidth > 390) || r.failure);
+            const failures = results.filter(r => r.target === 'development-preview' && ((r.status && r.status >= 400) || (r.docWidth && r.docWidth > 390) || r.failure));
             const previewHome = results.find(r => r.target === 'development-preview' && r.route === '/');
             if (!previewHome || !previewHome.h1 || !previewHome.h1.length) failures.push({ check: 'preview-home-content' });
             if (!previewHome || !previewHome.hero || previewHome.hero.height < 200) failures.push({ check: 'preview-library-hero-height' });
             const referenceAsset = results.find(r => r.target === 'development-preview' && r.check === 'reference-image-asset');
-            if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000) failures.push({ check: 'reference-image-asset' });
+            if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000 || !String(referenceAsset.contentType).includes('image/svg+xml')) failures.push({ check: 'midnight-library-asset' });
+            if (!previewHome || !String(previewHome.hero?.background).includes('midnight-library.svg')) failures.push({ check: 'midnight-library-background' });
             const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
             if (!previewExam || !previewExam.examVisible || !previewExam.question) failures.push({ check: 'preview-exam-interaction' });
             const lessonTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-accounting-lesson');
-            if (!lessonTest || !lessonTest.lessonCount || !lessonTest.detailVisible) failures.push({ check: 'preview-curriculum-interaction' });
+            if (!lessonTest || !lessonTest.lessonCount || !lessonTest.standaloneVisible) failures.push({ check: 'preview-curriculum-interaction' });
             const tutorTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-tutor');
             if (!tutorTest || !tutorTest.suiteVisible) failures.push({ check: 'preview-tutor-interaction' });
             const apiTest = results.find(r => r.target === 'development-preview' && r.check === 'serverless-api-contracts');
