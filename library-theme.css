@@ -70,3 +70,13 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#10
  .hero-copy{top:12%!important;width:58%!important}
  .hero-gates{width:78%!important}
 }
+
+/* Exam, practice and study screens inherit the same library palette */
+.wrap{color:#f5dfb8!important}
+.wrap .hero,.wrap .qcard,.wrap .result,.wrap .topic,.wrap .pdfcard,.wrap .stat,.wrap .timer,.wrap .pill,.wrap .tabs,.wrap .tab,.wrap .dot,.wrap .empty{background:linear-gradient(145deg,#2a1a10,#160c07)!important;border-color:#805b35!important;color:#f5dfb8!important}
+.wrap .hero h1,.wrap .sectionhead h2,.wrap .qcard h2,.wrap .score,.wrap .topic b,.wrap .pdfcard b,.wrap .stat strong{color:#f0d29a!important}
+.wrap .hero p,.wrap .topic p,.wrap .pdfcard p,.wrap .note,.wrap .stat span,.wrap .empty{color:#d9c5a7!important}
+.wrap .tab.active,.wrap .btn{background:linear-gradient(135deg,#f0d39b,#c18b4d)!important;color:#25170e!important;border-color:#f0d39b!important}
+.wrap .tab,.wrap .btn.secondary,.wrap .dot{background:#24150d!important;color:#f1d7aa!important;border-color:#805b35!important}
+.wrap .qcard,.wrap .result{box-shadow:0 12px 35px #0008!important}
+.wrap .timer{color:#f0d29a!important}
