@@ -67,6 +67,7 @@ jobs:
                   if (route === '/') {
                     const consent = page.locator('#wa-decline'); if (await consent.count() && await consent.isVisible()) await consent.click();
                     const guideClose = page.locator('#ch-guide-modal [data-guide-close]'); if (await guideClose.count() && await guideClose.isVisible()) await guideClose.click();
+                    await page.screenshot({ path: 'browser-report/' + target.name + '-home-clean.png', fullPage: true });
                     if (target.name === 'development-preview') {
                     const heroAsset = await page.request.get(target.url + '/assets/library-reference.jpg');
                     results.push({ target: target.name, check: 'reference-image-asset', status: heroAsset.status(), bytes: (await heroAsset.body()).length });
@@ -83,7 +84,21 @@ jobs:
                       await lessonLink.click();
                       await page.waitForTimeout(700);
                       results.push({ target: target.name, interaction: 'open-lessons', curriculumHub: await page.locator('#curriculumHub').count(), visible: await page.locator('#curriculumHub').isVisible().catch(() => false) });
+                      const subject = page.locator('#curriculumHub [data-subject="accounting"]');
+                      if (await subject.count()) {
+                        await subject.click(); await page.waitForTimeout(300);
+                        const lessonCount = await page.locator('#curriculumView .ch-lesson').count();
+                        const expand = page.locator('#curriculumView .ch-expand').first();
+                        if (await expand.count()) await expand.click();
+                        results.push({ target: target.name, interaction: 'open-accounting-lesson', lessonCount, detailVisible: await page.locator('#curriculumView .ch-lesson-detail').first().isVisible().catch(() => false) });
+                      }
                     }
+                    await page.locator('#interiorHome').click().catch(() => {});
+                    const tutorCard = page.locator('.afterglow-card[data-page="tutor"]');
+                    if (await tutorCard.count()) { await tutorCard.click(); await page.waitForTimeout(350); results.push({ target: target.name, interaction: 'open-tutor', suiteVisible: await page.locator('#shoshoSuite').isVisible().catch(() => false) }); }
+                    await page.locator('#interiorHome').click().catch(() => {});
+                    const plannerCard = page.locator('.afterglow-card[data-page="planner"]');
+                    if (await plannerCard.count()) { await plannerCard.click(); await page.waitForTimeout(350); results.push({ target: target.name, interaction: 'open-planner', suiteVisible: await page.locator('#shoshoSuite').isVisible().catch(() => false) }); }
                   }
                   if (route === '/exam.html') {
                     const tab = page.locator('#tabExam'); if (await tab.count() && await tab.isVisible()) await tab.click();
@@ -107,6 +122,10 @@ jobs:
             if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000) failures.push({ check: 'reference-image-asset' });
             const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
             if (!previewExam || !previewExam.examVisible || !previewExam.question) failures.push({ check: 'preview-exam-interaction' });
+            const lessonTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-accounting-lesson');
+            if (!lessonTest || !lessonTest.lessonCount || !lessonTest.detailVisible) failures.push({ check: 'preview-curriculum-interaction' });
+            const tutorTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-tutor');
+            if (!tutorTest || !tutorTest.suiteVisible) failures.push({ check: 'preview-tutor-interaction' });
             fs.writeFileSync('browser-report/assertions.json', JSON.stringify({ passed: failures.length === 0, failures }, null, 2));
             await browser.close();
             if (failures.length) process.exit(1);
