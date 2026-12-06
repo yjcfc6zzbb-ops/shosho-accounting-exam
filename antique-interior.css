@@ -1,0 +1,35 @@
+/* SHOSHO ANTIQUE LIBRARY — shared interior skin */
+:root{--lib-ink:#160b06;--lib-panel:#211208;--lib-panel2:#2c190d;--lib-line:#80572e;--lib-gold:#e8c17e;--lib-cream:#f4dfb7;--lib-muted:#c9ad83}
+body{background:#120904!important;color:var(--lib-cream)!important}
+#dashboardCurriculum,#dashboardTools{color:var(--lib-cream)!important}
+#curriculumHub,#curriculumView{background:linear-gradient(145deg,#2a190e,#170c06 75%)!important;border:1px solid #79532f!important;border-radius:18px!important;box-shadow:0 12px 36px #0008!important;color:var(--lib-cream)!important}
+#curriculumHub h2,#curriculumView .ch-page-title{color:#f0cf91!important}
+#curriculumHub p,#curriculumView .ch-muted,#curriculumView .ch-lesson-detail p{color:#d0b993!important}
+#curriculumHub .ch-overview,#curriculumHub .ch-card,#curriculumView .ch-subject-summary,#curriculumView .ch-lesson{background:linear-gradient(145deg,#382312,#211208)!important;border-color:#74502d!important;color:var(--lib-cream)!important}
+#curriculumHub .ch-card b,#curriculumView .ch-lesson h3,#curriculumView .ch-subject-summary b{color:#f0cf91!important}
+#curriculumHub input,#curriculumView input,#curriculumView textarea,#curriculumView select{background:#130a05!important;border-color:#79532f!important;color:#f8e8ca!important}
+#curriculumHub button,#curriculumView button{border-color:#8a6238!important}
+#curriculumHub .ch-guide-open,#curriculumView .ch-back,#curriculumView .ch-expand,#curriculumView .ch-complete.is-done{background:#382312!important;color:#f4d69c!important}
+#curriculumView .ch-btn,#curriculumView .ch-complete{background:linear-gradient(110deg,#f0d39c,#c99b59)!important;color:#211208!important;border-color:#e6c184!important}
+#shoshoSuite .ss-shell{background:radial-gradient(ellipse at 80% 0%,#54351c55,transparent 38%),linear-gradient(145deg,#2a190e,#160b06 72%)!important;border:1px solid #80572e!important;border-radius:18px!important;box-shadow:0 14px 38px #0009!important;color:var(--lib-cream)!important}
+#shoshoSuite .ss-brandline h2,#shoshoSuite .ss-pagehead h3{color:#f0cf91!important}
+#shoshoSuite .ss-eyebrow{color:#d9ad6b!important}
+#shoshoSuite .ss-welcome,#shoshoSuite .ss-stats>div,#shoshoSuite .ss-page,#shoshoSuite .ss-feature,#shoshoSuite .ss-task,#shoshoSuite .ss-file,#shoshoSuite .ss-quote{background:linear-gradient(145deg,#382312,#211208)!important;border-color:#76502d!important;color:#f4dfb7!important}
+#shoshoSuite .ss-welcome b,#shoshoSuite .ss-feature b,#shoshoSuite .ss-quote b{color:#f0cf91!important}
+#shoshoSuite .ss-nav button{background:#241509!important;border-color:#76502d!important;color:#e8d1a8!important}
+#shoshoSuite .ss-nav button.active,#shoshoSuite .ss-primary{background:linear-gradient(110deg,#f0d39c,#c99b59)!important;color:#211208!important;border-color:#e6c184!important}
+#shoshoSuite .ss-secondary,#shoshoSuite .ss-page-back{background:#382312!important;border-color:#80572e!important;color:#f4dfb7!important}
+#shoshoSuite input,#shoshoSuite textarea,#shoshoSuite select{background:#130a05!important;border-color:#79532f!important;color:#f8e8ca!important}
+#shoshoSuite .ss-answer,#shoshoSuite .ss-ai-note{background:#1b1009!important;border-color:#79532f!important;color:#e8d1a8!important}
+#shoshoSuite .ss-footer{color:#b89565!important}
+body:has(.wrap) .wrap{color:#f4dfb7}
+body:has(.wrap) .hero,body:has(.wrap) .panel,body:has(.wrap) .stat,body:has(.wrap) .topic,body:has(.wrap) .pdfcard{background:linear-gradient(145deg,#382312,#1c1008)!important;border-color:#79532f!important;color:#f4dfb7!important;box-shadow:0 10px 30px #0007!important}
+body:has(.wrap) .hero h1,body:has(.wrap) .sectionhead h2,body:has(.wrap) .panel h2,body:has(.wrap) .panel h3{color:#f0cf91!important}
+body:has(.wrap) .hero p,body:has(.wrap) .note,body:has(.wrap) .topic p,body:has(.wrap) .pdfcard p{color:#c9ad83!important}
+body:has(.wrap) .tabs .tab,body:has(.wrap) .pill,body:has(.wrap) .btn.secondary{background:#2a190e!important;border-color:#79532f!important;color:#f4dfb7!important}
+body:has(.wrap) .tabs .tab.active,body:has(.wrap) .btn{background:linear-gradient(110deg,#f0d39c,#c99b59)!important;color:#211208!important;border-color:#e6c184!important}
+body:has(.wrap) input,body:has(.wrap) textarea,body:has(.wrap) select{background:#130a05!important;border-color:#79532f!important;color:#f8e8ca!important}
+body:has(.wrap) .brand b,body:has(.wrap) .stat strong,body:has(.wrap) .num{color:#f0cf91!important}
+body:has(.wrap) .top{border-bottom:1px solid #79532f;padding-bottom:13px}
+body:has(.wrap) footer{background:#211208!important;border-color:#79532f!important;color:#d9b77e!important}
+@media(max-width:650px){#curriculumHub,#curriculumView{padding:14px!important;border-radius:15px!important}#curriculumHub .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#shoshoSuite .ss-featuregrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#shoshoSuite .ss-shell{padding:13px!important}}
