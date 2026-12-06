@@ -1,0 +1,72 @@
+/* Shosho Academy — reference-led warm library theme */
+:root{color-scheme:dark;--lib-ink:#f5dfb8;--lib-gold:#e6bd7d;--lib-gold-deep:#956533;--lib-bg:#100905;--lib-panel:#1b100a}
+html,body{background:#100905!important;color:var(--lib-ink)!important}
+body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#100905!important}
+#academy{max-width:1600px;padding:0 12px 24px!important}
+.kingdom-header{min-height:70px!important;height:auto!important;display:grid!important;grid-template-columns:minmax(210px,1fr) auto auto!important;align-items:center!important;gap:18px!important;margin:9px 12px 0!important;padding:8px 14px!important;border:1px solid #986b3d!important;border-radius:18px!important;background:linear-gradient(180deg,#1b100bf5,#0e0806f5)!important;box-shadow:0 8px 30px #0009!important}
+.wordmark{min-width:0!important;border:0!important;padding:0!important;direction:ltr!important}
+.wordmark b{font-size:clamp(18px,2.1vw,26px)!important;color:#f0cb8b!important}
+.wordmark small{font-size:10px!important;color:#c6a77b!important}
+.wordmark-gem{border-color:#b9874e!important}
+.kingdom-nav{direction:rtl!important;justify-content:center!important;gap:clamp(12px,2.4vw,32px)!important}
+.kingdom-nav .nav{font-size:13px!important;color:#ead5b2!important}
+.header-actions{gap:9px!important}
+.header-actions button{width:42px!important;height:42px!important;border-color:#916638!important;background:#24150d!important;color:#f1d29c!important}
+.header-actions img{width:42px!important;height:42px!important;border:1px solid #bd925e!important}
+.kingdom-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;margin:0 12px!important;aspect-ratio:600/404!important;height:auto!important;min-height:540px!important;max-height:820px!important;border:1px solid #8f6338!important;border-top:0!important;border-radius:0 0 20px 20px!important;background:#160b06 url('/assets/library-interior.svg') center center/cover no-repeat!important;box-shadow:0 22px 55px #000b!important}
+.kingdom-hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,#09050355 0%,#0b060344 38%,#09050310 67%,#09050322 100%),linear-gradient(0deg,#080402aa 0%,transparent 33%,#08040222 100%)!important;pointer-events:none!important}
+.kingdom-hero>*{z-index:1}
+.hero-copy{top:20%!important;left:7%!important;width:43%!important;text-align:center!important}
+.hero-overline{font-size:clamp(9px,1vw,12px)!important;color:#f0d5a0!important;letter-spacing:.15em!important}
+.hero-copy h1{font-size:clamp(38px,5.2vw,68px)!important;color:#f3d39a!important;text-shadow:0 3px 10px #000,0 0 25px #e8b66a44!important}
+.hero-copy p{font-size:clamp(14px,1.7vw,20px)!important;color:#f1dfbd!important}
+.enter-portal{min-width:145px!important;padding:11px 30px!important;border:1px solid #f4d7a4!important;background:linear-gradient(180deg,#f5d49a,#c18b4d)!important;color:#2b180d!important}
+.cat-books{left:35%!important;bottom:18%!important;width:30%!important;height:31%!important;z-index:3!important}
+.cat-books:before{bottom:5px!important;height:20px!important;background:linear-gradient(180deg,#9a6334,#2b160b 65%,#100804)!important}
+.cat-books:after{bottom:25px!important;height:13px!important;background:linear-gradient(180deg,#b17c48,#4a2814)!important}
+.cat-books img{width:94%!important;height:105%!important;filter:drop-shadow(0 7px 8px #000)!important}
+.brass-orbit{right:8%!important;top:31%!important;width:clamp(135px,18vw,220px)!important;height:auto!important;aspect-ratio:1!important;border:4px solid #b9874e!important;box-shadow:0 0 28px #c18a4b22!important}
+.magic-orb{right:12%!important;bottom:20%!important;width:clamp(68px,8vw,100px)!important;height:auto!important;aspect-ratio:1!important}
+.hero-gates{left:4%!important;bottom:13%!important;width:68%!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.gate{min-height:100px!important;border:1px solid #bd8c51!important;border-radius:18px!important;background:linear-gradient(145deg,#1b100bf5,#080503f5)!important;box-shadow:inset 0 0 0 2px #4a2d17,0 7px 18px #000b!important;color:#f1d7aa!important}
+.gate span{font-size:29px!important;color:#f1d19a!important}.gate b{font-size:14px!important;color:#f1d7aa!important}
+.hero-footer{bottom:2%!important;left:5%!important;color:#e6c58d!important}
+.kingdom-footer{color:#a17a4b!important}
+#dashboardCurriculum,#dashboardTools{margin:18px 12px 0!important;color:#f7e6ca!important}
+#dashboardCurriculum .ch-card,#curriculumHub,#curriculumView .ch-lesson-standalone,#shoshoSuite .ss-shell,#shoshoSuite .ss-card,#shoshoSuite .ss-page{background:linear-gradient(145deg,#2a1a10,#160c07)!important;border-color:#805b35!important;color:#f8e8c9!important}
+#curriculumHub h2,#curriculumView h2,#shoshoSuite h2,#shoshoSuite h3,#shoshoSuite .ss-pagehead h3{color:#f0d29a!important}
+#curriculumHub p,#curriculumView p,#shoshoSuite p{color:#d9c5a7}
+#curriculumHub button,#curriculumView button,#shoshoSuite button{border-color:#8c653b}
+#curriculumHub .ch-card,#shoshoSuite .ss-feature,#shoshoSuite .ss-task,#shoshoSuite .ss-file{background:linear-gradient(145deg,#2a1a10,#1a0f09)!important;border-color:#76532f!important;color:#f4dfbd!important}
+#curriculumHub .ch-card b,#shoshoSuite .ss-feature b,#shoshoSuite .ss-task b{color:#f0d29a!important}
+#curriculumHub .ch-primary,#shoshoSuite .ss-primary{background:linear-gradient(135deg,#f0d39b,#c18b4d)!important;color:#25170e!important;border-color:#f0d39b!important}
+#shoshoSuite input,#shoshoSuite textarea,#shoshoSuite select{background:#100905!important;border-color:#76532f!important;color:#f8e8c9!important}
+@media(max-width:760px){
+ #academy{padding:0 0 18px!important}
+ .kingdom-header{grid-template-columns:minmax(0,1fr) auto!important;gap:5px!important;margin:6px 6px 0!important;padding:7px 9px!important;min-height:0!important;border-radius:13px!important}
+ .wordmark b{font-size:17px!important}.wordmark small{font-size:7px!important}
+ .wordmark-gem{width:37px!important;height:36px!important}
+ .header-actions{gap:5px!important}.header-actions button,.header-actions img{width:32px!important;height:32px!important}
+ .kingdom-nav{grid-column:1/-1!important;order:initial!important;display:flex!important;justify-content:space-around!important;width:100%!important;gap:2px!important;overflow:visible!important}
+ .kingdom-nav .nav{font-size:10px!important;padding:5px 3px!important}
+ .kingdom-hero{margin:0 6px!important;min-height:430px!important;aspect-ratio:unset!important;height:min(590px,calc(100svh - 110px))!important;max-height:590px!important;border-radius:0 0 14px 14px!important;background-position:center center!important}
+ .hero-copy{top:13%!important;left:4%!important;width:55%!important}
+ .hero-overline{font-size:7px!important}.hero-copy h1{font-size:clamp(30px,8vw,42px)!important;margin:5px 0!important}
+ .hero-copy p{font-size:clamp(10px,2.8vw,13px)!important;margin:3px 0 9px!important}
+ .enter-portal{font-size:10px!important;min-width:0!important;padding:7px 17px!important}
+ .brass-orbit{width:30%!important;right:4%!important;top:33%!important;border-width:3px!important}
+ .magic-orb{width:15%!important;right:11%!important;bottom:22%!important}
+ .cat-books{left:32%!important;bottom:20%!important;width:36%!important;height:27%!important}
+ .hero-gates{left:3%!important;bottom:9%!important;width:75%!important;gap:5px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .gate{min-height:0!important;aspect-ratio:1/1.05!important;border-radius:12px!important;padding:4px 2px!important}
+ .gate span{font-size:clamp(17px,5vw,24px)!important}.gate b{font-size:clamp(7px,2.15vw,10px)!important;line-height:1.3!important}
+ .hero-footer{font-size:clamp(12px,3.6vw,17px)!important;bottom:1%!important}
+ #dashboardCurriculum,#dashboardTools{margin:10px 7px 0!important}
+}
+@media(max-width:390px){
+ .wordmark b{font-size:15px!important}.header-actions button,.header-actions img{width:29px!important;height:29px!important}
+ .kingdom-nav .nav{font-size:9px!important}
+ .kingdom-hero{height:520px!important;min-height:420px!important}
+ .hero-copy{top:12%!important;width:58%!important}
+ .hero-gates{width:78%!important}
+}
