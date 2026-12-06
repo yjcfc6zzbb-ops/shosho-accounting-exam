@@ -151,3 +151,11 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#10
  .afterglow-note{padding:13px 14px;margin-top:12px}
  .afterglow-note b{font-size:14px}.afterglow-note p{font-size:10px}
 }
+
+/* Persistent navigation back to the main academy from every internal area */
+.interior-home{display:none;position:fixed;z-index:1000;bottom:18px;left:16px;align-items:center;gap:8px;padding:11px 16px;border:1px solid #b48750;border-radius:999px;background:linear-gradient(135deg,#f0d39b,#c18b4d);color:#211208;font:700 12px 'Cairo',sans-serif;box-shadow:0 6px 22px #0009;cursor:pointer}
+body.academy-interior .interior-home{display:flex}
+.exam-top-actions{display:flex;align-items:center;gap:12px}
+.exam-home-link{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #8a6339;border-radius:999px;background:linear-gradient(145deg,#382312,#1c1008);color:#f2d39b;text-decoration:none;font-size:12px}
+.exam-home-link:hover{border-color:#e6bd7d}
+@media(max-width:650px){.interior-home{left:10px;bottom:12px;padding:10px 13px;font-size:11px}.exam-top-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}.exam-home-link{font-size:10px;padding:8px 10px}}
