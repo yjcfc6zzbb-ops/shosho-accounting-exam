@@ -87,7 +87,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#4a2b1640,transparent 55%),#10
 #homePage{margin:0!important;padding:0!important}
 .kingdom-hero{display:block!important;position:relative!important;width:min(100%,1200px)!important;max-width:1200px!important;aspect-ratio:600/415!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#160b06 url('/assets/midnight-library.svg') center top/100% 100% no-repeat!important;box-shadow:none!important}
 .kingdom-hero:before{display:none!important}
-.kingdom-hero>*:not(.reference-hotspots):not(.visually-hidden){display:none!important}
+.kingdom-hero>*:not(.reference-hotspots):not(.visually-hidden):not(.hero-mascot){display:none!important}
 .reference-hotspots{position:absolute!important;inset:0!important;z-index:20!important;pointer-events:none!important}
 .reference-hotspots .hotspot{position:absolute!important;display:block!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;pointer-events:auto!important;cursor:pointer!important}
 .reference-hotspots .hotspot:focus-visible{outline:2px solid #f5d79e!important;outline-offset:2px!important;background:#f5d79e22!important}
