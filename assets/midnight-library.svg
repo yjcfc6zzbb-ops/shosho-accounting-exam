@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-labelledby="title desc">
+<title id="title">Shosho Academy midnight library</title>
+<desc id="desc">A magical midnight academy in deep navy and violet, with gold lights, a castle portal, Shosho and Hamoudi, books and a sleeping cat.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#080d27"/><stop offset=".55" stop-color="#17123b"/><stop offset="1" stop-color="#090d25"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#39265f"/><stop offset=".5" stop-color="#211943"/><stop offset="1" stop-color="#100f2d"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff1bb"/><stop offset=".45" stop-color="#f0c66e"/><stop offset="1" stop-color="#9d682f"/></linearGradient>
+ <linearGradient id="violet" x2="0" y2="1"><stop stop-color="#8b55d9"/><stop offset="1" stop-color="#30205f"/></linearGradient>
+ <radialGradient id="portal"><stop stop-color="#e6c2ff" stop-opacity=".55"/><stop offset=".55" stop-color="#8b4fe0" stop-opacity=".24"/><stop offset="1" stop-color="#2b1c5d" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lantern"><stop stop-color="#ffe7a6" stop-opacity=".8"/><stop offset="1" stop-color="#f3c46a" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+ <pattern id="stars" width="120" height="100" patternUnits="userSpaceOnUse"><circle cx="14" cy="20" r="2" fill="#fff1c5" opacity=".7"/><circle cx="82" cy="52" r="1.5" fill="#d6b8ff" opacity=".7"/><path d="M48 80l3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="#e9c67b" opacity=".45"/></pattern>
+ <g id="books"><rect width="24" height="66" rx="3" fill="#6e3fa2" stroke="#d8a8ff" stroke-width="2"/><path d="M5 8v50M19 8v50" stroke="#f0c879" opacity=".6" stroke-width="2"/><rect x="27" y="10" width="25" height="56" rx="3" fill="#293d79" stroke="#b88bf2" stroke-width="2"/><path d="M32 17v42M47 17v42" stroke="#f0c879" opacity=".55" stroke-width="2"/><rect x="55" y="2" width="28" height="64" rx="3" fill="#4a2c75" stroke="#e6c27a" stroke-width="2"/></g>
+</defs>
+<rect width="1200" height="830" fill="url(#sky)"/>
+<rect width="1200" height="830" fill="url(#stars)"/>
+<circle cx="600" cy="330" r="390" fill="url(#portal)"/>
+<!-- distant moon and constellation -->
+<circle cx="1020" cy="125" r="48" fill="#f3d994" opacity=".12" filter="url(#glow)"/><path d="M1034 80a48 48 0 1 0 36 74a39 39 0 1 1-36-74" fill="#f7dfaa" opacity=".85"/>
+<g stroke="#d6b4ff" stroke-width="2" opacity=".55" fill="none"><path d="M115 105L180 70L230 125L285 78M180 70L210 34M885 145L930 96L990 135L1040 95"/></g>
+<!-- magical bookcase wings -->
+<g>
+ <rect x="0" y="145" width="235" height="505" rx="12" fill="url(#wood)" stroke="#8d68c5" stroke-width="7"/>
+ <rect x="965" y="145" width="235" height="505" rx="12" fill="url(#wood)" stroke="#8d68c5" stroke-width="7"/>
+ <g stroke="#d6ad70" stroke-width="8"><path d="M0 310H235M0 480H235M965 310H1200M965 480H1200"/></g>
+ <g opacity=".95"><use href="#books" x="16" y="205"/><use href="#books" x="112" y="205"/><use href="#books" x="16" y="370"/><use href="#books" x="112" y="370"/><use href="#books" x="16" y="535"/><use href="#books" x="112" y="535"/><use href="#books" x="980" y="205"/><use href="#books" x="1075" y="205"/><use href="#books" x="980" y="370"/><use href="#books" x="1075" y="370"/><use href="#books" x="980" y="535"/><use href="#books" x="1075" y="535"/></g>
+</g>
+<!-- central royal arch -->
+<path d="M345 650V330Q345 120 600 120Q855 120 855 330V650Z" fill="#110f31" stroke="url(#gold)" stroke-width="12"/>
+<path d="M382 650V340Q382 165 600 165Q818 165 818 340V650Z" fill="#17143f" stroke="#9f72d9" stroke-width="5"/>
+<ellipse cx="600" cy="365" rx="210" ry="245" fill="url(#portal)"/>
+<!-- castle silhouette -->
+<g transform="translate(440 250)">
+ <path d="M0 330V135l40-34 40 34V60l48-45 48 45v90l42-34 42 34v180z" fill="url(#violet)" stroke="#e7c57d" stroke-width="5"/>
+ <path d="M128 330V210q45-75 90 0v120M25 330V205h45v125M225 330V205h45v125" fill="#100e31" stroke="#d9b36f" stroke-width="4"/>
+ <path d="M74 60V15l14 14 14-14v45M200 100V55l14 14 14-14v45" fill="#f1c978"/>
+ <g fill="#ffe8a5"><circle cx="128" cy="178" r="7"/><circle cx="47" cy="174" r="5"/><circle cx="246" cy="174" r="5"/></g>
+</g>
+<!-- lanterns -->
+<g><circle cx="290" cy="250" r="90" fill="url(#lantern)"/><circle cx="910" cy="250" r="90" fill="url(#lantern)"/><path d="M290 120v55m-28 0h56l-8 55h-40zM910 120v55m-28 0h56l-8 55h-40z" fill="none" stroke="#d9ae69" stroke-width="6"/><path d="M278 178h24l-6 42h-12zM898 178h24l-6 42h-12z" fill="#ffe2a0"/></g>
+<!-- mascots -->
+<image href="/assets/shosho-girl.svg" x="190" y="310" width="230" height="285" preserveAspectRatio="xMidYMid meet"/>
+<image href="/assets/hamoudi-robot.svg" x="785" y="365" width="190" height="210" preserveAspectRatio="xMidYMid meet"/>
+<!-- foreground desk -->
+<path d="M0 655Q300 620 600 650T1200 640V830H0Z" fill="#11112f" stroke="#7454aa" stroke-width="5"/>
+<path d="M0 672Q300 642 600 665T1200 656" fill="none" stroke="#e8c47c" stroke-width="6"/>
+<!-- books and sleeping cat -->
+<g transform="translate(28 650)"><path d="M0 55l230-18 10 38L8 95z" fill="#4d2b7a" stroke="#e6c27a" stroke-width="4"/><path d="M12 105l225-16 8 34-225 16z" fill="#25366e" stroke="#a77fe1" stroke-width="4"/><path d="M24 153l218-16 6 29-218 18z" fill="#6a3b91" stroke="#e6c27a" stroke-width="4"/></g>
+<image href="/assets/sleeping-cat.svg" x="40" y="610" width="250" height="132" preserveAspectRatio="xMidYMid meet"/>
+<!-- glowing portal tiles -->
+<g font-family="system-ui, sans-serif" text-anchor="middle">
+ <g><rect x="300" y="690" width="185" height="105" rx="18" fill="#1b1742" stroke="#d4a85e" stroke-width="4"/><rect x="307" y="697" width="171" height="91" rx="13" fill="none" stroke="#a878df" stroke-width="2"/><text x="392" y="735" font-size="28" fill="#f4d38c">✧</text><text x="392" y="770" font-size="20" fill="#fff0cf">الدروس</text></g>
+ <g><rect x="500" y="690" width="185" height="105" rx="18" fill="#1b1742" stroke="#d4a85e" stroke-width="4"/><rect x="507" y="697" width="171" height="91" rx="13" fill="none" stroke="#a878df" stroke-width="2"/><text x="592" y="735" font-size="28" fill="#f4d38c">♜</text><text x="592" y="770" font-size="20" fill="#fff0cf">الامتحانات</text></g>
+ <g><rect x="700" y="690" width="185" height="105" rx="18" fill="#1b1742" stroke="#d4a85e" stroke-width="4"/><rect x="707" y="697" width="171" height="91" rx="13" fill="none" stroke="#a878df" stroke-width="2"/><text x="792" y="735" font-size="28" fill="#f4d38c">☾</text><text x="792" y="770" font-size="20" fill="#fff0cf">مهامي</text></g>
+ <g><rect x="900" y="690" width="185" height="105" rx="18" fill="#1b1742" stroke="#d4a85e" stroke-width="4"/><rect x="907" y="697" width="171" height="91" rx="13" fill="none" stroke="#a878df" stroke-width="2"/><text x="992" y="735" font-size="28" fill="#f4d38c">★</text><text x="992" y="770" font-size="20" fill="#fff0cf">إنجازاتي</text></g>
+</g>
+<!-- subtle gold frame -->
+<rect x="12" y="12" width="1176" height="806" rx="28" fill="none" stroke="#d4a85e" stroke-opacity=".48" stroke-width="4"/>
+</svg>
