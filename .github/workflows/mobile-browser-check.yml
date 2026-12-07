@@ -89,17 +89,17 @@ jobs:
                     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
                     await page.screenshot({ path: 'browser-report/' + target.name + '-home-clean.png', fullPage: true });
                     if (target.name === 'development-preview') {
-                    const heroAsset = await page.request.get(target.url + '/assets/midnight-library.svg');
+                    const heroAsset = await page.request.get(target.url + '/assets/library-reference.jpg');
                     results.push({ target: target.name, check: 'reference-image-asset', status: heroAsset.status(), bytes: (await heroAsset.body()).length, contentType: heroAsset.headers()['content-type'] });
                     }
-                    const examLink = page.locator('.afterglow-card[data-page="exam"]');
+                    const examLink = page.locator('.reference-gate[data-page="exam"]');
                     if (await examLink.count()) {
                       await examLink.click();
                       await page.waitForTimeout(900);
                       results.push({ target: target.name, interaction: 'home-to-exam', url: page.url(), title: await page.title() });
                     }
                     await page.goto(target.url + '/', { waitUntil: 'networkidle' });
-                    const lessonLink = page.locator('.afterglow-card[data-page="materials"]');
+                    const lessonLink = page.locator('.reference-gate[data-page="materials"]');
                     if (await lessonLink.count()) {
                       await lessonLink.click();
                       await page.waitForTimeout(700);
@@ -116,10 +116,10 @@ jobs:
                     }
                     await page.locator('#interiorHome').click().catch(() => {});
                     results.push({ target: target.name, interaction: 'return-home', homeVisible: await page.locator('#homePage').isVisible().catch(() => false) });
-                    const tutorCard = page.locator('.afterglow-card[data-page="tutor"]');
+                    const tutorCard = page.locator('.reference-gate[data-page="tutor"]');
                     if (await tutorCard.count()) { await tutorCard.click(); await page.waitForTimeout(350); results.push({ target: target.name, interaction: 'open-tutor', suiteVisible: await page.locator('#shoshoSuite').isVisible().catch(() => false) }); }
                     await page.locator('#interiorHome').click().catch(() => {});
-                    const plannerCard = page.locator('.afterglow-card[data-page="planner"]');
+                    const plannerCard = page.locator('.reference-gate[data-page="planner"]');
                     if (await plannerCard.count()) { await plannerCard.click(); await page.waitForTimeout(350); results.push({ target: target.name, interaction: 'open-planner', suiteVisible: await page.locator('#shoshoSuite').isVisible().catch(() => false) }); }
                   }
                   if (route === '/exam.html') {
@@ -164,8 +164,8 @@ jobs:
             if (!previewHome || !previewHome.h1 || !previewHome.h1.length) failures.push({ check: 'preview-home-content' });
             if (!previewHome || !previewHome.hero || previewHome.hero.height < 200) failures.push({ check: 'preview-library-hero-height' });
             const referenceAsset = results.find(r => r.target === 'development-preview' && r.check === 'reference-image-asset');
-            if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000 || !String(referenceAsset.contentType).includes('image/svg+xml')) failures.push({ check: 'midnight-library-asset' });
-            if (!previewHome || !String(previewHome.hero?.background).includes('midnight-library.svg') || (previewHome.imageFailures||[]).length) failures.push({ check: 'midnight-library-background-and-mascots' });
+            if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000 || !String(referenceAsset.contentType).includes('image/jpeg')) failures.push({ check: 'library-reference-photo' });
+            if (!previewHome || !String(previewHome.hero?.background).includes('library-reference.jpg') || (previewHome.imageFailures||[]).length) failures.push({ check: 'library-reference-background' });
             const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
             if (!previewExam || !previewExam.examVisible || !previewExam.question || !previewExam.inputCount) failures.push({ check: 'preview-exam-interaction' });
             const completedExam = results.find(r => r.target === 'development-preview' && r.interaction === 'complete-exam');
