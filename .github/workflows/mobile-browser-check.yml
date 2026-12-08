@@ -80,7 +80,7 @@ jobs:
                     visibleDialogs: [...document.querySelectorAll('[role=dialog]')].filter(x => x.getBoundingClientRect().width > 0).length,
                     imageFailures: [...document.images].filter(x => !x.complete || x.naturalWidth === 0).map(x => x.src),
                     hasAdminPassword: !!document.querySelector('#password'), hasAdminLogin: !!document.querySelector('#loginBtn'),
-                    hero: (() => { const el=document.querySelector('.kingdom-hero'); if(!el)return null; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height,background:getComputedStyle(el).backgroundImage,display:getComputedStyle(el).display} })()
+                    hero: (() => { const el=document.querySelector('.kingdom-hero'); if(!el)return null; const r=el.getBoundingClientRect(); const copy=document.querySelector('.reference-copy'); const cr=copy?.getBoundingClientRect(); const gates=[...document.querySelectorAll('.reference-gate')].filter(x=>x.getBoundingClientRect().width>0&&getComputedStyle(x).display!=='none').length; return {x:r.x,y:r.y,width:r.width,height:r.height,background:getComputedStyle(el).backgroundImage,display:getComputedStyle(el).display,copyDisplay:copy&&getComputedStyle(copy).display,copyWidth:cr?.width,visibleGates:gates} })()
                   }));
                   results.push({ target: target.name, route, status: response && response.status(), url: page.url(), ...details, bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 1800), errors: [...errors] });
                   if (route === '/') {
@@ -163,6 +163,7 @@ jobs:
             const previewHome = results.find(r => r.target === 'development-preview' && r.route === '/');
             if (!previewHome || !previewHome.h1 || !previewHome.h1.length) failures.push({ check: 'preview-home-content' });
             if (!previewHome || !previewHome.hero || previewHome.hero.height < 200) failures.push({ check: 'preview-library-hero-height' });
+            if (!previewHome || previewHome.hero?.copyDisplay === 'none' || !(previewHome.hero?.copyWidth > 0) || previewHome.hero?.visibleGates !== 4) failures.push({ check: 'visible-reference-title-and-four-gates' });
             const referenceAsset = results.find(r => r.target === 'development-preview' && r.check === 'reference-image-asset');
             if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000 || !String(referenceAsset.contentType).includes('image/jpeg')) failures.push({ check: 'library-reference-photo' });
             if (!previewHome || !String(previewHome.hero?.background).includes('library-reference.jpg') || (previewHome.imageFailures||[]).length) failures.push({ check: 'library-reference-background' });
