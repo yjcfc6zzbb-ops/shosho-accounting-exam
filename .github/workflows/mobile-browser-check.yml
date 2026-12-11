@@ -28,6 +28,9 @@ jobs:
         run: |
           node --input-type=module --check < library-scene.js
           node --check netlify/functions/library-asset.js
+          node --check api/ai-team.js
+          node --check netlify/functions/ai-team.js
+          node scripts/test-ai-team.js
       - name: Install Playwright
         run: |
           npm init -y
