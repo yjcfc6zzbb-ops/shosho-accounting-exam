@@ -39,22 +39,34 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     // Deep walnut wall panels and gilded mouldings
     for(let x=-5.7;x<=5.71;x+=1.9){box(x,3.1,-3.82,.075,5.8,.12,trim);box(x+.88,.35,-3.82,1.62,.08,.12,woodLight);}
     for(let y=1.2;y<5.8;y+=1.42)box(0,y,-3.78,11.5,.055,.1,trim);
-    // Grand rear bookcases
+    // Grand rear bookcases. Books are instanced to keep the iPhone draw-call budget low.
+    const shelfBookGeo=new THREE.BoxGeometry(1,1,1);
+    const shelfBandGeo=new THREE.BoxGeometry(1,1,1);
+    const shelfBookMeshes=leather.map(mat=>{const mesh=new THREE.InstancedMesh(shelfBookGeo,mat,160);mesh.castShadow=true;scene.add(mesh);return mesh;});
+    const shelfBandMeshes=leather.map(()=>{const mesh=new THREE.InstancedMesh(shelfBandGeo,gold,320);scene.add(mesh);return mesh;});
+    const bookCounts=new Array(leather.length).fill(0),bandCounts=new Array(leather.length).fill(0);
+    const dummy=new THREE.Object3D();
     for(let x=-5.25;x<=5.26;x+=2.1){
       box(x,3.25,-3.48,.13,5.8,.42,woodLight);
       box(x,6.1,-3.48,2.12,.16,.62,trim);
       for(let y=1.12;y<=5.35;y+=1.08){
-        box(x, y, -3.42,2.05,.13,.62,woodLight);
+        box(x,y,-3.42,2.05,.13,.62,woodLight);
         box(x,y+.095,-3.1,2.0,.028,.12,trim);
-        for(let j=0;j<8;j++){
-          const w=.13+((j*7+Math.round(x*10))%4)*.018, h=.64+((j*3+Math.round(y*10))%5)*.065;
-          const b=box(x-.91+j*.255,y+.13+h/2,-3.48,w,h,.35,leather[(j+Math.round(y*2)+Math.round(x))%leather.length]);
-          b.rotation.z=((j%3)-1)*.025;b.castShadow=true;
-          box(b.position.x,b.position.y,-3.285,w*.72,.025,.015,trim);
-          box(b.position.x,b.position.y-h*.36,-3.285,w*.8,.018,.015,gold);
+        for(let j=0;j<5;j++){
+          const idx=(j+Math.round(y*2)+Math.round(x))%leather.length;
+          const w=.16+((j*7+Math.round(x*10))%4)*.018, h=.68+((j*3+Math.round(y*10))%5)*.055;
+          const px=x-.78+j*.38, py=y+.13+h/2, pz=-3.48;
+          dummy.position.set(px,py,pz);dummy.rotation.set(0,0,((j%3)-1)*.018);dummy.scale.set(w,h,.35);dummy.updateMatrix();
+          shelfBookMeshes[idx].setMatrixAt(bookCounts[idx]++,dummy.matrix);
+          for(const off of [-.34,.33]){
+            dummy.position.set(px,py+off*h,pz+.184);dummy.rotation.set(0,0,0);dummy.scale.set(w*.88,.018,.012);dummy.updateMatrix();
+            shelfBandMeshes[idx].setMatrixAt(bandCounts[idx]++,dummy.matrix);
+          }
         }
       }
     }
+    shelfBookMeshes.forEach((m,i)=>{m.count=bookCounts[i];m.instanceMatrix.needsUpdate=true;});
+    shelfBandMeshes.forEach((m,i)=>{m.count=bandCounts[i];m.instanceMatrix.needsUpdate=true;});
     // Arched moon window, deep blue glass and mullions
     const wx=-2.7, wz=-3.18;
     const glass=new THREE.Mesh(new THREE.PlaneGeometry(2.05,3.25),new THREE.MeshBasicMaterial({color:"#18243b"}));glass.position.set(wx,3.85,wz);scene.add(glass);
@@ -107,10 +119,10 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     const aura=sphere(.68,new THREE.MeshBasicMaterial({color:"#a64dff",transparent:true,opacity:.16,side:THREE.BackSide}));aura.position.copy(orb.position);scene.add(aura);movers.push({type:"aura",object:aura});
     orbLight=point(3.35,1.85,.45,"#a34bff",11,6);
     // Floating dust
-    const count=small?360:700, positions=new Float32Array(count*3), speeds=new Float32Array(count);
+    const count=small?240:520, positions=new Float32Array(count*3), speeds=new Float32Array(count);
     for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*11;positions[i*3+1]=Math.random()*5.7+.25;positions[i*3+2]=(Math.random()-.5)*7-1; speeds[i]=.15+Math.random()*.5;}
     const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(positions,3));
-    const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:"#f6d39a",size:small?.025:.032,transparent:true,opacity:.68,depthWrite:false}));scene.add(dust);movers.push({type:"dust",object:dust,positions,speeds});
+    const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:"#f6d39a",size:small ? 0.025 : 0.032,transparent:true,opacity:.68,depthWrite:false}));scene.add(dust);movers.push({type:"dust",object:dust,positions,speeds});
   }
   function makeFallbackCat(){
     const g=new THREE.Group();g.name="Sleeping black cat fallback";
@@ -133,7 +145,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.color?.multiplyScalar(.38);o.material.roughness=Math.max(.55,o.material.roughness||.8);}}});
       catRoot.add(model);catRoot.userData.loadedExternal=true;
       window.__shoshoLibraryScene.catAsset="loaded";
-    }catch(error){catRoot.add(makeFallbackCat());window.__shoshoLibraryScene.catAsset="fallback";window.__shoshoLibraryScene.catError=String(error?.message||error);}
+    }catch(error){catRoot.add(makeFallbackCat());window.__shoshoLibraryScene.catAsset="fallback";window.__shoshoLibraryScene.catError=String(error?.message||error);\n      if(reduced)renderer.render(scene,camera);}
   }
   function init(){
     try{
