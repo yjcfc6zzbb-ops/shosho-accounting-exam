@@ -170,9 +170,11 @@ jobs:
             if (!previewHome || !previewHome.h1 || !previewHome.h1.length) failures.push({ check: 'preview-home-content' });
             if (!previewHome || !previewHome.hero || previewHome.hero.height < 200) failures.push({ check: 'preview-library-hero-height' });
             if (!previewHome || previewHome.hero?.copyDisplay === 'none' || !(previewHome.hero?.copyWidth > 0) || previewHome.hero?.visibleGates !== 4) failures.push({ check: 'visible-reference-title-and-four-gates' });
-            const referenceAsset = results.find(r => r.target === 'development-preview' && r.check === 'reference-image-asset');
-            if (!referenceAsset || referenceAsset.status !== 200 || referenceAsset.bytes < 1000 || !String(referenceAsset.contentType).includes('image/jpeg')) failures.push({ check: 'library-reference-photo' });
-            if (!previewHome || !String(previewHome.hero?.background).includes('library-reference.jpg') || (previewHome.imageFailures||[]).length) failures.push({ check: 'library-reference-background' });
+            const animatedScene = results.find(r => r.target === 'development-preview' && r.check === 'animated-library-scene');
+            if (!animatedScene || !animatedScene.loaded || !String(animatedScene.animation).includes('library-camera') || animatedScene.particles < 4) failures.push({ check: 'animated-library-scene' });
+            const sceneAsset = results.find(r => r.target === 'development-preview' && r.check === 'animated-library-svg-asset');
+            if (!sceneAsset || sceneAsset.status !== 200 || sceneAsset.bytes < 5000 || !String(sceneAsset.contentType).includes('image/svg+xml')) failures.push({ check: 'animated-library-svg-asset' });
+            if (!previewHome || !previewHome.animatedLibrary?.loaded || !String(previewHome.animatedLibrary?.animationName).includes('library-camera')) failures.push({ check: 'library-scene-animation-style' });
             const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
             if (!previewExam || !previewExam.examVisible || !previewExam.question || !previewExam.inputCount) failures.push({ check: 'preview-exam-interaction' });
             const completedExam = results.find(r => r.target === 'development-preview' && r.interaction === 'complete-exam');
