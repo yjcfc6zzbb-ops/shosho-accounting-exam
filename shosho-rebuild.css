@@ -71,3 +71,73 @@ body.academy-interior #interiorHome{display:inline-flex!important;align-items:ce
  #dashboardCurriculum,#dashboardTools{margin:8px 0 24px!important;padding:7px!important}
 }
 @media(max-width:390px){.kingdom-nav .nav{font-size:9px!important}#academy .kingdom-hero>.reference-copy{top:18%!important;width:45%!important}.reference-copy h1{font-size:21px!important}.reference-copy p{font-size:8px!important}}
+
+
+/* CINEMATIC OPENING — animate the library itself, not a static poster */
+#academy .cinematic-library{
+  --scene-duration:34s;
+  animation:library-arrive 1.8s cubic-bezier(.2,.7,.2,1) both;
+  transform-origin:50% 52%;
+}
+#academy .cinematic-library:after{
+  content:"";
+  position:absolute;inset:-3%;
+  z-index:1;pointer-events:none;
+  background:url('/assets/library-reference.jpg') center 53%/cover no-repeat;
+  transform:scale(1.015);
+  animation:library-camera var(--scene-duration) ease-in-out infinite alternate;
+  will-change:transform,filter;
+}
+#academy .cinematic-library:before{
+  z-index:2!important;
+  animation:candlelight 5.5s ease-in-out infinite alternate;
+}
+#academy .cinematic-library>.reference-copy,
+#academy .cinematic-library>.reference-gates{z-index:5!important}
+#academy .cinematic-library>.library-atmosphere{
+  position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+}
+#academy .library-atmosphere .dust{
+  position:absolute;display:block;width:4px;height:4px;border-radius:50%;
+  background:#ffe7b1;box-shadow:0 0 8px 2px #ffc66a88;
+  opacity:0;animation:dust-rise 13s linear infinite;
+}
+#academy .dust-a{left:17%;top:78%;animation-delay:-2s}
+#academy .dust-b{left:34%;top:65%;width:3px!important;height:3px!important;animation-delay:-7s}
+#academy .dust-c{left:70%;top:88%;animation-delay:-10s}
+#academy .dust-d{left:84%;top:54%;width:2px!important;height:2px!important;animation-delay:-4s}
+#academy .candle-glow{
+  position:absolute;inset:0;opacity:.3;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 7% 15% at 8% 62%,#ffb44a66,transparent 75%),
+    radial-gradient(ellipse 8% 17% at 69% 8%,#ffb44a55,transparent 75%),
+    radial-gradient(ellipse 5% 12% at 92% 55%,#ffb44a55,transparent 75%);
+  animation:flame-flicker 2.8s steps(5,end) infinite alternate;
+}
+#academy .orb-aura{
+  position:absolute;left:82%;top:68%;width:16%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#c58cff44 0%,#a94cff20 34%,transparent 70%);
+  filter:blur(5px);mix-blend-mode:screen;
+  animation:orb-breathe 3.8s ease-in-out infinite;
+}
+#academy .moon-beam{
+  position:absolute;left:13%;top:2%;width:27%;height:65%;
+  background:linear-gradient(125deg,#b8c9ff20,transparent 65%);
+  filter:blur(15px);opacity:.55;transform:skewX(-12deg);
+  animation:moon-drift 12s ease-in-out infinite alternate;
+}
+@keyframes library-arrive{from{opacity:.3;filter:brightness(.55);transform:scale(1.035)}to{opacity:1;filter:brightness(1);transform:scale(1)}}
+@keyframes library-camera{0%{transform:scale(1.015) translate3d(0,0,0);filter:brightness(.96)}50%{transform:scale(1.075) translate3d(-.5%,.3%,0);filter:brightness(1.04)}100%{transform:scale(1.035) translate3d(.6%,-.35%,0);filter:brightness(.98)}}
+@keyframes candlelight{0%{opacity:.75;filter:brightness(.96)}35%{opacity:.92;filter:brightness(1.06)}68%{opacity:.78;filter:brightness(.98)}100%{opacity:1;filter:brightness(1.08)}}
+@keyframes flame-flicker{0%{opacity:.18;transform:scale(.98)}25%{opacity:.38;transform:scale(1.02)}60%{opacity:.24;transform:scale(.99)}100%{opacity:.42;transform:scale(1.03)}}
+@keyframes orb-breathe{0%,100%{transform:scale(.82);opacity:.42}50%{transform:scale(1.18);opacity:.95}}
+@keyframes moon-drift{0%{opacity:.25;transform:translateX(-3%) skewX(-12deg)}100%{opacity:.65;transform:translateX(4%) skewX(-8deg)}}
+@keyframes dust-rise{0%{transform:translate3d(0,25px,0) scale(.4);opacity:0}15%{opacity:.75}75%{opacity:.45}100%{transform:translate3d(18px,-180px,0) scale(1.25);opacity:0}}
+@media(max-width:760px){
+ #academy .cinematic-library:after{background-position:center 53%;animation-duration:27s}
+ #academy .orb-aura{left:80%;top:70%;width:19%}
+ #academy .dust{width:3px;height:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #academy .cinematic-library,#academy .cinematic-library:after,#academy .cinematic-library:before,
+ #academy .library-atmosphere *{animation:none!important;transition:none!important}
+}
