@@ -19,3 +19,37 @@ html,body{background:#100905!important;color:var(--rl-ink)!important}body{backgr
 /* Override legacy hero-child hiding rules from the earlier SVG theme */
 #academy .kingdom-hero>.reference-copy{display:block!important}
 #academy .kingdom-hero>.reference-gates{display:grid!important}
+
+
+/* Specificity repair: the legacy #academy .kingdom-hero rule was overriding
+   this file and forcing the low-quality SVG artwork over the reference photo. */
+#academy .kingdom-hero{
+  background-image:url('/assets/library-reference.jpg')!important;
+  background-position:center 53%!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  aspect-ratio:3/2!important;
+  height:auto!important;
+  min-height:0!important;
+}
+#academy .kingdom-hero:before{
+  display:block!important;
+  background:
+    linear-gradient(90deg,#09050388 0%,#09050355 28%,transparent 64%),
+    linear-gradient(0deg,#09050399 0%,transparent 35%)!important;
+}
+#academy .kingdom-hero>.reference-copy{display:block!important}
+#academy .kingdom-hero>.reference-gates{display:grid!important}
+#academy .kingdom-hero>.hero-mascot{display:none!important}
+@media(max-width:760px){
+  #academy .kingdom-hero{
+    width:calc(100% - 10px)!important;
+    margin:0 5px!important;
+    aspect-ratio:3/2!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    background-position:center 53%!important;
+    background-size:cover!important;
+  }
+}
