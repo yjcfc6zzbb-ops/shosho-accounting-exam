@@ -41,7 +41,7 @@ jobs:
           for attempt in $(seq 1 36); do
             HOME_HTML="$(curl -fsSL "$URL/" || true)"
             EXAM_HTML="$(curl -fsSL "$URL/exam.html" || true)"
-            if echo "$HOME_HTML" | grep -q "مكتبة شوشو السحرية" && echo "$EXAM_HTML" | grep -q 'id="examHome"' && ! echo "$EXAM_HTML" | grep -q 'id="dashboardApp"'; then
+            if echo "$HOME_HTML" | grep -q "مكتبة شوشو السحرية" && echo "$HOME_HTML" | grep -q "library-scene.js?v=20261211b" && echo "$HOME_HTML" | grep -q "library-scene.css?v=20261211b" && echo "$EXAM_HTML" | grep -q 'id="examHome"' && ! echo "$EXAM_HTML" | grep -q 'id="dashboardApp"'; then
               ready=1
               break
             fi
