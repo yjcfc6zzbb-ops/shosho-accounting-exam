@@ -145,7 +145,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.color?.multiplyScalar(.38);o.material.roughness=Math.max(.55,o.material.roughness||.8);}}});
       catRoot.add(model);catRoot.userData.loadedExternal=true;
       window.__shoshoLibraryScene.catAsset="loaded";
-    }catch(error){catRoot.add(makeFallbackCat());window.__shoshoLibraryScene.catAsset="fallback";window.__shoshoLibraryScene.catError=String(error?.message||error);\n      if(reduced)renderer.render(scene,camera);}
+      if(reduced)renderer.render(scene,camera);
+    }catch(error){catRoot.add(makeFallbackCat());window.__shoshoLibraryScene.catAsset="fallback";window.__shoshoLibraryScene.catError=String(error?.message||error);
+      if(reduced)renderer.render(scene,camera);}
   }
   function init(){
     try{
@@ -155,8 +157,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
       renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
       scene=new THREE.Scene();scene.background=new THREE.Color("#100805");scene.fog=new THREE.FogExp2("#100805",.026);
-      camera=new THREE.PerspectiveCamera(small?43:39,host.clientWidth/host.clientHeight,.1,80);
-      camera.position.set(.1,2.85,9.6);camera.lookAt(0,2.05,-1.15);
+      camera=new THREE.PerspectiveCamera(small?72:39,host.clientWidth/host.clientHeight,.1,80);
+      camera.position.set(.1,small?2.8:2.85,small?7.8:9.6);camera.lookAt(0,2.05,-1.15);
       scene.add(new THREE.HemisphereLight("#b6b6d0","#28130a",1.15));
       const warm=new THREE.DirectionalLight("#ffcf91",2.1);warm.position.set(-3,7,5);warm.castShadow=true;warm.shadow.mapSize.set(small?512:1024,small?512:1024);scene.add(warm);
       const back=new THREE.PointLight("#b7c9ff",3.2,16);back.position.set(-3,4.8,-2.8);scene.add(back);
