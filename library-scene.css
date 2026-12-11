@@ -1,0 +1,25 @@
+#academy .cinematic-library{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#100805!important;min-height:600px!important;height:min(82vh,900px)!important;aspect-ratio:auto!important;border:1px solid #8c5b31!important;border-radius:18px!important;box-shadow:0 22px 70px #000d!important}
+#academy #librarySceneCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:0!important}
+#academy .cinematic-library:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,#08050312 0%,#08050300 45%,#08050366 100%)!important}
+#academy .cinematic-library:after{display:none!important;content:none!important}
+#academy .cinematic-library>.library-atmosphere{z-index:2!important;pointer-events:none!important}
+#academy .cinematic-library>.reference-copy{z-index:5!important;position:absolute!important;top:8%!important;right:5%!important;left:5%!important;text-align:center!important;pointer-events:none!important}
+#academy .cinematic-library>.reference-copy h1{font-family:'Amiri',Georgia,serif!important;font-size:clamp(2rem,5vw,4rem)!important;color:#f2d5a0!important;text-shadow:0 4px 22px #000,0 0 25px #b8793a55!important}
+#academy .cinematic-library>.reference-copy p{font-size:clamp(.9rem,1.5vw,1.2rem)!important;color:#f2e1c6!important;text-shadow:0 2px 12px #000!important}
+#academy .cinematic-library .reference-start{pointer-events:auto!important;border:1px solid #e5c28a!important;border-radius:999px!important;background:linear-gradient(180deg,#e5c38c,#a97542)!important;color:#261307!important;padding:12px 28px!important;font-weight:800!important;box-shadow:0 8px 28px #0009,0 0 22px #e7b76b44!important}
+#academy .cinematic-library>.hero-mascot{display:none!important}
+#academy .cinematic-library .reference-hotspots{z-index:6!important}
+#academy .cinematic-library .reference-gates{z-index:6!important}
+#academy .cinematic-library .reference-gate{background:linear-gradient(180deg,#25150fe8,#120905eF)!important;border:1px solid #b1844e!important;color:#f2d5a0!important;backdrop-filter:blur(9px)!important;box-shadow:0 9px 28px #0009!important}
+#academy .cinematic-library .library-art{display:none!important}
+#academy .home-afterglow{margin-top:24px!important}
+@media(max-width:760px){
+ #academy{padding-left:8px!important;padding-right:8px!important}
+ #academy .cinematic-library{width:100%!important;min-height:620px!important;height:76vh!important;max-height:780px!important;margin:0!important;border-radius:16px!important}
+ #academy .cinematic-library>.reference-copy{top:5%!important;right:4%!important;left:4%!important}
+ #academy .cinematic-library>.reference-copy h1{font-size:2rem!important}
+ #academy .cinematic-library>.reference-copy p{max-width:300px!important;margin:8px auto 14px!important}
+ #academy .cinematic-library .reference-gates{bottom:3%!important;left:3%!important;right:3%!important;gap:6px!important}
+ #academy .cinematic-library .reference-gate{min-height:70px!important;padding:8px 4px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#academy .cinematic-library{animation:none!important}}
