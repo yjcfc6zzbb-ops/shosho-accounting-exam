@@ -1,0 +1,77 @@
+name: Cloudflare Pages preview verification
+
+on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-preview-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check Cloudflare Function and build syntax
+        run: |
+          node --input-type=module --check < functions/_shared/http.js
+          node --input-type=module --check < functions/api/tutor.js
+          node --input-type=module --check < functions/api/notify.js
+          node --input-type=module --check < functions/api/admin.js
+          node --input-type=module --check < functions/api/ai-team.js
+          node --input-type=module --check < functions/api/library-asset.js
+          node --check scripts/cloudflare-build.js
+      - name: Verify static build excludes server source
+        run: |
+          node scripts/cloudflare-build.js
+          test -f dist/index.html
+          test -f dist/_routes.json
+          node -e "const r=require('./dist/_routes.json'); if(JSON.stringify(r.include)!=='[\"/api/*\"]') process.exit(1)"
+          test ! -e dist/api
+          test ! -e dist/netlify
+          test ! -e dist/functions
+          test ! -e dist/content
+      - name: Verify Cloudflare branch preview APIs
+        run: |
+          set -e
+          URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
+          ready=0
+          for attempt in $(seq 1 36); do
+            if curl -fsSL "$URL/" | grep -q "SHOSHO ACADEMY"; then ready=1; break; fi
+            sleep 5
+          done
+          if [ "$ready" -ne 1 ]; then echo "Cloudflare preview did not become ready."; exit 1; fi
+          node <<'EOF'
+          const base = 'https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev';
+          async function probe(path, body, expected) {
+            const response = await fetch(base + path, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify(body)
+            });
+            const text = await response.text();
+            if (!expected.includes(response.status)) throw new Error(path + ' returned ' + response.status + ': ' + text.slice(0, 250));
+            console.log(path + ' -> ' + response.status);
+          }
+          (async () => {
+            await probe('/api/tutor', { question: '' }, [400]);
+            await probe('/api/notify', { event: 'invalid_probe' }, [400]);
+            await probe('/api/admin', { password: 'invalid-probe', action: 'list' }, [401, 503]);
+            await probe('/api/ai-team', { task: 'probe' }, [401]);
+            const asset = await fetch(base + '/api/library-asset?asset=unknown');
+            if (asset.status !== 404) throw new Error('Unknown 3D asset returned ' + asset.status);
+            console.log('/api/library-asset unknown -> 404');
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
