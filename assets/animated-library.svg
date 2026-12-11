@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+<title id="title">Shosho's enchanted midnight library</title><desc id="desc">A warm candlelit fantasy library with tall bookshelves, a moonlit window, a sleeping black cat on antique books and a glowing violet crystal orb.</desc>
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#170b08"/><stop offset=".55" stop-color="#2b150b"/><stop offset="1" stop-color="#090504"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#87512a"/><stop offset=".2" stop-color="#3b2112"/><stop offset=".8" stop-color="#160c07"/><stop offset="1" stop-color="#090504"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f5c77a"/><stop offset=".45" stop-color="#9c5a24"/><stop offset="1" stop-color="#35190c"/></linearGradient>
+ <linearGradient id="book" x2="0" y2="1"><stop stop-color="#704022"/><stop offset=".18" stop-color="#29130d"/><stop offset=".8" stop-color="#120907"/><stop offset="1" stop-color="#080504"/></linearGradient>
+ <linearGradient id="pages" x2="0" y2="1"><stop stop-color="#e6c99a"/><stop offset=".45" stop-color="#8f6842"/><stop offset="1" stop-color="#3b2417"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#fff7df"/><stop offset=".55" stop-color="#d9d5d2"/><stop offset="1" stop-color="#8b8da2"/></radialGradient>
+ <radialGradient id="orb"><stop stop-color="#fff3ff"/><stop offset=".18" stop-color="#e8b6ff"/><stop offset=".45" stop-color="#a94bff"/><stop offset=".72" stop-color="#5520a5"/><stop offset="1" stop-color="#190c35"/></radialGradient>
+ <radialGradient id="warmGlow"><stop stop-color="#ffb84c" stop-opacity=".6"/><stop offset="1" stop-color="#ff8b22" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter><filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+ <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M0 12h90M0 45h90M0 78h90" stroke="#d18a46" opacity=".08"/><path d="M14 0v90M62 0v90" stroke="#000" opacity=".16"/></pattern>
+ <g id="smallBook"><rect width="46" height="118" rx="4" fill="url(#book)" stroke="#a76a36" stroke-width="3"/><path d="M7 10v96M39 10v96" stroke="#d49b56" stroke-width="2" opacity=".7"/><path d="M12 17h22M12 101h22" stroke="#d7ad70" stroke-width="2"/><path d="M13 32h20M13 38h20M13 44h20" stroke="#9a6338" opacity=".8"/></g>
+ <g id="candle"><ellipse cx="0" cy="0" rx="30" ry="8" fill="#c28a48"/><path d="M-20 0v-78q20-10 40 0v78" fill="#d6b47c"/><path d="M0-78v-13" stroke="#21120b" stroke-width="5"/><ellipse cy="-97" rx="9" ry="17" fill="#ffb13d" class="flame"/><ellipse cy="-98" rx="24" ry="34" fill="#ff9d32" opacity=".24" filter="url(#soft)" class="flameGlow"/></g>
+</defs>
+<style>
+ .flame{transform-box:fill-box;transform-origin:center bottom;animation:flame 1.1s ease-in-out infinite alternate}
+ .flameGlow{animation:glow 1.7s ease-in-out infinite alternate}
+ .orb{transform-box:fill-box;transform-origin:center;animation:orbPulse 3.5s ease-in-out infinite}
+ .orbAura{animation:orbAura 3.5s ease-in-out infinite}
+ .catBody{transform-box:fill-box;transform-origin:center;animation:catBreath 4.4s ease-in-out infinite}
+ .catTail{transform-box:fill-box;transform-origin:12% 50%;animation:tail 7s ease-in-out infinite}
+ .ear{transform-box:fill-box;transform-origin:bottom center;animation:ear 8s ease-in-out infinite}
+ .dust{animation:float 11s linear infinite;opacity:0}
+ .d2{animation-delay:-3s}.d3{animation-delay:-7s}.d4{animation-delay:-5s}.d5{animation-delay:-9s}
+ @keyframes flame{0%{transform:scale(.9,1.08) rotate(-3deg)}100%{transform:scale(1.08,.9) rotate(4deg)}}
+ @keyframes glow{0%{opacity:.2}100%{opacity:.55}}
+ @keyframes orbPulse{0%,100%{transform:scale(.96)}50%{transform:scale(1.06)}}
+ @keyframes orbAura{0%,100%{opacity:.35}50%{opacity:.85}}
+ @keyframes catBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+ @keyframes tail{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-9deg)}92%{transform:rotate(3deg)}}
+ @keyframes ear{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(7deg)}}
+ @keyframes float{0%{transform:translate(0,35px) scale(.5);opacity:0}20%{opacity:.75}80%{opacity:.4}100%{transform:translate(24px,-160px) scale(1.2);opacity:0}}
+</style>
+<!-- Deep shadowed room -->
+<rect width="1536" height="1024" fill="url(#wall)"/><rect width="1536" height="1024" fill="url(#grain)" opacity=".45"/>
+<!-- Left shelves -->
+<g>
+ <rect x="0" y="0" width="420" height="760" fill="#100806"/><rect x="0" y="0" width="420" height="760" fill="url(#wood)" opacity=".65"/>
+ <g fill="#27150d" stroke="#a56a35" stroke-width="7"><path d="M0 205H425v24H0zM0 430H425v25H0zM0 650H425v27H0z"/></g>
+ <g><use href="#smallBook" x="12" y="62"/><use href="#smallBook" x="62" y="78" transform="rotate(-3 85 130)"/><use href="#smallBook" x="113" y="48"/><use href="#smallBook" x="164" y="86"/><use href="#smallBook" x="215" y="55"/><use href="#smallBook" x="266" y="72"/><use href="#smallBook" x="317" y="48"/><use href="#smallBook" x="368" y="88"/>
+ <use href="#smallBook" x="8" y="278"/><use href="#smallBook" x="58" y="260"/><use href="#smallBook" x="108" y="286"/><use href="#smallBook" x="158" y="252"/><use href="#smallBook" x="208" y="278"/><use href="#smallBook" x="258" y="262"/><use href="#smallBook" x="308" y="280"/><use href="#smallBook" x="358" y="252"/>
+ <use href="#smallBook" x="12" y="492"/><use href="#smallBook" x="62" y="470"/><use href="#smallBook" x="112" y="500"/><use href="#smallBook" x="162" y="474"/><use href="#smallBook" x="212" y="490"/><use href="#smallBook" x="262" y="468"/><use href="#smallBook" x="312" y="500"/><use href="#smallBook" x="362" y="472"/></g>
+</g>
+<!-- Rear shelves -->
+<g>
+ <rect x="420" y="0" width="1116" height="700" fill="#140a07"/>
+ <g fill="#24130b" stroke="#87512b" stroke-width="9"><path d="M410 185H1536v25H410zM410 390H1536v27H410zM410 600H1536v30H410z"/></g>
+ <g><use href="#smallBook" x="445" y="42"/><use href="#smallBook" x="494" y="58"/><use href="#smallBook" x="544" y="30"/><use href="#smallBook" x="594" y="56"/><use href="#smallBook" x="644" y="35"/><use href="#smallBook" x="694" y="51"/><use href="#smallBook" x="744" y="38"/><use href="#smallBook" x="794" y="57"/><use href="#smallBook" x="844" y="32"/><use href="#smallBook" x="894" y="50"/><use href="#smallBook" x="944" y="40"/><use href="#smallBook" x="994" y="56"/><use href="#smallBook" x="1044" y="35"/><use href="#smallBook" x="1094" y="50"/><use href="#smallBook" x="1144" y="38"/><use href="#smallBook" x="1194" y="56"/><use href="#smallBook" x="1244" y="34"/><use href="#smallBook" x="1294" y="49"/><use href="#smallBook" x="1344" y="32"/><use href="#smallBook" x="1394" y="56"/><use href="#smallBook" x="1444" y="35"/><use href="#smallBook" x="1494" y="51"/></g>
+ <g><use href="#smallBook" x="438" y="244"/><use href="#smallBook" x="488" y="260"/><use href="#smallBook" x="538" y="238"/><use href="#smallBook" x="588" y="258"/><use href="#smallBook" x="638" y="236"/><use href="#smallBook" x="688" y="256"/><use href="#smallBook" x="738" y="238"/><use href="#smallBook" x="788" y="257"/><use href="#smallBook" x="838" y="238"/><use href="#smallBook" x="888" y="256"/><use href="#smallBook" x="938" y="238"/><use href="#smallBook" x="988" y="258"/><use href="#smallBook" x="1038" y="238"/><use href="#smallBook" x="1088" y="258"/><use href="#smallBook" x="1138" y="236"/><use href="#smallBook" x="1188" y="256"/><use href="#smallBook" x="1238" y="238"/><use href="#smallBook" x="1288" y="258"/><use href="#smallBook" x="1338" y="238"/><use href="#smallBook" x="1388" y="258"/><use href="#smallBook" x="1438" y="236"/><use href="#smallBook" x="1488" y="256"/></g>
+ <g><use href="#smallBook" x="438" y="448"/><use href="#smallBook" x="488" y="470"/><use href="#smallBook" x="538" y="446"/><use href="#smallBook" x="588" y="465"/><use href="#smallBook" x="638" y="448"/><use href="#smallBook" x="688" y="470"/><use href="#smallBook" x="738" y="446"/><use href="#smallBook" x="788" y="466"/><use href="#smallBook" x="838" y="448"/><use href="#smallBook" x="888" y="470"/><use href="#smallBook" x="938" y="448"/><use href="#smallBook" x="988" y="468"/><use href="#smallBook" x="1038" y="446"/><use href="#smallBook" x="1088" y="468"/><use href="#smallBook" x="1138" y="448"/><use href="#smallBook" x="1188" y="466"/><use href="#smallBook" x="1238" y="448"/><use href="#smallBook" x="1288" y="468"/><use href="#smallBook" x="1338" y="446"/><use href="#smallBook" x="1388" y="468"/><use href="#smallBook" x="1438" y="448"/><use href="#smallBook" x="1488" y="466"/></g>
+</g>
+<!-- Moonlit gothic window -->
+<g transform="translate(220 45)">
+ <rect x="0" y="0" width="240" height="410" rx="110" fill="#080b14" stroke="#69452b" stroke-width="22"/>
+ <rect x="17" y="18" width="206" height="375" rx="98" fill="#101a2a"/>
+ <circle cx="115" cy="110" r="48" fill="url(#moon)"/>
+ <path d="M115 20v360M20 205h190M35 70l160 265M195 70L35 335" stroke="#4d382a" stroke-width="12" opacity=".85"/>
+ <path d="M18 18h204v375H18z" fill="none" stroke="#c28c52" stroke-width="4"/>
+ <path d="M0 0h240v28H0z" fill="url(#gold)"/>
+</g>
+<!-- Warm pools of light -->
+<ellipse cx="1120" cy="230" rx="360" ry="340" fill="url(#warmGlow)" opacity=".38"/>
+<ellipse cx="180" cy="730" rx="250" ry="260" fill="url(#warmGlow)" opacity=".34"/>
+<!-- Work table -->
+<path d="M0 770L1536 710v314H0z" fill="url(#wood)"/><path d="M0 785L1536 725" stroke="#b77a3e" stroke-width="15"/><path d="M0 804L1536 748" stroke="#130906" stroke-width="14"/>
+<!-- Brass candle holders -->
+<g transform="translate(72 690)"><path d="M-32 60h64l-10 18h-44zM-20 58v-90h40v90" fill="url(#gold)" stroke="#d39b58" stroke-width="4"/><use href="#candle" transform="translate(0 -25) scale(.8)"/></g>
+<g transform="translate(1285 690)"><path d="M-38 68h76l-12 22h-52zM-25 65v-110h50v110" fill="url(#gold)" stroke="#d39b58" stroke-width="4"/><use href="#candle" transform="translate(0 -42) scale(1.05)"/></g>
+<!-- Antique book stack -->
+<g transform="translate(455 610)">
+ <g><path d="M0 220q260-32 600 0v92q-330 38-600 0z" fill="#160a07" stroke="#a36b37" stroke-width="8"/><path d="M10 226q260-25 580 0v74q-330 30-580 0z" fill="url(#pages)"/><path d="M0 220q260-32 600 0" fill="none" stroke="#e2b875" stroke-width="9"/></g>
+ <g transform="translate(50 -5)"><path d="M0 220q210-34 510 0v92q-270 34-510 0z" fill="url(#book)" stroke="#a36b37" stroke-width="8"/><path d="M12 231q230-23 486 0v70q-250 30-486 0z" fill="url(#pages)"/><path d="M0 220q210-34 510 0" fill="none" stroke="#e3bb7b" stroke-width="8"/><path d="M45 247h420M45 282h420" stroke="#b17a3d" stroke-width="3" opacity=".8"/></g>
+ <g transform="translate(105 -224)"><path d="M0 220q180-28 410 0v90q-220 30-410 0z" fill="url(#book)" stroke="#bd8549" stroke-width="9"/><path d="M13 231q185-21 384 0v67q-210 26-384 0z" fill="url(#pages)"/><path d="M0 220q180-28 410 0" stroke="#e8c58d" stroke-width="8" fill="none"/><path d="M42 246h326M42 278h326" stroke="#b17a3d" stroke-width="3"/></g>
+</g>
+<!-- Sleeping black cat, gently breathing -->
+<g transform="translate(670 410)">
+ <ellipse cx="225" cy="230" rx="230" ry="25" fill="#000" opacity=".45"/>
+ <g class="catBody">
+  <path d="M30 205C-8 145 50 66 150 72c112 6 230 40 265 120 30 70-24 112-102 103-55-6-83-35-69-70 12-29 47-31 64-8-26-8-44 18-26 37 22 24 73 9 80-24 12-55-62-103-151-96-92 7-136 67-105 126 10 20 33 33 67 37-55 22-117-8-143-92z" fill="#090708" stroke="#050405" stroke-width="8"/>
+  <path d="M65 164Q98 54 194 68q74 4 115 53" fill="none" stroke="#34241e" stroke-width="11" opacity=".5"/>
+  <path d="M82 160Q108 112 148 120M184 122q43-12 75 18" fill="none" stroke="#5b4031" stroke-width="5" opacity=".35"/>
+  <path d="M115 223q25 14 48 0M187 223q25 14 48 0" fill="none" stroke="#b48a69" stroke-width="5" stroke-linecap="round" opacity=".62"/>
+  <path d="M166 238q10 8 20 0" fill="none" stroke="#c39b79" stroke-width="4" opacity=".65"/>
+  <path d="M142 244q-28 15-55 10M208 244q30 15 57 10" stroke="#9b806a" stroke-width="2" opacity=".35"/>
+  <path d="M74 105L53 12q-4-18 14-7l68 65M243 72l60-66q16-15 18 9l-4 90" fill="#080708" stroke="#050405" stroke-width="8"/>
+  <path class="ear" d="M64 34l4-17 35 39M279 45l33-33-2 48" fill="none" stroke="#33231d" stroke-width="6" opacity=".6"/>
+ </g>
+ <path class="catTail" d="M42 206Q-35 250 3 295q26 27 61 1" fill="none" stroke="#080708" stroke-width="30" stroke-linecap="round"/>
+</g>
+<!-- Crystal orb and brass stand -->
+<g transform="translate(1320 700)">
+ <ellipse class="orbAura" cx="0" cy="0" rx="170" ry="190" fill="#9c4bff" opacity=".4" filter="url(#glow)"/>
+ <path d="M-95 105h190l-22 35h-146zM-70 140h140l-24 45h-92z" fill="url(#gold)" stroke="#e0ad66" stroke-width="5"/>
+ <path d="M-35 104q-8-80 35-100 43 20 35 100" fill="none" stroke="#d9a15a" stroke-width="12"/>
+ <circle class="orb" cx="0" cy="5" r="96" fill="url(#orb)" stroke="#d9a2ff" stroke-width="7"/>
+ <circle cx="-28" cy="-29" r="25" fill="#fff" opacity=".3" filter="url(#soft)"/>
+ <path d="M-60 25q55-85 115-24M-45 60q45-38 86-4" fill="none" stroke="#e9c8ff" stroke-width="4" opacity=".55"/>
+ <path d="M-120 190h240" stroke="#d49b58" stroke-width="8"/>
+</g>
+<!-- floating motes -->
+<g fill="#ffdfa0"><circle class="dust" cx="500" cy="760" r="4"/><circle class="dust d2" cx="920" cy="620" r="3"/><circle class="dust d3" cx="1160" cy="420" r="4"/><circle class="dust d4" cx="360" cy="560" r="3"/><circle class="dust d5" cx="1420" cy="560" r="3"/></g>
+<!-- Candle glints and magical sparkles -->
+<g fill="#ffe5b4"><circle cx="73" cy="574" r="6"/><circle cx="1285" cy="548" r="6"/><path d="M1010 315l6 17 17 6-17 6-6 17-6-17-17-6 17-6z" opacity=".6"><animate attributeName="opacity" values=".15;.8;.15" dur="4s" repeatCount="indefinite"/></path><path d="M1190 420l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" opacity=".6"><animate attributeName="opacity" values=".2;.9;.2" dur="3s" repeatCount="indefinite"/></path></g>
+</svg>
