@@ -54,7 +54,7 @@ jobs:
           const { chromium, devices } = require('playwright');
           const fs = require('fs');
           (async () => {
-            const browser = await chromium.launch({ headless: true });
+            const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
             const targets = [
               { name: 'production', url: 'https://shosho-accounting-exam.netlify.app' },
               { name: 'development-preview', url: 'https://deploy-preview-1--shosho-accounting-exam.netlify.app' }
@@ -80,16 +80,24 @@ jobs:
                     visibleDialogs: [...document.querySelectorAll('[role=dialog]')].filter(x => x.getBoundingClientRect().width > 0).length,
                     imageFailures: [...document.images].filter(x => !x.complete || x.naturalWidth === 0).map(x => x.src),
                     hasAdminPassword: !!document.querySelector('#password'), hasAdminLogin: !!document.querySelector('#loginBtn'),
-                    animatedLibrary: (() => { const img=document.querySelector('.library-art'); if(!img)return null; const cs=getComputedStyle(img); return {src:img.currentSrc||img.src,loaded:img.complete&&img.naturalWidth>0,naturalWidth:img.naturalWidth,animationName:cs.animationName,animationDuration:cs.animationDuration,atmosphere:!!document.querySelector('.library-atmosphere'),visible:img.getBoundingClientRect().width>0}; })(),
+                    animatedLibrary: (() => { const c=document.querySelector('#librarySceneCanvas'); const r=c?.getBoundingClientRect(); return {canvas:!!c,visible:!!r&&r.width>0&&r.height>0,width:r?.width,height:r?.height,scene:window.__shoshoLibraryScene||null}; })(),
                     hero: (() => { const el=document.querySelector('.kingdom-hero'); if(!el)return null; const r=el.getBoundingClientRect(); const copy=document.querySelector('.reference-copy'); const cr=copy?.getBoundingClientRect(); const gates=[...document.querySelectorAll('.reference-gate')].filter(x=>x.getBoundingClientRect().width>0&&getComputedStyle(x).display!=='none').length; return {x:r.x,y:r.y,width:r.width,height:r.height,background:getComputedStyle(el).backgroundImage,display:getComputedStyle(el).display,copyDisplay:copy&&getComputedStyle(copy).display,copyWidth:cr?.width,visibleGates:gates} })()
                   }));
                   results.push({ target: target.name, route, status: response && response.status(), url: page.url(), ...details, bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 1800), errors: [...errors] });
                   if (route === '/') {
-                    const animatedScene = await page.locator('.library-art').evaluate(el => ({ loaded: el.complete && el.naturalWidth > 0, width: el.naturalWidth, animation: getComputedStyle(el).animationName, duration: getComputedStyle(el).animationDuration, particles: document.querySelectorAll('.library-atmosphere .dust').length }));
-                    results.push({ target: target.name, check: 'animated-library-scene', ...animatedScene });
-                    if (!animatedScene.loaded || !animatedScene.animation.includes('library-camera') || animatedScene.particles < 4) throw new Error('Animated library scene did not load or animate');
-                    const sceneAsset = await page.request.get(target.url + '/assets/animated-library.svg');
-                    results.push({ target: target.name, check: 'animated-library-svg-asset', status: sceneAsset.status(), bytes: (await sceneAsset.body()).length, contentType: sceneAsset.headers()['content-type'] });
+                    if (target.name === 'development-preview') {
+                      await page.waitForFunction(() => window.__shoshoLibraryScene?.rendered === true || window.__shoshoLibraryScene?.ready === false, null, { timeout: 25000 }).catch(() => {});
+                      await page.waitForFunction(() => window.__shoshoLibraryScene?.catAsset && window.__shoshoLibraryScene.catAsset !== 'loading', null, { timeout: 20000 }).catch(() => {});
+                      const scene = await page.evaluate(() => window.__shoshoLibraryScene || null);
+                      const canvas = await page.locator('#librarySceneCanvas').evaluate(el => { const r=el.getBoundingClientRect(); return {width:r.width,height:r.height,display:getComputedStyle(el).display}; });
+                      results.push({ target: target.name, check: 'three-dimensional-library-scene', scene, canvas });
+                      if (!scene?.ready || !scene?.rendered || !canvas.width || !canvas.height) throw new Error('Three.js library scene did not render on the iPhone viewport');
+                      const catAsset = await page.request.get(target.url + '/.netlify/functions/library-asset?asset=sleeping-cat');
+                      const catBytes = await catAsset.body();
+                      results.push({ target: target.name, check: 'external-sleeping-cat-glb', status: catAsset.status(), bytes: catBytes.length, contentType: catAsset.headers()['content-type'], gltfMagic: catBytes.toString('ascii',0,4) });
+                      if (catAsset.status() !== 200 || catBytes.toString('ascii',0,4) !== 'glTF') throw new Error('CC0 sleeping-cat GLB could not be served by the Netlify asset proxy');
+                      if (scene.catAsset !== 'loaded') throw new Error('The imported sleeping-cat GLB did not load in the 3D scene');
+                    }
                     const consent = page.locator('#wa-decline'); if (await consent.count() && await consent.isVisible()) await consent.click();
                     const guideClose = page.locator('#ch-guide-modal [data-guide-close]'); if (await guideClose.count() && await guideClose.isVisible()) await guideClose.click();
                     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
@@ -170,11 +178,11 @@ jobs:
             if (!previewHome || !previewHome.h1 || !previewHome.h1.length) failures.push({ check: 'preview-home-content' });
             if (!previewHome || !previewHome.hero || previewHome.hero.height < 200) failures.push({ check: 'preview-library-hero-height' });
             if (!previewHome || previewHome.hero?.copyDisplay === 'none' || !(previewHome.hero?.copyWidth > 0) || previewHome.hero?.visibleGates !== 4) failures.push({ check: 'visible-reference-title-and-four-gates' });
-            const animatedScene = results.find(r => r.target === 'development-preview' && r.check === 'animated-library-scene');
-            if (!animatedScene || !animatedScene.loaded || !String(animatedScene.animation).includes('library-camera') || animatedScene.particles < 4) failures.push({ check: 'animated-library-scene' });
-            const sceneAsset = results.find(r => r.target === 'development-preview' && r.check === 'animated-library-svg-asset');
-            if (!sceneAsset || sceneAsset.status !== 200 || sceneAsset.bytes < 5000 || !String(sceneAsset.contentType).includes('image/svg+xml')) failures.push({ check: 'animated-library-svg-asset' });
-            if (!previewHome || !previewHome.animatedLibrary?.loaded || !String(previewHome.animatedLibrary?.animationName).includes('library-camera')) failures.push({ check: 'library-scene-animation-style' });
+            const sceneCheck = results.find(r => r.target === 'development-preview' && r.check === 'three-dimensional-library-scene');
+            if (!sceneCheck || !sceneCheck.scene?.ready || !sceneCheck.scene?.rendered || !sceneCheck.canvas?.width) failures.push({ check: 'three-dimensional-library-scene' });
+            const catCheck = results.find(r => r.target === 'development-preview' && r.check === 'external-sleeping-cat-glb');
+            if (!catCheck || catCheck.status !== 200 || catCheck.gltfMagic !== 'glTF' || catCheck.bytes < 1000) failures.push({ check: 'external-sleeping-cat-glb' });
+            if (sceneCheck?.scene?.catAsset !== 'loaded') failures.push({ check: 'imported-sleeping-cat-model' });
             const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
             if (!previewExam || !previewExam.examVisible || !previewExam.question || !previewExam.inputCount) failures.push({ check: 'preview-exam-interaction' });
             const completedExam = results.find(r => r.target === 'development-preview' && r.interaction === 'complete-exam');
