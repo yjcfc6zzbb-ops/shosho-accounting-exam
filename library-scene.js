@@ -125,7 +125,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:"#f6d39a",size:small ? 0.025 : 0.032,transparent:true,opacity:.68,depthWrite:false}));scene.add(dust);movers.push({type:"dust",object:dust,positions,speeds});
   }
   function makeFallbackCat(){
-    const g=new THREE.Group();g.name="Sleeping black cat fallback";
+    const g=new THREE.Group();g.name="Sleeping black cat fallback";g.position.y=-.3;
     const coat=new THREE.MeshStandardMaterial({color:"#07080a",roughness:.94});
     const body=sphere(.57,coat,32,20);body.scale.set(1.22,.62,.82);body.position.set(0,.08,0);g.add(body);
     const head=sphere(.36,coat,28,18);head.position.set(-.45,.26,.28);g.add(head);
@@ -137,12 +137,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     return g;
   }
   async function loadCat(){
-    catRoot=new THREE.Group();catRoot.position.set(-.2,2.38,1.35);catRoot.rotation.y=-.2;scene.add(catRoot);
+    catRoot=new THREE.Group();catRoot.position.set(-.2,2.53,1.35);catRoot.rotation.y=-.2;scene.add(catRoot);
     try{
       const gltf=await new GLTFLoader().loadAsync("/.netlify/functions/library-asset?asset=sleeping-cat");
       const model=gltf.scene;const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-      model.position.sub(center);const factor=1.15/Math.max(size.x,size.y,size.z);model.scale.setScalar(factor);
-      model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.color?.multiplyScalar(.38);o.material.roughness=Math.max(.55,o.material.roughness||.8);}}});
+      model.position.sub(center);const factor=1.55/Math.max(size.x,size.y,size.z);model.scale.setScalar(factor);
+      model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const mats=Array.isArray(o.material)?o.material:[o.material];for(const mat of mats){if(!mat)continue;if(!/pink|nose|pinna/i.test(o.name||""))mat.color?.set("#08090b");mat.roughness=Math.max(.72,mat.roughness||.8);}}});
       catRoot.add(model);catRoot.userData.loadedExternal=true;
       window.__shoshoLibraryScene.catAsset="loaded";
       if(reduced)renderer.render(scene,camera);if(window.__shoshoLibraryScene){window.__shoshoLibraryScene.renderCalls=renderer.info.render.calls;window.__shoshoLibraryScene.triangles=renderer.info.render.triangles;}
