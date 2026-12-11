@@ -84,6 +84,11 @@ jobs:
                   }));
                   results.push({ target: target.name, route, status: response && response.status(), url: page.url(), ...details, bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 1800), errors: [...errors] });
                   if (route === '/') {
+                    const animatedScene = await page.locator('.library-art').evaluate(el => ({ loaded: el.complete && el.naturalWidth > 0, width: el.naturalWidth, animation: getComputedStyle(el).animationName, duration: getComputedStyle(el).animationDuration, particles: document.querySelectorAll('.library-atmosphere .dust').length }));
+                    results.push({ target: target.name, check: 'animated-library-scene', ...animatedScene });
+                    if (!animatedScene.loaded || !animatedScene.animation.includes('library-camera') || animatedScene.particles < 4) throw new Error('Animated library scene did not load or animate');
+                    const sceneAsset = await page.request.get(target.url + '/assets/animated-library.svg');
+                    results.push({ target: target.name, check: 'animated-library-svg-asset', status: sceneAsset.status(), bytes: (await sceneAsset.body()).length, contentType: sceneAsset.headers()['content-type'] });
                     const consent = page.locator('#wa-decline'); if (await consent.count() && await consent.isVisible()) await consent.click();
                     const guideClose = page.locator('#ch-guide-modal [data-guide-close]'); if (await guideClose.count() && await guideClose.isVisible()) await guideClose.click();
                     await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
