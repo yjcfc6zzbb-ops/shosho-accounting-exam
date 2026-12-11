@@ -145,9 +145,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.color?.multiplyScalar(.38);o.material.roughness=Math.max(.55,o.material.roughness||.8);}}});
       catRoot.add(model);catRoot.userData.loadedExternal=true;
       window.__shoshoLibraryScene.catAsset="loaded";
-      if(reduced)renderer.render(scene,camera);
+      if(reduced)renderer.render(scene,camera);if(window.__shoshoLibraryScene){window.__shoshoLibraryScene.renderCalls=renderer.info.render.calls;window.__shoshoLibraryScene.triangles=renderer.info.render.triangles;}
     }catch(error){catRoot.add(makeFallbackCat());window.__shoshoLibraryScene.catAsset="fallback";window.__shoshoLibraryScene.catError=String(error?.message||error);
-      if(reduced)renderer.render(scene,camera);}
+      if(reduced)renderer.render(scene,camera);if(window.__shoshoLibraryScene){window.__shoshoLibraryScene.renderCalls=renderer.info.render.calls;window.__shoshoLibraryScene.triangles=renderer.info.render.triangles;}}
   }
   function init(){
     try{
@@ -184,9 +184,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
         if(orbLight)orbLight.intensity=10+Math.sin(t*1.5)*2.2;
         flameLights.forEach((l,i)=>l.intensity=3.6+Math.sin(t*8+i*2)*.65);
         if(catRoot&&catRoot.children.length)catRoot.scale.y=1+Math.sin(t*1.4)*.008;
-        renderer.render(scene,camera);
+        renderer.render(scene,camera);if(window.__shoshoLibraryScene){window.__shoshoLibraryScene.renderCalls=renderer.info.render.calls;window.__shoshoLibraryScene.triangles=renderer.info.render.triangles;}
       };
-      if(!reduced)animate();else renderer.render(scene,camera);
+      if(!reduced)animate();else renderer.render(scene,camera);if(window.__shoshoLibraryScene){window.__shoshoLibraryScene.renderCalls=renderer.info.render.calls;window.__shoshoLibraryScene.triangles=renderer.info.render.triangles;}
       window.__shoshoLibraryScene.rendered=true;
     }catch(error){
       window.__shoshoLibraryScene={ready:false,error:String(error?.message||error)};
