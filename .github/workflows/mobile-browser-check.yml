@@ -1,0 +1,221 @@
+name: Mobile browser verification
+
+on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-browser-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < library-scene.js
+          node --check netlify/functions/library-asset.js
+          node --check api/ai-team.js
+          node --check netlify/functions/ai-team.js
+          node scripts/test-ai-team.js
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Wait for Cloudflare branch preview to publish this commit
+        run: |
+          set -e
+          URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
+          ready=0
+          for attempt in $(seq 1 36); do
+            HOME_HTML="$(curl -fsSL "$URL/" || true)"
+            EXAM_HTML="$(curl -fsSL "$URL/exam.html" || true)"
+            if echo "$HOME_HTML" | grep -q "مكتبة شوشو السحرية" && echo "$HOME_HTML" | grep -q "library-scene.js?v=20261211b" && echo "$HOME_HTML" | grep -q "library-scene.css?v=20261211b" && echo "$EXAM_HTML" | grep -q 'id="examHome"' && ! echo "$EXAM_HTML" | grep -q 'id="dashboardApp"'; then
+              ready=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Cloudflare preview did not publish the current homepage and cleaned exam page within 180 seconds."
+            exit 1
+          fi
+      - name: Check production and pull-request preview on iPhone viewport
+        run: |
+          mkdir -p browser-report
+          cat > browser-check.cjs <<'EOF'
+          const { chromium, devices } = require('playwright');
+          const fs = require('fs');
+          (async () => {
+            const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+            const targets = [
+              { name: 'production', url: 'https://shosho-accounting-exam.netlify.app' },
+              { name: 'development-preview', url: 'https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev' }
+            ];
+            const results = [];
+            for (const target of targets) {
+              const context = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+              const page = await context.newPage();
+              const errors = [];
+              page.on('pageerror', e => errors.push('PAGE ERROR: ' + e.message));
+              page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+              const routes = ['/', '/exam.html', '/admin.html'];
+              for (const route of routes) {
+                try {
+                  const response = await page.goto(target.url + route, { waitUntil: 'networkidle', timeout: 45000 });
+                  await page.screenshot({ path: 'browser-report/' + target.name + '-' + (route === '/' ? 'home' : route.slice(1).replace('.html','')) + '.png', fullPage: true });
+                  const details = await page.evaluate(() => ({
+                    width: innerWidth, height: innerHeight,
+                    docWidth: document.documentElement.scrollWidth,
+                    docHeight: document.documentElement.scrollHeight,
+                    title: document.title,
+                    h1: [...document.querySelectorAll('h1')].map(x => x.innerText),
+                    visibleDialogs: [...document.querySelectorAll('[role=dialog]')].filter(x => x.getBoundingClientRect().width > 0).length,
+                    imageFailures: [...document.images].filter(x => !x.complete || x.naturalWidth === 0).map(x => x.src),
+                    hasAdminPassword: !!document.querySelector('#password'), hasAdminLogin: !!document.querySelector('#loginBtn'),
+                    animatedLibrary: (() => { const c=document.querySelector('#librarySceneCanvas'); const r=c?.getBoundingClientRect(); return {canvas:!!c,visible:!!r&&r.width>0&&r.height>0,width:r?.width,height:r?.height,scene:window.__shoshoLibraryScene||null}; })(),
+                    hero: (() => { const el=document.querySelector('.kingdom-hero'); if(!el)return null; const r=el.getBoundingClientRect(); const copy=document.querySelector('.reference-copy'); const cr=copy?.getBoundingClientRect(); const gates=[...document.querySelectorAll('.reference-gate')].filter(x=>x.getBoundingClientRect().width>0&&getComputedStyle(x).display!=='none').length; return {x:r.x,y:r.y,width:r.width,height:r.height,background:getComputedStyle(el).backgroundImage,display:getComputedStyle(el).display,copyDisplay:copy&&getComputedStyle(copy).display,copyWidth:cr?.width,visibleGates:gates} })()
+                  }));
+                  results.push({ target: target.name, route, status: response && response.status(), url: page.url(), ...details, bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 1800), errors: [...errors] });
+                  if (route === '/') {
+                    if (target.name === 'development-preview') {
+                      await page.waitForFunction(() => window.__shoshoLibraryScene?.rendered === true || window.__shoshoLibraryScene?.ready === false, null, { timeout: 25000 }).catch(() => {});
+                      await page.waitForFunction(() => window.__shoshoLibraryScene?.catAsset && window.__shoshoLibraryScene.catAsset !== 'loading', null, { timeout: 20000 }).catch(() => {});
+                      const scene = await page.evaluate(() => window.__shoshoLibraryScene || null);
+                      const canvas = await page.locator('#librarySceneCanvas').evaluate(el => { const r=el.getBoundingClientRect(); return {width:r.width,height:r.height,display:getComputedStyle(el).display}; });
+                      results.push({ target: target.name, check: 'three-dimensional-library-scene', scene, canvas });
+                      if (!scene?.ready || !scene?.rendered || !canvas.width || !canvas.height || !(scene.renderCalls > 0) || !(scene.triangles > 0)) throw new Error('Three.js library scene did not draw visible 3D geometry on the iPhone viewport');
+                      const catAsset = await page.request.get(target.url + '/api/library-asset?asset=sleeping-cat');
+                      const catBytes = await catAsset.body();
+                      results.push({ target: target.name, check: 'external-sleeping-cat-glb', status: catAsset.status(), bytes: catBytes.length, contentType: catAsset.headers()['content-type'], gltfMagic: catBytes.toString('ascii',0,4) });
+                      if (catAsset.status() !== 200 || catBytes.toString('ascii',0,4) !== 'glTF') throw new Error('CC0 sleeping-cat GLB could not be served by the Netlify asset proxy');
+                      if (scene.catAsset !== 'loaded') throw new Error('The imported sleeping-cat GLB did not load in the 3D scene');
+                    }
+                    const consent = page.locator('#wa-decline'); if (await consent.count() && await consent.isVisible()) await consent.click();
+                    const guideClose = page.locator('#ch-guide-modal [data-guide-close]'); if (await guideClose.count() && await guideClose.isVisible()) await guideClose.click();
+                    await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150);
+                    await page.screenshot({ path: 'browser-report/' + target.name + '-home-clean.png', fullPage: true });
+                    if (target.name === 'development-preview') {
+                    const heroAsset = await page.request.get(target.url + '/assets/library-reference.jpg');
+                    results.push({ target: target.name, check: 'reference-image-asset', status: heroAsset.status(), bytes: (await heroAsset.body()).length, contentType: heroAsset.headers()['content-type'] });
+                    }
+                    const examLink = page.locator('.reference-gate[data-page="exam"]');
+                    if (await examLink.count()) {
+                      await examLink.click();
+                      await page.waitForTimeout(900);
+                      results.push({ target: target.name, interaction: 'home-to-exam', url: page.url(), title: await page.title() });
+                    }
+                    await page.goto(target.url + '/', { waitUntil: 'networkidle' });
+                    const lessonLink = page.locator('.reference-gate[data-page="materials"]');
+                    if (await lessonLink.count()) {
+                      await lessonLink.click();
+                      await page.waitForTimeout(700);
+                      results.push({ target: target.name, interaction: 'open-lessons', curriculumHub: await page.locator('#curriculumHub').count(), visible: await page.locator('#curriculumHub').isVisible().catch(() => false) });
+                      const subject = page.locator('#curriculumHub [data-subject="accounting"]');
+                      if (await subject.count()) {
+                        await subject.click(); await page.waitForTimeout(300);
+                        const lessonCount = await page.locator('#curriculumView .ch-lesson').count();
+                        const expand = page.locator('#curriculumView .ch-expand').first();
+                        if (await expand.count()) await expand.click();
+                        results.push({ target: target.name, interaction: 'open-accounting-lesson', lessonCount, standaloneVisible: await page.locator('#curriculumView .ch-lesson-standalone').isVisible().catch(() => false), homeHidden: await page.locator('#homePage').isHidden().catch(() => false) });
+                        await page.screenshot({ path: 'browser-report/' + target.name + '-lesson-detail.png', fullPage: true });
+                      }
+                    }
+                    await page.locator('#interiorHome').click().catch(() => {});
+                    results.push({ target: target.name, interaction: 'return-home', homeVisible: await page.locator('#homePage').isVisible().catch(() => false) });
+                    const tutorCard = page.locator('.reference-gate[data-page="tutor"]');
+                    if (await tutorCard.count()) { await tutorCard.click(); await page.waitForTimeout(350); results.push({ target: target.name, interaction: 'open-tutor', suiteVisible: await page.locator('#shoshoSuite').isVisible().catch(() => false) }); }
+                    await page.locator('#interiorHome').click().catch(() => {});
+                    const plannerCard = page.locator('.reference-gate[data-page="planner"]');
+                    if (await plannerCard.count()) { await plannerCard.click(); await page.waitForTimeout(350); results.push({ target: target.name, interaction: 'open-planner', suiteVisible: await page.locator('#shoshoSuite').isVisible().catch(() => false) }); }
+                  }
+                  if (route === '/exam.html') {
+                    const tab = page.locator('#tabExam'); if (await tab.count() && await tab.isVisible()) await tab.click();
+                    const start = page.locator('#start');
+                    if (await start.count()) {
+                      await start.click();
+                      await page.waitForTimeout(300);
+                      results.push({ target: target.name, interaction: 'start-exam', examVisible: await page.locator('#exam').isVisible().catch(() => false), question: await page.locator('#question').innerText().catch(() => ''), inputCount: await page.locator('#tableMount input').count(), timer: await page.locator('#timer').innerText().catch(() => '') });
+                      if (target.name === 'development-preview') {
+                        const answerAudit = await page.evaluate(() => exercises.flatMap((ex, i) => Object.keys(ex.answers).filter(pos => { const [r, col] = pos.split('-').map(Number); return ex.rows[r]?.[col] !== null; }).map(pos => i + '-' + pos)));
+                        results.push({ target: target.name, check: 'exam-answer-map-audit', invalidKeys: answerAudit });
+                        const expected = await page.evaluate(() => exercises.map((ex, i) => Object.entries(ex.answers).map(([pos, value]) => ({ key: i + '-' + pos, value }))));
+                        for (let i = 0; i < expected.length; i++) {
+                          for (const answer of expected[i]) {
+                            const field = page.locator('[data-key="' + answer.key + '"]');
+                            if (await field.count()) await field.fill(String(answer.value));
+                          }
+                          if (i < expected.length - 1) await page.locator('#next').click();
+                        }
+                        await page.locator('#submit').click();
+                        await page.waitForTimeout(300);
+                        results.push({ target: target.name, interaction: 'complete-exam', resultsVisible: await page.locator('#results').isVisible().catch(() => false), score: await page.locator('#score').innerText().catch(() => '') });
+                      }
+                    }
+                  }
+                } catch (e) { results.push({ target: target.name, route, failure: e.message, errors: [...errors] }); }
+              }
+              if (target.name === 'development-preview') {
+                const notifyApi = await page.request.post(target.url + '/api/notify', { data: { event: 'invalid_probe' } });
+                const tutorApi = await page.request.post(target.url + '/api/tutor', { data: { question: '' } });
+                const adminApi = await page.request.post(target.url + '/api/admin', { data: { password: 'qa-invalid-password', action: 'list' } });
+                const tutorLive = await page.request.post(target.url + '/api/tutor', { data: { subject: 'Test', mode: 'اختبار اتصال', question: 'أجيبي بكلمة OK فقط' }, timeout: 35000 });
+                const tutorLiveBody = await tutorLive.json().catch(() => ({}));
+                results.push({ target: target.name, check: 'serverless-api-contracts', notifyStatus: notifyApi.status(), tutorStatus: tutorApi.status(), adminStatus: adminApi.status(), tutorLiveStatus: tutorLive.status(), tutorLiveOk: tutorLiveBody.ok === true, tutorLiveAnswer: String(tutorLiveBody.answer || '').slice(0, 120) });
+              }
+              await context.close();
+            }
+            fs.writeFileSync('browser-report/report.json', JSON.stringify({ checkedAt: new Date().toISOString(), results }, null, 2));
+            const failures = results.filter(r => r.target === 'development-preview' && ((r.status && r.status >= 400) || (r.docWidth && r.docWidth > 390) || r.failure));
+            const previewHome = results.find(r => r.target === 'development-preview' && r.route === '/');
+            if (!previewHome || !previewHome.h1 || !previewHome.h1.length) failures.push({ check: 'preview-home-content' });
+            if (!previewHome || !previewHome.hero || previewHome.hero.height < 200) failures.push({ check: 'preview-library-hero-height' });
+            if (!previewHome || previewHome.hero?.copyDisplay === 'none' || !(previewHome.hero?.copyWidth > 0) || previewHome.hero?.visibleGates !== 4) failures.push({ check: 'visible-reference-title-and-four-gates' });
+            const sceneCheck = results.find(r => r.target === 'development-preview' && r.check === 'three-dimensional-library-scene');
+            if (!sceneCheck || !sceneCheck.scene?.ready || !sceneCheck.scene?.rendered || !sceneCheck.canvas?.width || !(sceneCheck.scene?.renderCalls > 0) || !(sceneCheck.scene?.triangles > 0)) failures.push({ check: 'three-dimensional-library-scene' });
+            const catCheck = results.find(r => r.target === 'development-preview' && r.check === 'external-sleeping-cat-glb');
+            if (!catCheck || catCheck.status !== 200 || catCheck.gltfMagic !== 'glTF' || catCheck.bytes < 1000) failures.push({ check: 'external-sleeping-cat-glb' });
+            if (sceneCheck?.scene?.catAsset !== 'loaded') failures.push({ check: 'imported-sleeping-cat-model' });
+            const previewExam = results.find(r => r.target === 'development-preview' && r.interaction === 'start-exam');
+            if (!previewExam || !previewExam.examVisible || !previewExam.question || !previewExam.inputCount) failures.push({ check: 'preview-exam-interaction' });
+            const completedExam = results.find(r => r.target === 'development-preview' && r.interaction === 'complete-exam');
+            if (!completedExam || !completedExam.resultsVisible || !String(completedExam.score).startsWith('20')) failures.push({ check: 'preview-exam-grading' });
+            const answerAudit = results.find(r => r.target === 'development-preview' && r.check === 'exam-answer-map-audit');
+            if (!answerAudit || answerAudit.invalidKeys.length) failures.push({ check: 'preview-exam-answer-map' });
+            const lessonTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-accounting-lesson');
+            if (!lessonTest || !lessonTest.lessonCount || !lessonTest.standaloneVisible) failures.push({ check: 'preview-curriculum-interaction' });
+            const returnTest = results.find(r => r.target === 'development-preview' && r.interaction === 'return-home');
+            if (!lessonTest || !lessonTest.homeHidden || !returnTest || !returnTest.homeVisible) failures.push({ check: 'preview-interior-navigation' });
+            const previewAdmin = results.find(r => r.target === 'development-preview' && r.route === '/admin.html');
+            if (!previewAdmin || !previewAdmin.hasAdminPassword || !previewAdmin.hasAdminLogin) failures.push({ check: 'preview-admin-login-ui' });
+            const tutorTest = results.find(r => r.target === 'development-preview' && r.interaction === 'open-tutor');
+            if (!tutorTest || !tutorTest.suiteVisible) failures.push({ check: 'preview-tutor-interaction' });
+            const apiTest = results.find(r => r.target === 'development-preview' && r.check === 'serverless-api-contracts');
+            if (!apiTest || apiTest.notifyStatus !== 400 || apiTest.tutorStatus !== 400 || ![401,503].includes(apiTest.adminStatus) || ![200,503].includes(apiTest.tutorLiveStatus) || (apiTest.tutorLiveStatus === 200 && !apiTest.tutorLiveOk)) failures.push({ check: 'preview-serverless-api-contracts' });
+            fs.writeFileSync('browser-report/assertions.json', JSON.stringify({ passed: failures.length === 0, failures }, null, 2));
+            await browser.close();
+            if (failures.length) process.exit(1);
+          })();
+          EOF
+          node browser-check.cjs
+      - name: Upload browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shosho-mobile-browser-report
+          path: browser-report/
+          retention-days: 7
