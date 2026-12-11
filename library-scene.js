@@ -53,7 +53,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
         box(x,y,-3.42,2.05,.13,.62,woodLight);
         box(x,y+.095,-3.1,2.0,.028,.12,trim);
         for(let j=0;j<5;j++){
-          const idx=(j+Math.round(y*2)+Math.round(x))%leather.length;
+          const idx=((j+Math.round(y*2)+Math.round(x))%leather.length+leather.length)%leather.length;
           const w=.16+((j*7+Math.round(x*10))%4)*.018, h=.68+((j*3+Math.round(y*10))%5)*.055;
           const px=x-.78+j*.38, py=y+.13+h/2, pz=-3.48;
           dummy.position.set(px,py,pz);dummy.rotation.set(0,0,((j%3)-1)*.018);dummy.scale.set(w,h,.35);dummy.updateMatrix();
@@ -137,7 +137,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     return g;
   }
   async function loadCat(){
-    catRoot=new THREE.Group();catRoot.position.set(-.2,1.99,1.35);catRoot.rotation.y=-.2;scene.add(catRoot);
+    catRoot=new THREE.Group();catRoot.position.set(-.2,2.38,1.35);catRoot.rotation.y=-.2;scene.add(catRoot);
     try{
       const gltf=await new GLTFLoader().loadAsync("/.netlify/functions/library-asset?asset=sleeping-cat");
       const model=gltf.scene;const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
