@@ -89,7 +89,7 @@ async function askProvider({ name, url, key, model, task, role, maxTokens }) {
   }
 }
 
-exports.handler = async function (event) {
+module.exports = async function (event) {
   if (event.httpMethod !== "POST") {
     return send(405, { ok: false, error: "Method not allowed" });
   }
