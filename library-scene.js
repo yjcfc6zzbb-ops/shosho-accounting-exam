@@ -139,7 +139,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   async function loadCat(){
     catRoot=new THREE.Group();catRoot.position.set(-.2,2.53,1.35);catRoot.rotation.y=-.2;scene.add(catRoot);
     try{
-      const gltf=await new GLTFLoader().loadAsync("/.netlify/functions/library-asset?asset=sleeping-cat");
+      const gltf=await new GLTFLoader().loadAsync("/api/library-asset?asset=sleeping-cat");
       const model=gltf.scene;const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
       model.position.sub(center);const factor=1.55/Math.max(size.x,size.y,size.z);model.scale.setScalar(factor);
       model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const mats=Array.isArray(o.material)?o.material:[o.material];for(const mat of mats){if(!mat)continue;if(!/pink|nose|pinna/i.test(o.name||""))mat.color?.set("#08090b");mat.roughness=Math.max(.72,mat.roughness||.8);}}});
@@ -164,7 +164,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       const back=new THREE.PointLight("#b7c9ff",3.2,16);back.position.set(-3,4.8,-2.8);scene.add(back);
       point(0,3.2,3.5,"#d77b35",2.8,8);
       buildRoom();clock=new THREE.Clock();
-      window.__shoshoLibraryScene={ready:true,renderer:"three.js",catAsset:"loading",assetUrl:"/.netlify/functions/library-asset?asset=sleeping-cat",animated:true};
+      window.__shoshoLibraryScene={ready:true,renderer:"three.js",catAsset:"loading",assetUrl:"/api/library-asset?asset=sleeping-cat",animated:true};
       loadCat();
       host.classList.add("library-scene-ready");
       const resize=()=>{if(!renderer)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
