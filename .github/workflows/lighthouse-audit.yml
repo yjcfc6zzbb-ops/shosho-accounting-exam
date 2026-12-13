@@ -1,0 +1,51 @@
+name: Lighthouse performance audit
+
+on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Wait for development preview
+        run: |
+          set -e
+          URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
+          ready=0
+          for attempt in $(seq 1 36); do
+            code="$(curl -sS -o /dev/null -w '%{http_code}' "$URL/" || true)"
+            if [ "$code" = "200" ]; then ready=1; break; fi
+            sleep 5
+          done
+          if [ "$ready" -ne 1 ]; then echo "Development preview did not become ready."; exit 1; fi
+          echo "PREVIEW_URL=$URL" >> "$GITHUB_ENV"
+
+      - name: Measure mobile performance and accessibility
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            ${{ env.PREVIEW_URL }}/
+            ${{ env.PREVIEW_URL }}/exam.html
+          runs: 1
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          configPath: .github/lighthouse/lighthouserc.json
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shosho-lighthouse-reports
+          path: .lighthouseci/
+          retention-days: 14
