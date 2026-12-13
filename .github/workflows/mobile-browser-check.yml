@@ -37,6 +37,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Wait for Cloudflare branch preview to publish this commit
         run: |
+          # shellcheck disable=SC2034
           set -e
           URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
           ready=0
