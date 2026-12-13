@@ -61,6 +61,14 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 - GitHub Copilot-specific guidance is in `.github/copilot-instructions.md`.
 - Cloudflare build and API contract checks: `.github/workflows/cloudflare-preview-check.yml`.
 - Mobile browser checks: `.github/workflows/mobile-browser-check.yml`.
+- Automated WCAG checks using Playwright + axe: `.github/workflows/accessibility-audit.yml`.
+- Lighthouse mobile performance reports: `.github/workflows/lighthouse-audit.yml` and `.github/lighthouse/lighthouserc.json`.
+- GitHub Actions security scanning with zizmor: `.github/workflows/workflow-security.yml`.
+- GitHub Actions syntax linting with actionlint: `.github/workflows/actionlint.yml`.
+- CodeQL security analysis: `.github/workflows/codeql.yml`.
+- Dependabot updates GitHub Actions: `.github/dependabot.yml`.
+- Review artifacts and logs in the repository's Actions tab; performance and accessibility reports are retained as workflow artifacts.
+- Keep changes on the development branch and inspect the GitHub Actions reports before proposing a merge.
 - Keep changes on the development branch and inspect the GitHub Actions reports before proposing a merge.
 - A green workflow only proves the checks it actually runs. Secrets-backed integrations need separate runtime tests after secrets are configured.
 
