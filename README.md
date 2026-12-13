@@ -62,7 +62,7 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 - Cloudflare build and API contract checks: `.github/workflows/cloudflare-preview-check.yml`.
 - Mobile browser checks: `.github/workflows/mobile-browser-check.yml`.
 - Automated WCAG checks using Playwright + axe: `.github/workflows/accessibility-audit.yml`.
-- Lighthouse mobile performance reports: `.github/workflows/lighthouse-audit.yml` and `.github/lighthouse/lighthouserc.json`.
+- Lighthouse performance reports for home, exam, and admin pages: `.github/workflows/lighthouse-performance.yml` (runs on development pushes, weekly, or manually).
 - GitHub Actions security scanning with zizmor: `.github/workflows/workflow-security.yml`.
 - GitHub Actions syntax linting with actionlint: `.github/workflows/actionlint.yml`.
 - CodeQL security analysis: `.github/workflows/codeql.yml`.
