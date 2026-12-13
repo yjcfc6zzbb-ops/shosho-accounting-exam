@@ -53,7 +53,7 @@ jobs:
             echo "Cloudflare preview did not publish the current homepage and cleaned exam page within 180 seconds."
             exit 1
           fi
-      - name: Check production and pull-request preview on iPhone viewport
+      - name: Check Cloudflare development preview on iPhone viewport
         run: |
           mkdir -p browser-report
           cat > browser-check.cjs <<'EOF'
