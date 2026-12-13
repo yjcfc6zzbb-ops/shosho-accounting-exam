@@ -1,0 +1,107 @@
+name: Accessibility audit
+
+on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: accessibility-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  axe-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install browser audit tools
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.56.1 @axe-core/playwright@4.10.2
+          npx playwright install --with-deps chromium
+
+      - name: Wait for development preview
+        run: |
+          set -e
+          URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
+          ready=0
+          for attempt in $(seq 1 36); do
+            code="$(curl -sS -o /tmp/shosho-home.html -w '%{http_code}' "$URL/" || true)"
+            if [ "$code" = "200" ]; then ready=1; break; fi
+            sleep 5
+          done
+          if [ "$ready" -ne 1 ]; then echo "Development preview did not become ready."; exit 1; fi
+          echo "PREVIEW_URL=$URL" >> "$GITHUB_ENV"
+
+      - name: Run axe WCAG audit at mobile and tablet sizes
+        run: |
+          mkdir -p accessibility-report
+          cat > accessibility-audit.cjs <<'EOF'
+          const { chromium, devices } = require('playwright');
+          const AxeBuilder = require('@axe-core/playwright').default;
+          const fs = require('fs');
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const targets = [
+              { name: 'home-mobile', path: '/', viewport: { width: 390, height: 844 } },
+              { name: 'exam-mobile', path: '/exam.html', viewport: { width: 390, height: 844 } },
+              { name: 'admin-mobile', path: '/admin.html', viewport: { width: 390, height: 844 } },
+              { name: 'home-tablet', path: '/', viewport: { width: 768, height: 1024 } }
+            ];
+            const report = [];
+            let critical = 0;
+
+            for (const target of targets) {
+              const context = await browser.newContext({ viewport: target.viewport, isMobile: target.viewport.width < 500, hasTouch: target.viewport.width < 500 });
+              const page = await context.newPage();
+              const response = await page.goto(process.env.PREVIEW_URL + target.path, { waitUntil: 'networkidle', timeout: 45000 });
+              if (!response || response.status() !== 200) {
+                report.push({ target: target.name, status: response?.status() ?? null, error: 'Page did not return HTTP 200' });
+                critical++;
+                await context.close();
+                continue;
+              }
+              const results = await new AxeBuilder({ page })
+                .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+                .analyze();
+              const violations = results.violations.map(v => ({
+                id: v.id,
+                impact: v.impact,
+                help: v.help,
+                helpUrl: v.helpUrl,
+                nodes: v.nodes.slice(0, 12).map(n => ({ target: n.target, summary: n.failureSummary }))
+              }));
+              critical += results.violations.filter(v => v.impact === 'critical').length;
+              report.push({ target: target.name, status: response.status(), passes: results.passes.length, incomplete: results.incomplete.length, violations });
+              await context.close();
+            }
+
+            fs.writeFileSync('accessibility-report/axe-report.json', JSON.stringify({ generatedAt: new Date().toISOString(), preview: process.env.PREVIEW_URL, report }, null, 2));
+            await browser.close();
+            const serious = report.flatMap(r => r.violations || []).filter(v => v.impact === 'serious').length;
+            console.log('Critical violations:', critical, '| Serious violations:', serious);
+            if (critical > 0) process.exit(1);
+          })().catch(error => { console.error(error); process.exit(1); });
+          EOF
+          node accessibility-audit.cjs
+
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shosho-accessibility-report
+          path: accessibility-report/
+          retention-days: 14
