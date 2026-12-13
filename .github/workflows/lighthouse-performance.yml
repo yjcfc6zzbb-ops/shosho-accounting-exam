@@ -1,6 +1,9 @@
 name: Lighthouse performance audit
 
 on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
   workflow_dispatch:
   schedule:
     - cron: "41 7 * * 1"
