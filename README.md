@@ -64,6 +64,8 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 - Automated WCAG checks using Playwright + axe: `.github/workflows/accessibility-audit.yml`.
 - Lighthouse performance reports for home, exam, and admin pages: `.github/workflows/lighthouse-performance.yml` (runs on development pushes, weekly, or manually).
 - GitHub Actions security scanning with zizmor: `.github/workflows/workflow-security.yml`.
+- Claude Code project instructions, subagents, and reusable skills: `CLAUDE.md` and `.claude/`.
+- Opt-in Claude Code GitHub assistant: `.github/workflows/claude-assistant.yml` (requires the Claude GitHub App and `ANTHROPIC_API_KEY` secret; no key is stored in this repository).
 - GitHub Actions syntax linting with actionlint: `.github/workflows/actionlint.yml`.
 - CodeQL security analysis: `.github/workflows/codeql.yml`.
 - Dependabot updates GitHub Actions: `.github/dependabot.yml`.
