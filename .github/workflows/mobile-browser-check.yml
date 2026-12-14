@@ -19,9 +19,9 @@ jobs:
     timeout-minutes: 12
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 20
       - name: Check JavaScript syntax
@@ -41,7 +41,7 @@ jobs:
           set -e
           URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
           ready=0
-          for attempt in $(seq 1 36); do
+          for attempt in $(seq 1 36); do : "$attempt"
             HOME_HTML="$(curl -fsSL "$URL/" || true)"
             EXAM_HTML="$(curl -fsSL "$URL/exam.html" || true)"
             if echo "$HOME_HTML" | grep -q "مكتبة شوشو السحرية" && echo "$HOME_HTML" | grep -q "library-scene.js?v=20261211b" && echo "$HOME_HTML" | grep -q "library-scene.css?v=20261211b" && echo "$EXAM_HTML" | grep -q 'id="examHome"' && ! echo "$EXAM_HTML" | grep -q 'id="dashboardApp"'; then
@@ -205,13 +205,13 @@ jobs:
             if (!apiTest || apiTest.notifyStatus !== 400 || apiTest.tutorStatus !== 400 || ![401,503].includes(apiTest.adminStatus)) failures.push({ check: 'preview-serverless-api-contracts' });
             fs.writeFileSync('browser-report/assertions.json', JSON.stringify({ passed: failures.length === 0, failures }, null, 2));
             await browser.close();
-            if (failures.length) process.exit(1);
+            if (failures.length) { console.error('Browser verification failures:', JSON.stringify(failures, null, 2)); process.exit(1); }
           })();
           EOF
           node browser-check.cjs
       - name: Upload browser report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: shosho-mobile-browser-report
           path: browser-report/
