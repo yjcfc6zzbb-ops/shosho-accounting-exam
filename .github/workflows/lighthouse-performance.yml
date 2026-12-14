@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 20
 
@@ -36,7 +36,7 @@ jobs:
           set -e
           URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
           ready=0
-          for attempt in $(seq 1 36); do
+          for attempt in $(seq 1 36); do : "$attempt"
             code="$(curl -sS -o /dev/null -w '%{http_code}' "$URL/" || true)"
             if [ "$code" = "200" ]; then ready=1; break; fi
             sleep 5
@@ -59,7 +59,7 @@ jobs:
 
       - name: Upload Lighthouse report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: shosho-lighthouse-report
           path: lighthouse-report/
