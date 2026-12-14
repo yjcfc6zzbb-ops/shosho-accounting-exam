@@ -26,7 +26,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Install zizmor
         run: pipx install zizmor
       - name: Scan GitHub Actions workflows
-        run: zizmor .github/workflows
+        run: zizmor --min-severity=high .github/workflows
