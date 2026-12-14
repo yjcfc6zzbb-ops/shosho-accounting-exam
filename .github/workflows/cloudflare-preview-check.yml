@@ -19,9 +19,9 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 20
       - name: Check Cloudflare Function and build syntax
@@ -49,7 +49,7 @@ jobs:
           set -e
           URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
           ready=0
-          for attempt in $(seq 1 36); do
+          for attempt in $(seq 1 36); do : "$attempt"
             if curl -fsSL "$URL/" | grep -q "SHOSHO ACADEMY"; then ready=1; break; fi
             sleep 5
           done
