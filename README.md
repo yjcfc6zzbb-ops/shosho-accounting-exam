@@ -65,12 +65,11 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 - Lighthouse performance reports for home, exam, and admin pages: `.github/workflows/lighthouse-performance.yml` (runs on development pushes, weekly, or manually).
 - GitHub Actions security scanning with zizmor: `.github/workflows/workflow-security.yml`.
 - Claude Code project instructions, subagents, and reusable skills: `CLAUDE.md` and `.claude/`.
-- Opt-in Claude Code GitHub assistant: `.github/workflows/claude-assistant.yml` (requires the Claude GitHub App and `ANTHROPIC_API_KEY` secret; no key is stored in this repository).
+- Optional Claude Code agent guidance is retained in `CLAUDE.md` and `.claude/`; no paid Claude API workflow is enabled.
 - GitHub Actions syntax linting with actionlint: `.github/workflows/actionlint.yml`.
 - CodeQL security analysis: `.github/workflows/codeql.yml`.
 - Dependabot updates GitHub Actions: `.github/dependabot.yml`.
 - Review artifacts and logs in the repository's Actions tab; performance and accessibility reports are retained as workflow artifacts.
-- Keep changes on the development branch and inspect the GitHub Actions reports before proposing a merge.
 - Keep changes on the development branch and inspect the GitHub Actions reports before proposing a merge.
 - A green workflow only proves the checks it actually runs. Secrets-backed integrations need separate runtime tests after secrets are configured.
 
