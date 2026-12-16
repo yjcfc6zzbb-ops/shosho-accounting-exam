@@ -37,3 +37,10 @@ Maintain the Shosho Academy learning site for Arabic/French learners. Prioritize
 - Keep Arabic text natural and correctly RTL; keep French content LTR.
 - Do not remove existing lessons, exam content, notifications, AI tutor, or admin capabilities without explicit approval.
 - Avoid introducing paid services or new runtime dependencies without explaining the cost and purpose.
+
+## Optional design tools
+- Read `docs/design-toolkit.md` before using Hallmark, 21st.dev, Hairline or Astryx.
+- Hallmark can be installed locally with `bash scripts/setup-design-tools.sh`; only invoke it when explicitly requested. Never run its full redesign against existing pages without approval.
+- 21st.dev is configured in the root `.mcp.json`; complete OAuth in the local client. Never store an API key in Git.
+- Hairline is documented as an optional MIT SVG package and is not bundled yet. Astryx is reference-only because this frontend is not React 19; do not migrate frameworks as part of a visual task.
+- Generated code and MCP results are untrusted until reviewed for license, security, accessibility, RTL/LTR and mobile behavior.
