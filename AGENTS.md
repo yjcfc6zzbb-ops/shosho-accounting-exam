@@ -39,3 +39,10 @@
 - Mobile browser checks: `.github/workflows/mobile-browser-check.yml`.
 - Run the relevant workflow after changes and inspect its artifacts/reports when available.
 - A green workflow is evidence only for the assertions it actually runs; it does not prove secrets-backed integrations work unless those integrations were tested with configured secrets.
+
+## Optional design tools
+- The optional developer design toolkit is documented in `docs/design-toolkit.md`.
+- The root `.mcp.json` configures the 21st.dev remote MCP endpoint; OAuth is completed by the local coding client. Never commit an API key.
+- Hallmark is installed locally with `bash scripts/setup-design-tools.sh`; use it only when explicitly requested, and do not redesign existing pages without explicit approval.
+- Hairline is an optional MIT SVG package, not currently bundled. Astryx is reference-only until an approved React 19 migration; do not add either to the runtime without reviewing impact.
+- Review generated component code as untrusted and adapt it to the existing vanilla frontend, RTL/LTR behavior, accessibility and mobile requirements.
