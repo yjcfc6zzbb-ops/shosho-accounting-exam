@@ -12,5 +12,5 @@ npx --yes skills add nutlope/hallmark --agent codex
 
 echo
 echo "Hallmark skill installed in the local agent skills directory."
-echo "Restart/reload your coding agent, then invoke: $hallmark <design task>"
+echo "Restart/reload your coding agent, then invoke: \$hallmark <design task>"
 echo "The 21st MCP server is configured in .mcp.json; sign in when prompted."
