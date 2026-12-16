@@ -76,3 +76,11 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 ## Deployment safety
 
 Do not merge the development branch into `main` until the Cloudflare preview has been tested on an iPhone, all required secrets are configured in the intended environment, and the user explicitly approves the production change. Keep the existing production deployment available as a rollback.
+
+## Optional developer design toolkit
+
+- `docs/design-toolkit.md` explains the Hallmark skill, 21st.dev MCP, Hairline and Meta Astryx, including compatibility and licensing.
+- `bash scripts/setup-design-tools.sh` installs Hallmark locally for Codex-compatible agent workflows.
+- The root `.mcp.json` configures the official 21st.dev MCP endpoint; complete OAuth in your local coding client. No credentials are committed.
+- Hairline remains optional and is not bundled into the site. Astryx is documentation/reference-only until an approved React 19 migration.
+- These tools do not affect the student runtime or Cloudflare production deployment.
