@@ -1,0 +1,21 @@
+{
+  "name": "SHOSHO ACADEMY",
+  "short_name": "SHOSHO",
+  "description": "Your world · Your future — learning space for Shosho",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#17152c",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icons/shosho-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

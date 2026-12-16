@@ -1,0 +1,66 @@
+name: Lighthouse performance audit
+
+on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
+  workflow_dispatch:
+  schedule:
+    - cron: "41 7 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-performance
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20
+
+      - name: Install Lighthouse CI
+        run: |
+          npm init -y
+          npm install --no-save @lhci/cli@0.15.1
+
+      - name: Wait for development preview
+        run: |
+          # shellcheck disable=SC2034
+          set -e
+          URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
+          ready=0
+          for attempt in $(seq 1 36); do : "$attempt"
+            code="$(curl -sS -o /dev/null -w '%{http_code}' "$URL/" || true)"
+            if [ "$code" = "200" ]; then ready=1; break; fi
+            sleep 5
+          done
+          if [ "$ready" -ne 1 ]; then echo "Development preview did not become ready."; exit 1; fi
+          echo "PREVIEW_URL=$URL" >> "$GITHUB_ENV"
+
+      - name: Run Lighthouse on key learning pages
+        run: |
+          mkdir -p lighthouse-report
+          npx lhci autorun \
+            --collect.url="$PREVIEW_URL/" \
+            --collect.url="$PREVIEW_URL/exam.html" \
+            --collect.url="$PREVIEW_URL/admin.html" \
+            --collect.numberOfRuns=1 \
+            --collect.settings.chromeFlags="--no-sandbox --headless" \
+            --assert.preset=lighthouse:recommended \
+            --upload.target=filesystem \
+            --upload.outputDir=lighthouse-report
+
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shosho-lighthouse-report
+          path: lighthouse-report/
+          retention-days: 14

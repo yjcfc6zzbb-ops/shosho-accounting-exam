@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460">
+<defs><linearGradient id="body" x2="1" y2="1"><stop stop-color="#f4d9ff"/><stop offset=".45" stop-color="#a57ce8"/><stop offset="1" stop-color="#4b328f"/></linearGradient><linearGradient id="face" x2="0" y2="1"><stop stop-color="#171a4d"/><stop offset="1" stop-color="#080d2e"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0aa"/><stop offset="1" stop-color="#e99c35"/></linearGradient></defs>
+<ellipse cx="210" cy="421" rx="160" ry="26" fill="#7e45e8" opacity=".35"/>
+<path d="M112 135L210 62L309 135Z" fill="#1d123c" stroke="#e4a9ff" stroke-width="6"/><path d="M210 62V24" stroke="#f3c96f" stroke-width="5"/><path d="M210 24Q248 5 263 30Q246 52 210 42" fill="#f2c56c"/>
+<path d="M116 135H306L291 159H130Z" fill="#2d1c56" stroke="#bd88f1" stroke-width="5"/>
+<path d="M81 206Q58 165 85 137Q110 117 132 150L145 190M339 206Q362 165 335 137Q310 117 288 150L275 190" fill="none" stroke="#b88bf1" stroke-width="24" stroke-linecap="round"/>
+<rect x="75" y="145" width="270" height="218" rx="86" fill="url(#body)" stroke="#e2c7ff" stroke-width="8"/>
+<rect x="105" y="180" width="210" height="150" rx="63" fill="url(#face)" stroke="#8e76da" stroke-width="5"/>
+<path d="M144 235Q158 205 179 235M241 235Q262 205 278 235" fill="none" stroke="#81a8ff" stroke-width="13" stroke-linecap="round"/>
+<path d="M177 275Q210 309 244 275" fill="none" stroke="#d58bff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="210" cy="385" r="30" fill="#39215f" stroke="#e4b76c" stroke-width="5"/><path d="M210 360l8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3z" fill="url(#gold)"/>
+<path d="M72 245Q46 245 49 278Q53 308 82 302M348 245Q374 245 371 278Q367 308 338 302" fill="none" stroke="#d8baff" stroke-width="14" stroke-linecap="round"/>
+<path d="M140 350Q111 374 111 412M280 350Q309 374 309 412" fill="none" stroke="#9e7add" stroke-width="18" stroke-linecap="round"/>
+<path d="M124 415H174M246 415H296" stroke="#f0d9ff" stroke-width="20" stroke-linecap="round"/>
+<g fill="#ffe4a0"><path d="M39 96l9 20 20 9-20 9-9 20-9-20-20-9 20-9z"/><path d="M368 92l7 15 15 7-15 7-7 15-7-15-15-7 15-7z"/></g>
+</svg>

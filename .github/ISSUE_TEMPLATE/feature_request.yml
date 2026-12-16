@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest an improvement for Shosho Academy
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe the feature
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Main area
+      options:
+        - Study and lessons
+        - Exams and practice
+        - AI tutor
+        - Admin dashboard
+        - Notifications
+        - Design and accessibility
+        - Other
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190">
+<defs><linearGradient id="black" x2="0" y2="1"><stop stop-color="#24201f"/><stop offset=".5" stop-color="#080707"/><stop offset="1" stop-color="#020202"/></linearGradient><linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff0c9" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="180" cy="168" rx="142" ry="13" fill="#000" opacity=".6"/>
+<!-- curled body -->
+<path d="M58 143C28 116 44 70 96 54c53-16 125 2 151 40 23 34 5 66-38 70-34 3-56-13-53-35 2-17 20-27 38-19-17 1-24 20-11 31 17 14 52 0 54-23 3-31-40-56-83-50-49 7-75 39-67 70 4 15 18 26 39 31-26 8-51 0-68-26z" fill="url(#black)" stroke="#080606" stroke-width="4"/>
+<!-- head, ears and back-facing sleeping profile -->
+<path d="M65 100L57 24Q56 10 69 21L112 58Q141 48 173 59L211 23Q224 10 228 27L232 104Q220 145 154 150Q87 145 65 100Z" fill="url(#black)" stroke="#050404" stroke-width="5"/>
+<path d="M68 38L67 24L97 56Z M203 54L224 25L224 72Z" fill="#151111"/>
+<!-- face in shadow, closed eyes -->
+<path d="M104 104q17 12 34 0M166 104q17 12 34 0" fill="none" stroke="#9b7959" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<path d="M144 118q8 7 16 0" fill="none" stroke="#b58a67" stroke-width="3" opacity=".6"/>
+<path d="M76 85Q53 104 48 124M221 84q24 17 32 39" fill="none" stroke="#171211" stroke-width="12" stroke-linecap="round"/>
+<!-- subtle warm rim light -->
+<path d="M61 68Q75 17 105 58M185 58l31-30M75 128q28 28 71 24" fill="none" stroke="url(#shine)" stroke-width="7" stroke-linecap="round"/>
+<!-- paws -->
+<path d="M92 142q-8 16 12 19h42q14-3 8-18M174 143q-3 17 15 18h31q14-4 8-18" fill="#080707" stroke="#17100b" stroke-width="4"/>
+</svg>
