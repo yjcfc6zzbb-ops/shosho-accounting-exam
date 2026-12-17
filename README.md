@@ -77,6 +77,12 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 
 Do not merge the development branch into `main` until the Cloudflare preview has been tested on an iPhone, all required secrets are configured in the intended environment, and the user explicitly approves the production change. Keep the existing production deployment available as a rollback.
 
+## SHOSHO CODE LAB
+
+- Project-local engineering knowledge base: [`docs/code-lab/README.md`](docs/code-lab/README.md).
+- Includes curated technology references, frontend foundations, animation, JavaScript, quality/security/performance guidance and an implementation playbook.
+- Documentation only: no new runtime dependencies or student-facing assets are installed by this addition.
+
 ## Optional developer design toolkit
 
 - `docs/design-toolkit.md` explains the Hallmark skill, 21st.dev MCP, Hairline and Meta Astryx, including compatibility and licensing.
