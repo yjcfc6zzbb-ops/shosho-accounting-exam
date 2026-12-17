@@ -80,3 +80,24 @@ html,body{background:#100804!important;color:var(--ref-cream)!important}
  #academy .reference-gate b{font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){#academy .library-atmosphere .dust,#academy .library-atmosphere .candle-glow,#academy .library-atmosphere .orb-aura{animation:none!important}}
+
+
+/* 2026-12-18: restore the intended warm fantasy library artwork.
+   The vector scene contains the sleeping black cat and crystal orb.
+   Disable the legacy JPEG pseudo-layer so it cannot cover the scene. */
+#academy .cinematic-library,
+#academy .kingdom-hero.cinematic-library{
+  background-image:url('/assets/animated-library.svg?v=20261218-cat-library')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+#academy .cinematic-library:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  animation:none!important;
+}
+#academy .cinematic-library>.hero-mascot{
+  display:none!important;
+}
