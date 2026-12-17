@@ -60,10 +60,10 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 - Read `AGENTS.md` before making code changes.
 - GitHub Copilot-specific guidance is in `.github/copilot-instructions.md`.
 - Cloudflare build and API contract checks: `.github/workflows/cloudflare-preview-check.yml`.
-- Mobile browser checks: `.github/workflows/mobile-browser-check.yml`.
+- Manual mobile-browser fallback: `.github/workflows/mobile-browser-check.yml` (reuses the current QA suite; the obsolete 3D-scene assertions were retired).
 - Branch-specific responsive, accessibility, navigation, and API smoke tests: `.github/workflows/shosho-quality-gate.yml`; screenshots and JSON reports are uploaded as workflow artifacts.
 - Automated WCAG checks using Playwright + axe: `.github/workflows/accessibility-audit.yml`.
-- Lighthouse performance reports for home, exam, and admin pages: `.github/workflows/lighthouse-performance.yml` (runs on development pushes, weekly, or manually).
+- Lighthouse performance reports for home, exam, and admin pages: `.github/workflows/lighthouse-performance.yml` (runs on development/UI-branch pushes, weekly against the development preview, or manually).
 - GitHub Actions security scanning with zizmor: `.github/workflows/workflow-security.yml`.
 - Claude Code project instructions, subagents, and reusable skills: `CLAUDE.md` and `.claude/`.
 - Optional Claude Code agent guidance is retained in `CLAUDE.md` and `.claude/`; no paid Claude API workflow is enabled.
