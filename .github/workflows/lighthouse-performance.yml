@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - shosho-academy-dev-2026-12-04
+      - shosho-ui-refine-2026-12-17
   workflow_dispatch:
   schedule:
     - cron: "41 7 * * 1"
@@ -12,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lighthouse-performance
+  group: lighthouse-performance-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,7 +35,11 @@ jobs:
         run: |
           # shellcheck disable=SC2034
           set -e
-          URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            URL="https://shosho-academy-dev-2026-12-0.shosho-accounting-exam.pages.dev"
+          else
+            URL="https://${GITHUB_REF_NAME}.shosho-accounting-exam.pages.dev"
+          fi
           ready=0
           for attempt in $(seq 1 36); do : "$attempt"
             code="$(curl -sS -o /dev/null -w '%{http_code}' "$URL/" || true)"
