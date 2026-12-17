@@ -154,9 +154,10 @@ async function main() {
       await page.locator("#ss-map-root").fill("QA study topic");
       await page.locator("#ss-map-nodes").fill("Definition, Calculation, Example");
       await page.locator("#ss-map-create").click();
-      const mapVisible = await page.locator("#ss-map-view svg").count();
-      assert(mapVisible > 0, "mind map did not render after creation");
-      report.journeys.push({ name: "mindmap-create", result: mapVisible > 0 ? "passed" : "failed" });
+      const mapRoot = await page.locator("#ss-map-view .ss-map-root").count();
+      const mapNodes = await page.locator("#ss-map-view .ss-map-node").count();
+      assert(mapRoot === 1 && mapNodes === 3, "mind map did not render its root and all three branches");
+      report.journeys.push({ name: "mindmap-create", result: mapRoot === 1 && mapNodes === 3 ? "passed" : "failed", mapRoot, mapNodes });
 
       // Tutor: open it from the suite navigation; the decorative afterglow shortcuts are intentionally hidden by the reference-matched theme.
       await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
