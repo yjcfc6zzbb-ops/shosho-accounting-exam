@@ -427,5 +427,5 @@ function showGuide(){
 }
 document.addEventListener('DOMContentLoaded',()=>{install()});
 if(document.readyState!=='loading')install();
-window.ShoshoCurriculum={open,subjects,excelLessons,showGuide,version:'0.2.0'};
+window.ShoshoCurriculum={open,subjects,excelLessons,showGuide,install,renderHub,version:'0.2.0'};
 })();
