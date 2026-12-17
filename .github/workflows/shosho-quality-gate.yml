@@ -1,0 +1,87 @@
+name: SHOSHO branch quality gate
+
+on:
+  push:
+    branches:
+      - shosho-academy-dev-2026-12-04
+      - shosho-ui-refine-2026-12-17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shosho-quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PREVIEW_URL: https://${{ github.ref_name }}.shosho-accounting-exam.pages.dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check scripts/cloudflare-build.js
+          node --check scripts/qa-browser.cjs
+          node --input-type=module --check < functions/_shared/http.js
+          node --input-type=module --check < functions/api/tutor.js
+          node --input-type=module --check < functions/api/ai-team.js
+          node --input-type=module --check < functions/api/admin.js
+          node --input-type=module --check < functions/api/notify.js
+
+      - name: Verify Cloudflare static build
+        run: |
+          node scripts/cloudflare-build.js
+          test -f dist/index.html
+          test -f dist/exam.html
+          test -f dist/admin.html
+          test -f dist/_routes.json
+          node -e "const r=require('./dist/_routes.json'); if(JSON.stringify(r.include)!=='[\"/api/*\"]') process.exit(1)"
+          test ! -e dist/functions
+          test ! -e dist/content
+          test ! -e dist/scripts
+
+      - name: Install browser QA dependencies
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.56.1 @axe-core/playwright@4.10.2
+          npx playwright install --with-deps chromium
+
+      - name: Wait for this branch preview
+        run: |
+          set -e
+          ready=0
+          for attempt in $(seq 1 36); do
+            code="$(curl -sS -o /tmp/shosho-home.html -w '%{http_code}' "$PREVIEW_URL/" || true)"
+            if [ "$code" = "200" ] && grep -q "Shosho Academy" /tmp/shosho-home.html; then
+              ready=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Cloudflare branch preview did not become ready: $PREVIEW_URL"
+            exit 1
+          fi
+          echo "Testing preview: $PREVIEW_URL"
+
+      - name: Run responsive, accessibility, navigation and API tests
+        run: node scripts/qa-browser.cjs
+
+      - name: Upload QA screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shosho-branch-quality-report
+          path: qa-report/
+          retention-days: 14
