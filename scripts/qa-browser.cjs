@@ -181,10 +181,12 @@ async function main() {
         const el = document.querySelector("#ss-custom-public");
         return el && !el.textContent.includes("جاري تحميل المحتوى");
       }, null, { timeout: 8000 });
+      const contentMessage = (await page.locator("#ss-custom-public").innerText()).slice(0, 180);
+      const contentBlocked = contentMessage.includes("تعذر تحميل المحتوى الإضافي");
       report.journeys.push({
         name: "public-content-ui",
-        result: "passed",
-        message: (await page.locator("#ss-custom-public").innerText()).slice(0, 180)
+        result: contentBlocked ? "blocked-by-missing-github-token" : "passed",
+        message: contentMessage
       });
 
       // Achievements: the badge page should render all six badges.
