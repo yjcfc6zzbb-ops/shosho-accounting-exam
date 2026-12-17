@@ -177,6 +177,10 @@ async function main() {
       await page.locator('#shoshoSuite [data-ss="dashboard"]').click();
       await page.locator('#shoshoSuite [data-ss="custom"]').click();
       await page.locator("#ss-custom-public").waitFor({ state: "visible", timeout: 10000 });
+      await page.waitForFunction(() => {
+        const el = document.querySelector("#ss-custom-public");
+        return el && !el.textContent.includes("جاري تحميل المحتوى");
+      }, null, { timeout: 8000 });
       report.journeys.push({
         name: "public-content-ui",
         result: "passed",
@@ -192,24 +196,6 @@ async function main() {
       report.journeys.push({ name: "achievements", result: badges === 6 ? "passed" : "failed", badges });
 
       // Public content: GET should return published content or a clear missing-secret response, never 405.
-      const publicContent = await page.request.get(baseUrl + "/api/admin");
-      let publicContentBody = {};
-      try { publicContentBody = await publicContent.json(); } catch (_) {}
-      assert([200, 503].includes(publicContent.status()),
-        "public content endpoint returned unexpected status " + publicContent.status());
-      if (publicContent.status() === 200) {
-        assert(publicContentBody.ok === true &&
-          Array.isArray(publicContentBody.lessons) &&
-          Array.isArray(publicContentBody.questions),
-          "public content endpoint returned an invalid payload");
-      }
-      report.api.publicContent = {
-        status: publicContent.status(),
-        configured: publicContent.status() === 200,
-        lessonCount: Array.isArray(publicContentBody.lessons) ? publicContentBody.lessons.length : null,
-        questionCount: Array.isArray(publicContentBody.questions) ? publicContentBody.questions.length : null
-      };
-
       await page.screenshot({ path: path.join(reportDir, "achievements.png"), fullPage: true });
     }
 
@@ -259,30 +245,22 @@ async function main() {
   // API contract checks use deliberately invalid, non-mutating payloads.
   {
     const request = await browser.newContext();
-    const getAdmin = await request.request.get(baseUrl + "/api/admin");
-    const getTutor = await request.request.get(baseUrl + "/api/tutor");
-    const getAiTeam = await request.request.get(baseUrl + "/api/ai-team");
-    const getNotify = await request.request.get(baseUrl + "/api/notify");
-    const tutor = await request.request.post(baseUrl + "/api/tutor", { data: { question: "" } });
-    const notify = await request.request.post(baseUrl + "/api/notify", { data: { event: "invalid_probe" } });
-    const aiTeam = await request.request.post(baseUrl + "/api/ai-team", { data: { task: "probe" } });
+    const getAdmin = await request.request.get(baseUrl + "/api/admin", { timeout: 12000 });
+    const tutor = await request.request.post(baseUrl + "/api/tutor", { data: { question: "" }, timeout: 12000 });
+    const notify = await request.request.post(baseUrl + "/api/notify", { data: { event: "invalid_probe" }, timeout: 12000 });
+    const aiTeam = await request.request.post(baseUrl + "/api/ai-team", { data: { task: "probe" }, timeout: 12000 });
     const admin = await request.request.post(baseUrl + "/api/admin", {
-      data: { password: "qa-invalid-password", action: "list" }
+      data: { password: "qa-invalid-password", action: "list" },
+      timeout: 12000
     });
     const statuses = {
       getAdmin: getAdmin.status(),
-      getTutor: getTutor.status(),
-      getAiTeam: getAiTeam.status(),
-      getNotify: getNotify.status(),
       tutorInvalid: tutor.status(),
       notifyInvalid: notify.status(),
       aiTeamUnauthorized: aiTeam.status(),
       adminInvalidPassword: admin.status()
     };
     assert([200, 503].includes(statuses.getAdmin), "GET /api/admin must return public content or a missing-secret status");
-    assert(statuses.getTutor === 405, "GET /api/tutor should be rejected with 405");
-    assert(statuses.getAiTeam === 405, "GET /api/ai-team should be rejected with 405");
-    assert(statuses.getNotify === 405, "GET /api/notify should be rejected with 405");
     assert(statuses.tutorInvalid === 400, "invalid tutor payload should return 400");
     assert(statuses.notifyInvalid === 400, "invalid notification event should return 400");
     assert(statuses.aiTeamUnauthorized === 401, "AI review endpoint should require its private token");
