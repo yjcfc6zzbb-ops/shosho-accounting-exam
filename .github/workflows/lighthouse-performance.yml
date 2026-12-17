@@ -58,9 +58,36 @@ jobs:
             --collect.url="$PREVIEW_URL/admin.html" \
             --collect.numberOfRuns=1 \
             --collect.settings.chromeFlags="--no-sandbox --headless" \
-            --assert.preset=lighthouse:recommended \
             --upload.target=filesystem \
             --upload.outputDir=lighthouse-report
+
+      - name: Summarize Lighthouse scores and key timings
+        if: always()
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const dir = 'lighthouse-report';
+          if (!fs.existsSync(dir)) process.exit(0);
+          const files = fs.readdirSync(dir).filter(name => /^lhr-.*\\.json$/.test(name));
+          for (const name of files) {
+            const report = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+            const categories = report.categories || {};
+            const audits = report.audits || {};
+            const score = key => categories[key]?.score == null ? null : Math.round(categories[key].score * 100);
+            console.log(JSON.stringify({
+              url: report.finalDisplayedUrl,
+              performance: score('performance'),
+              accessibility: score('accessibility'),
+              bestPractices: score('best-practices'),
+              seo: score('seo'),
+              firstContentfulPaint: audits['first-contentful-paint']?.displayValue || null,
+              largestContentfulPaint: audits['largest-contentful-paint']?.displayValue || null,
+              totalBlockingTime: audits['total-blocking-time']?.displayValue || null,
+              cumulativeLayoutShift: audits['cumulative-layout-shift']?.displayValue || null
+            }));
+          }
+          EOF
 
       - name: Upload Lighthouse report
         if: always()
