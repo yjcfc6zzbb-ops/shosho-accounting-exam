@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - shosho-academy-dev-2026-12-04
+      - shosho-ui-refine-2026-12-17
+      - shosho-ui-refine-2026-12-17
   pull_request:
     branches:
       - shosho-academy-dev-2026-12-04
