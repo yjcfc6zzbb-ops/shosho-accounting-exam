@@ -227,6 +227,7 @@ async function main() {
     const page = await context.newPage();
     const response = await page.goto(baseUrl + "/exam.html", { waitUntil: "networkidle", timeout: 45000 });
     assert(response && response.status() === 200, "exam page did not return HTTP 200");
+    await dismissConsent(page);
     await page.locator("#start").click();
     await page.locator("#exam").waitFor({ state: "visible", timeout: 10000 });
     const question = (await page.locator("#question").innerText()).trim();
@@ -244,6 +245,7 @@ async function main() {
     const page = await context.newPage();
     const response = await page.goto(baseUrl + "/admin.html", { waitUntil: "networkidle", timeout: 45000 });
     assert(response && response.status() === 200, "admin page did not return HTTP 200");
+    await dismissConsent(page);
     const loginVisible = await page.locator("#password").isVisible() &&
       await page.locator("#loginBtn").isVisible();
     assert(loginVisible, "admin login form is missing");
