@@ -69,7 +69,7 @@ jobs:
           const path = require('node:path');
           const dir = 'lighthouse-report';
           if (!fs.existsSync(dir)) process.exit(0);
-          const files = fs.readdirSync(dir).filter(name => /^lhr-.*\\.json$/.test(name));
+          const files = fs.readdirSync(dir).filter(name => name.endsWith('.json') && name !== 'manifest.json');
           for (const name of files) {
             const report = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
             const categories = report.categories || {};
