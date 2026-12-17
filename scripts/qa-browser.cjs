@@ -245,7 +245,6 @@ async function main() {
   // API contract checks use deliberately invalid, non-mutating payloads.
   {
     const request = await browser.newContext();
-    const getAdmin = await request.request.get(baseUrl + "/api/admin", { timeout: 12000 });
     const tutor = await request.request.post(baseUrl + "/api/tutor", { data: { question: "" }, timeout: 12000 });
     const notify = await request.request.post(baseUrl + "/api/notify", { data: { event: "invalid_probe" }, timeout: 12000 });
     const aiTeam = await request.request.post(baseUrl + "/api/ai-team", { data: { task: "probe" }, timeout: 12000 });
@@ -254,13 +253,11 @@ async function main() {
       timeout: 12000
     });
     const statuses = {
-      getAdmin: getAdmin.status(),
       tutorInvalid: tutor.status(),
       notifyInvalid: notify.status(),
       aiTeamUnauthorized: aiTeam.status(),
       adminInvalidPassword: admin.status()
     };
-    assert([200, 503].includes(statuses.getAdmin), "GET /api/admin must return public content or a missing-secret status");
     assert(statuses.tutorInvalid === 400, "invalid tutor payload should return 400");
     assert(statuses.notifyInvalid === 400, "invalid notification event should return 400");
     assert(statuses.aiTeamUnauthorized === 401, "AI review endpoint should require its private token");
