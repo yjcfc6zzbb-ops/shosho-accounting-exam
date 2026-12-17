@@ -15,6 +15,22 @@ async function readContent(token) {
   return { data: JSON.parse(base64ToUtf8(file.content)), sha: file.sha };
 }
 
+export async function onRequestGet({ env }) {
+  if (!env.GITHUB_TOKEN) {
+    return json({ ok: false, error: "ADMIN_STORAGE_NOT_CONFIGURED" }, 503);
+  }
+  try {
+    const current = await readContent(env.GITHUB_TOKEN);
+    const data = current.data || {};
+    const lessons = Array.isArray(data.lessons) ? data.lessons : [];
+    const questions = Array.isArray(data.questions) ? data.questions : [];
+    return json({ ok: true, lessons, questions });
+  } catch (error) {
+    console.error("Public content read failed:", error?.message || "unknown");
+    return json({ ok: false, error: "تعذر تحميل المحتوى الإضافي الآن." }, 502);
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.GITHUB_TOKEN || !env.SHOSHO_ADMIN_PASSWORD) {
     return json({ ok: false, error: "ADMIN_STORAGE_NOT_CONFIGURED" }, 503);
