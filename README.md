@@ -61,6 +61,7 @@ Browser-based notes, tasks, uploaded files, progress, mind maps, and personal st
 - GitHub Copilot-specific guidance is in `.github/copilot-instructions.md`.
 - Cloudflare build and API contract checks: `.github/workflows/cloudflare-preview-check.yml`.
 - Mobile browser checks: `.github/workflows/mobile-browser-check.yml`.
+- Branch-specific responsive, accessibility, navigation, and API smoke tests: `.github/workflows/shosho-quality-gate.yml`; screenshots and JSON reports are uploaded as workflow artifacts.
 - Automated WCAG checks using Playwright + axe: `.github/workflows/accessibility-audit.yml`.
 - Lighthouse performance reports for home, exam, and admin pages: `.github/workflows/lighthouse-performance.yml` (runs on development pushes, weekly, or manually).
 - GitHub Actions security scanning with zizmor: `.github/workflows/workflow-security.yml`.
