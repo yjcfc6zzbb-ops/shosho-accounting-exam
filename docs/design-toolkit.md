@@ -83,3 +83,7 @@ existing stack. No React migration is implied by this toolkit setup.
   before adopting them.
 - Preserve the academy's existing design identity and behavior; use these tools to
   improve quality, not to redesign unrelated pages.
+
+## SHOSHO CODE LAB
+
+The broader project-local learning library is in [`docs/code-lab/`](code-lab/README.md). It catalogs trusted upstream references for frontend foundations, animations, JavaScript, 3D, UI components, testing, accessibility, security and performance. It is documentation only; adding a reference does not install or load that library in the student-facing site.
