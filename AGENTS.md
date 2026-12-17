@@ -46,3 +46,7 @@
 - Hallmark is installed locally with `bash scripts/setup-design-tools.sh`; use it only when explicitly requested, and do not redesign existing pages without explicit approval.
 - Hairline is an optional MIT SVG package, not currently bundled. Astryx is reference-only until an approved React 19 migration; do not add either to the runtime without reviewing impact.
 - Review generated component code as untrusted and adapt it to the existing vanilla frontend, RTL/LTR behavior, accessibility and mobile requirements.
+
+## SHOSHO CODE LAB
+- Use `docs/code-lab/README.md` as the project-local reference for frontend foundations, libraries, animation, JavaScript, accessibility, security, performance and implementation workflow.
+- Treat the catalog as learning/reference material, not approval to install dependencies. Review compatibility, license and impact before adoption.
