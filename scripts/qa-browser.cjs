@@ -158,13 +158,29 @@ async function main() {
       assert(mapVisible > 0, "mind map did not render after creation");
       report.journeys.push({ name: "mindmap-create", result: mapVisible > 0 ? "passed" : "failed" });
 
-      // Tutor: verify the UI without sending a paid/provider request.
+      // Tutor: open it from the suite navigation; the decorative afterglow shortcuts are intentionally hidden by the reference-matched theme.
       await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
       await dismissConsent(page);
-      await page.locator('[data-page="tutor"]').first().click();
+      await page.locator('[data-page="tools"]').first().click();
+      await page.locator("#shoshoSuite").waitFor({ state: "visible", timeout: 10000 });
+      await page.locator('#shoshoSuite [data-ss="tutor"]').click();
       const tutorVisible = await page.locator("#ss-ai-question").isVisible().catch(() => false);
-      assert(tutorVisible, "tutor interface did not open");
+      assert(tutorVisible, "tutor interface did not open from the suite navigation");
       report.journeys.push({ name: "tutor-ui", result: tutorVisible ? "passed" : "failed" });
+
+      // Public lesson/question library: open the student-facing content page without admin credentials.
+      await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+      await dismissConsent(page);
+      await page.locator('[data-page="tools"]').first().click();
+      await page.locator("#shoshoSuite").waitFor({ state: "visible", timeout: 10000 });
+      await page.locator('#shoshoSuite [data-ss="dashboard"]').click();
+      await page.locator('#shoshoSuite [data-ss="custom"]').click();
+      await page.locator("#ss-custom-public").waitFor({ state: "visible", timeout: 10000 });
+      report.journeys.push({
+        name: "public-content-ui",
+        result: "passed",
+        message: (await page.locator("#ss-custom-public").innerText()).slice(0, 180)
+      });
 
       // Achievements: the badge page should render all six badges.
       await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
