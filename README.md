@@ -46,10 +46,12 @@ The repository retains Netlify configuration and function adapters for historica
 - Bilingual lesson notes, key terms, examples, and a 30-chapter Arabic study guide for *Candide*.
 - SHOSHO GUIDE walkthrough, searchable FAQ, glossary, and persistent help button.
 - Local progress tracking, study planner, calendar dates, notes, digital file shelf, focus timer, and personal study board.
-- AI study tutor endpoint using Gemini with server-side key handling and image-based exercise explanations (PNG/JPG/WEBP). PDF files can be stored in the local library; PDF-to-AI extraction is not enabled yet.
+- AI study tutor endpoint using Gemini with server-side key handling and image-based exercise explanations (PNG/JPG/WEBP), optional Cloudflare AI Gateway routing, and optional text-only Workers AI fallback.
+- Lazy-loaded study enhancements: PDF.js text extraction (first six pages, 6MB file limit), optional Tesseract OCR (first two pages), Fuse.js fuzzy search, KaTeX math rendering, and subtle GSAP motion. PDF extraction and OCR run locally in the browser; text is sent to the tutor only after the student submits.
 - Password-protected content dashboard for publishing lessons and multiple-choice questions to the development branch.
 - Consent-based NTFY notifications for visits, practice answers, exam results, and study activity.
-- Two-provider AI review endpoint using Groq and OpenRouter, protected by a server-side team token.
+- Two-provider AI review endpoint using Groq and OpenRouter, protected by a server-side team token, with optional Cloudflare AI Gateway routing.
+- Optional manual Promptfoo regression evaluation for tutor prompts; it runs only when a separate GitHub Actions `GEMINI_API_KEY` secret is configured.
 
 ## Storage and privacy
 
