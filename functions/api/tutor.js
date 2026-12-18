@@ -91,9 +91,8 @@ export async function onRequestPost({ request, env }) {
   try {
     const url = gatewayEndpoint(env, model);
     const headers = { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY };
-    if (env.AI_GATEWAY_ROOT) {
-      headers["cf-aig-authorization"] = env.AI_GATEWAY_TOKEN
-        ? "Bearer " + env.AI_GATEWAY_TOKEN : "";
+    if (env.AI_GATEWAY_ROOT && env.AI_GATEWAY_TOKEN) {
+      headers["cf-aig-authorization"] = "Bearer " + env.AI_GATEWAY_TOKEN;
     }
     const response = await fetch(url, {
       method: "POST",
