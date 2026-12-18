@@ -10,3 +10,9 @@
 - **Meta Astryx** — MIT license. Design-system reference only; not installed as a runtime dependency because the current frontend is not React 19. Source: https://github.com/meta/astryx
 
 The three GLB files are requested through an allowlisted Netlify function so the browser does not need cross-origin access to the model host. If the host is temporarily unavailable, the opening scene draws a local procedural sleeping-cat fallback.
+
+- **PDF.js 5.4.624** — Apache-2.0. Lazy-loaded from jsDelivr for local PDF text extraction. Source: https://github.com/mozilla/pdf.js
+- **Tesseract.js 6.0.1** — Apache-2.0. Lazy-loaded from jsDelivr for optional browser OCR. Source: https://github.com/naptha/tesseract.js
+- **Fuse.js 7.1.0** — Apache-2.0. Lazy-loaded from jsDelivr for fuzzy curriculum search. Source: https://github.com/krisk/Fuse
+- **KaTeX 0.16.27** — MIT. Lazy-loaded from jsDelivr to render mathematical notation. Source: https://github.com/KaTeX/KaTeX
+- **GSAP 3.15.1** — GSAP Standard License (no-charge license). Lazy-loaded from jsDelivr for subtle UI motion. Source: https://github.com/greensock/GSAP
