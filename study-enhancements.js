@@ -15,7 +15,7 @@ function addPdfControls(){
  if(!page||$('ss-pdf-tools'))return;
  const anchor=$('ss-ai-image-status')||question,tools=document.createElement('section');
  tools.id='ss-pdf-tools';tools.className='ss-enhancement-tools';
- tools.innerHTML='<label class="ss-upload ss-pdf-upload">إرفاق ملف PDF للشرح<input id="ss-ai-pdf" type="file" accept="application/pdf,.pdf"></label><div id="ss-pdf-status" class="ss-small" role="status">يمكن استخراج النص من PDF محليًا قبل إرساله إلى حموودي (حتى 6MB).</div><button type="button" class="ss-secondary" id="ss-pdf-ocr" disabled>قراءة الصفحات المصورة OCR</button><p class="ss-small">استخراج النص وOCR يتمان داخل المتصفح. لا يُرسل محتوى الملف إلى حموودي إلا عند الضغط على زر الإرسال.</p>';
+ tools.innerHTML='<label class="ss-upload ss-pdf-upload">إرفاق ملف PDF للشرح<input id="ss-ai-pdf" type="file" accept="application/pdf,.pdf"></label><div id="ss-pdf-status" class="ss-small" role="status">يمكن استخراج النص من PDF محليًا قبل إرساله إلى حموودي (حتى 6MB).</div><div class="ss-pdf-actions"><button type="button" class="ss-secondary" id="ss-pdf-ocr" disabled>قراءة الصفحات المصورة OCR</button><button type="button" class="ss-secondary" id="ss-pdf-clear" disabled>إزالة الملف</button></div><p class="ss-small">استخراج النص وOCR يتمان داخل المتصفح. لا يُرسل محتوى الملف إلى حموودي إلا عند الضغط على زر الإرسال.</p>';
  anchor.insertAdjacentElement('afterend',tools);
 }
 async function loadPdfJs(){
@@ -31,7 +31,7 @@ async function extractPdf(file){
  const pages=Math.min(doc.numPages,MAX_PDF_PAGES),parts=[];
  for(let n=1;n<=pages;n++){const page=await doc.getPage(n),content=await page.getTextContent();const line=content.items.map(item=>item.str||'').join(' ').replace(/[ \t]+/g,' ').trim();if(line)parts.push('صفحة '+n+': '+line)}
  pdfState={name:file.name,text:parts.join('\n').slice(0,MAX_CONTEXT_CHARS),document:doc};
- const ocr=$('ss-pdf-ocr');if(ocr)ocr.disabled=false;
+ const ocr=$('ss-pdf-ocr'),clear=$('ss-pdf-clear');if(ocr)ocr.disabled=false;if(clear)clear.disabled=false;
  if(pdfState.text)setStatus((pdfState.text.length>=MAX_CONTEXT_CHARS?'تم استخراج جزء من ':'تم استخراج ')+pdfState.text.length+' حرف من '+file.name+' · '+pages+' صفحات كحد أقصى. سيُرسل النص مع سؤالك عند الضغط على حموودي.');
  else setStatus('لم نجد نصًا قابلًا للتحديد. يمكنك تجربة OCR للصفحات المصورة.');
 }
@@ -64,7 +64,8 @@ async function runOcr(){
 }
 document.addEventListener('change',async event=>{
  if(event.target?.id!=='ss-ai-pdf')return;const file=event.target.files?.[0];if(!file)return;
- pdfState={name:'',text:'',document:null};const button=$('ss-pdf-ocr');if(button)button.disabled=true;
+ const previous=pdfState.document;pdfState={name:'',text:'',document:null};if(previous)await previous.destroy().catch(()=>{});
+ const button=$('ss-pdf-ocr'),clear=$('ss-pdf-clear');if(button)button.disabled=true;if(clear)clear.disabled=true;
  try{await extractPdf(file)}catch(error){setStatus(error.message||'تعذر قراءة ملف PDF.')}
 });
 document.addEventListener('click',event=>{
@@ -82,7 +83,7 @@ document.addEventListener('input',async event=>{
   curriculum.forEach(subject=>(subject.topics||[]).forEach(topic=>entries.push({title:topic,sub:subject.name||subject.ar||''})));
   try{const stored=JSON.parse(localStorage.getItem('shosho_suite_v1')||'{}');(stored.customLessons||[]).forEach(lesson=>entries.push({title:lesson.title||'',sub:lesson.subject||'',body:lesson.body||''}))}catch(_){}
   if(!entries.length)return;const fuse=new Fuse(entries,{keys:['title','sub','body'],threshold:.38,ignoreLocation:true,minMatchCharLength:2});
-  const results=fuse.search(query,{limit:40}).map(item=>item.item),target=$('ss-search-results');if(!target)return;
+  const results=fuse.search(query,{limit:40}).map(item=>item.item),target=$('ss-search-results');if(!target||$('ss-search')?.value.trim()!==query)return;
   target.innerHTML=results.map(item=>'<div class="ss-search-result"><b>'+escapeHTML(item.title)+'</b><small>'+escapeHTML(item.sub)+'</small></div>').join('')||'<p class="ss-small">ما لقينا نتائج قريبة. جربي كلمة ثانية.</p>';
  }catch(_){}
 });
@@ -109,5 +110,6 @@ async function animateCards(){
 const observer=new MutationObserver(()=>{addPdfControls();const answer=$('ss-ai-status')?.querySelector('.ss-ai-answer');if(answer&&!answer.dataset.mathChecked){answer.dataset.mathChecked='1';renderMath(answer)}animateCards()});
 function start(){addPdfControls();observer.observe(document.body,{childList:true,subtree:true});animateCards()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-window.ShoshoStudyTools={getPdfText:()=>pdfState.text,clearPdf:()=>{pdfState={name:'',text:'',document:null};setStatus('تم فصل ملف PDF عن السؤال.')}};
+document.addEventListener('click',event=>{if(!event.target.closest('#ss-pdf-clear'))return;const previous=pdfState.document;pdfState={name:'',text:'',document:null};if(previous)previous.destroy().catch(()=>{});const input=$('ss-ai-pdf'),ocr=$('ss-pdf-ocr'),clear=$('ss-pdf-clear');if(input)input.value='';if(ocr)ocr.disabled=true;if(clear)clear.disabled=true;setStatus('تم فصل ملف PDF عن السؤال.');});
+window.ShoshoStudyTools={getPdfText:()=>pdfState.text,clearPdf:()=>{const previous=pdfState.document;pdfState={name:'',text:'',document:null};if(previous)previous.destroy().catch(()=>{});setStatus('تم فصل ملف PDF عن السؤال.')}};
 })();
