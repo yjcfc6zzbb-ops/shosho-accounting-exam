@@ -13,8 +13,8 @@ function providerEndpoint(env, name) {
   if (parsed.protocol !== "https:" || parsed.hostname !== "gateway.ai.cloudflare.com" ||
       !parsed.pathname.startsWith("/v1/")) throw new Error("Invalid Cloudflare AI Gateway URL.");
   return name === "groq"
-    ? root + "/groq/openai/v1/chat/completions"
-    : root + "/openrouter/api/v1/chat/completions";
+    ? root + "/groq/chat/completions"
+    : root + "/openrouter/v1/chat/completions";
 }
 
 async function askProvider({ name, url, key, model, task, role, maxTokens, gatewayToken }) {
