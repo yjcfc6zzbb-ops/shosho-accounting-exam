@@ -1,0 +1,6 @@
+#shoshoSuite .ss-enhancement-tools{margin:12px 0;padding:12px;border:1px solid #806c9c66;border-radius:14px;background:#151b31aa;display:grid;gap:8px}
+#shoshoSuite .ss-enhancement-tools .ss-upload{margin:0}
+#shoshoSuite .ss-enhancement-tools .ss-small{line-height:1.7}
+#shoshoSuite #ss-pdf-ocr{justify-self:start}
+#shoshoSuite #ss-pdf-ocr:disabled{opacity:.5;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){#shoshoSuite .ss-feature{animation:none!important;transition:none!important}}
