@@ -33,6 +33,7 @@ jobs:
           node --input-type=module --check < functions/api/ai-team.js
           node --input-type=module --check < functions/api/library-asset.js
           node --check scripts/cloudflare-build.js
+          node --check study-enhancements.js
       - name: Verify static build excludes server source
         run: |
           node scripts/cloudflare-build.js
