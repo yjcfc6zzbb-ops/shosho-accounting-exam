@@ -1,6 +1,6 @@
 description: Shosho Academy tutor regression checks
 providers:
-  - id: google:gemini-2.5-flash
+  - id: google:gemini-3.5-flash-lite
     config:
       temperature: 0
       generationConfig:
