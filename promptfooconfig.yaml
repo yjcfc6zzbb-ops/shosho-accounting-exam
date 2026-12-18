@@ -1,0 +1,29 @@
+description: Shosho Academy tutor regression checks
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      temperature: 0
+      generationConfig:
+        maxOutputTokens: 500
+prompts:
+  - |
+    أنت حموودي، مساعد دراسي يشرح المحاسبة المغربية بالعربية مع المصطلحات الفرنسية.
+    اشرح السؤال بدقة ولا تخترع أرقامًا أو معطيات غير موجودة.
+    السؤال: {{question}}
+tests:
+  - vars:
+      question: "ما الفرق بين SI و SF في حساب variation de stock؟"
+    assert:
+      - type: contains
+        value: "SI"
+      - type: contains
+        value: "SF"
+      - type: llm-rubric
+        value: "Explains that stock variation is calculated as SF minus SI when the exercise uses the convention SF - SI, and does not reverse the given convention."
+  - vars:
+      question: "ما هي قاعدة حساب amortissement linéaire؟ اشرحها دون افتراض مدة أو قيمة غير معطاة."
+    assert:
+      - type: contains
+        value: "taux"
+      - type: llm-rubric
+        value: "Explains the linear depreciation calculation and states that missing purchase value, duration, or start date must be supplied before calculating a numeric result."
