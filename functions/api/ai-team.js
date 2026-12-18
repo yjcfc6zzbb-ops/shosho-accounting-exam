@@ -4,13 +4,27 @@ const MAX_TASK_LENGTH = 12000;
 const GROQ_MODEL = "openai/gpt-oss-20b";
 const OPENROUTER_MODEL = "openrouter/free";
 
-async function askProvider({ name, url, key, model, task, role, maxTokens }) {
+function providerEndpoint(env, name) {
+  const root = String(env.AI_GATEWAY_ROOT || "").trim().replace(/\/+$/, "");
+  if (!root) return name === "groq"
+    ? "https://api.groq.com/openai/v1/chat/completions"
+    : "https://openrouter.ai/api/v1/chat/completions";
+  const parsed = new URL(root);
+  if (parsed.protocol !== "https:" || parsed.hostname !== "gateway.ai.cloudflare.com" ||
+      !parsed.pathname.startsWith("/v1/")) throw new Error("Invalid Cloudflare AI Gateway URL.");
+  return name === "groq"
+    ? root + "/groq/openai/v1/chat/completions"
+    : root + "/openrouter/api/v1/chat/completions";
+}
+
+async function askProvider({ name, url, key, model, task, role, maxTokens, gatewayToken }) {
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: {
         Authorization: "Bearer " + key,
         "Content-Type": "application/json",
+        ...(gatewayToken ? { "cf-aig-authorization": "Bearer " + gatewayToken } : {}),
         ...(name === "openrouter" ? {
           "HTTP-Referer": "https://shosho-accounting-exam.pages.dev",
           "X-Title": "Shosho Academy AI Review Team"
@@ -66,9 +80,12 @@ export async function onRequestPost({ request, env }) {
     "code-review": "Focus on correctness, security, maintainability, edge cases, and regression risks. Cite exact snippets or line numbers only when provided.",
     architecture: "Focus on architecture, integration boundaries, reliability, privacy, deployment, and cost control."
   };
+  let endpoints;
+  try { endpoints = { groq: providerEndpoint(env, "groq"), openrouter: providerEndpoint(env, "openrouter") }; }
+  catch (_) { return json({ ok: false, error: "إعداد عنوان AI Gateway غير صحيح." }, 503); }
   const results = await Promise.all([
-    askProvider({ name: "groq", url: "https://api.groq.com/openai/v1/chat/completions", key: env.GROQ_API_KEY, model: GROQ_MODEL, task, role: roles[taskType], maxTokens: 1200 }),
-    askProvider({ name: "openrouter", url: "https://openrouter.ai/api/v1/chat/completions", key: env.OPENROUTER_API_KEY, model: OPENROUTER_MODEL, task, role: roles[taskType], maxTokens: 1200 })
+    askProvider({ name: "groq", url: endpoints.groq, key: env.GROQ_API_KEY, model: GROQ_MODEL, task, role: roles[taskType], maxTokens: 1200, gatewayToken: env.AI_GATEWAY_TOKEN }),
+    askProvider({ name: "openrouter", url: endpoints.openrouter, key: env.OPENROUTER_API_KEY, model: OPENROUTER_MODEL, task, role: roles[taskType], maxTokens: 1200, gatewayToken: env.AI_GATEWAY_TOKEN })
   ]);
   const successful = results.filter(item => item.ok).length;
   return json({
