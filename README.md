@@ -31,6 +31,9 @@ For branch previews, configure environment variables in Cloudflare Pages → pro
 Optional variable:
 
 - `GEMINI_MODEL`: override the Gemini model used by the tutor. If omitted, the function uses its code default.
+- `AI_GATEWAY_ROOT`: optional Cloudflare AI Gateway root URL, e.g. `https://gateway.ai.cloudflare.com/v1/<account-id>/<gateway-id>` (Preview only).
+- `AI_GATEWAY_TOKEN`: optional Cloudflare AI Gateway authorization token (Preview Secret).
+- `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `WORKERS_AI_MODEL`: optional Workers AI text fallback settings (Preview only).
 
 Keep all values server-side as Cloudflare Secrets. Never put API keys, passwords, or tokens in HTML, CSS, frontend JavaScript, committed config, screenshots, issue comments, or logs. Use a fine-grained GitHub token scoped only to this repository with Contents: Read and write for the admin content workflow.
 
